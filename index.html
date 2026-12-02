@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10192a">
-<meta name="radio-app-release" content="2026.11.26.02">
-<meta name="radio-app-release-notes" content="Lecture des métadonnées ICY du flux audio|Diagnostic précis des réponses Tuneping|Corrections précédentes conservées">
+<meta name="radio-app-release" content="2026.12.02.05">
+<meta name="radio-app-release-notes" content="Météo et capteurs intégrés|Réglages : icônes SVG harmonisées|Aide contextuelle interactive|Domotique facultative et privée">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Ma radio">
@@ -3234,7 +3234,87 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
 #songTitle[data-diagnostic="true"]{cursor:pointer;touch-action:manipulation}
 
 </style>
-</head>
+<style>.sensor-settings,.sensor-button{font:inherit;color:inherit;background:rgba(127,151,177,.15);border:1px solid rgba(127,151,177,.4);border-radius:9px;min-height:32px;padding:4px 9px;cursor:pointer}.sensor-settings{font-size:20px;line-height:1;flex:0 0 auto}.sensor-section[hidden]{display:none!important}.sensor-section{min-width:0;min-height:0;border-top:1px solid rgba(140,160,185,.3);padding-top:5px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}.sensor-head{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.055em;color:var(--muted,#b9c8db);margin-bottom:4px}.sensor-rail{display:flex;align-items:center;min-height:0;flex:1;gap:4px}.sensor-grid{display:grid;grid-gap:5px;min-width:0;flex:1;height:100%}.sensor-tile{background:rgba(128,150,180,.12);border-radius:9px;min-width:0;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:3px;overflow:hidden}.sensor-name,.sensor-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;line-height:1.2}.sensor-value{font-size:clamp(20px,3.8vh,38px);font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:-.04em;color:#ffc18b}.netatmo .sensor-value{color:#91c9ef}.sensor-meta{color:var(--muted,#b9c8db)}.sensor-stale .sensor-value{opacity:.5}.sensor-stale .sensor-name:after{content:' · *'}.sensor-rail>.sensor-button{padding:0 5px;font-size:22px;min-height:30px}.sensor-overlay{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px}.sensor-dialog{width:100%;max-width:530px;max-height:90vh;background:var(--card,#1c2b41);color:var(--text,#f7faff);border:1px solid var(--border,#354963);border-radius:20px;display:flex;flex-direction:column;padding:16px;box-shadow:0 12px 40px #0005}.sensor-dialog-top{display:flex;align-items:center;justify-content:space-between}.sensor-dialog-top h2{margin:0;font-size:22px}.sensor-dialog-top button{font-size:24px;width:40px;height:40px;line-height:1;text-align:center}.sensor-form{overflow:auto;-webkit-overflow-scrolling:touch;padding:8px 0}.sensor-form>*,.sensor-list>*{margin-bottom:8px}.sensor-field{display:block;font-size:13px}.sensor-field input,.sensor-order input{display:block;width:100%;min-width:0;padding:9px;border:1px solid var(--border,#354963);border-radius:8px;background:var(--bg,#0c1727);color:var(--text,#f7faff);font-size:16px;margin-top:3px}.sensor-check{display:flex;align-items:center;gap:8px;min-height:34px}.sensor-check input{width:19px;height:19px;margin-right:8px}.sensor-order{display:flex;align-items:center;gap:4px}.sensor-order input{flex:1}.sensor-order button{flex:0 0 auto}.sensor-message{font-size:13px;color:var(--muted,#b9c8db)}.sensor-list h3{margin:14px 0 5px;font-size:15px}html[data-theme="light"] .sensor-value{color:#a75318}html[data-theme="light"] .netatmo .sensor-value{color:#176391}
+@media (orientation:landscape) and (min-width:761px) and (min-height:520px){#weatherPanel.has-sensors{grid-template-rows:clamp(29px,4.2vh,43px) clamp(18px,2.5vh,27px) minmax(36px,1fr) clamp(17px,2.5vh,25px) clamp(14px,2vh,22px) clamp(25px,3.8vh,40px) minmax(40px,clamp(55px,9vh,95px)) clamp(64px,12vh,106px)!important;gap:3px!important}#weatherPanel.has-sensors .temperature{font-size:clamp(35px,6.6vh,74px)!important}#weatherPanel.has-sensors .weather-icon,#weatherPanel.has-sensors .weather-icon svg{width:clamp(32px,5.6vh,62px)!important;height:clamp(32px,5.6vh,62px)!important;flex-basis:clamp(32px,5.6vh,62px)!important}#weatherPanel.has-sensors .forecast-rail{height:100%!important}#weatherPanel.has-sensors .forecast .icon{width:22px!important;height:22px!important}}
+@media (orientation:portrait),(max-width:760px){#weatherPanel.has-sensors{height:auto!important;grid-auto-rows:auto!important}.sensor-section{min-height:82px}.sensor-value{font-size:26px}}
+
+.sensor-settings{display:flex;align-items:center;justify-content:center;min-width:32px}.sensor-dialog-top button{display:flex;align-items:center;justify-content:center}.sensor-form{-webkit-overflow-scrolling:touch;min-height:0}.sensor-dialog{max-height:85vh}.sensor-value{font-size:clamp(20px,3.8vh,38px)}
+</style><style id="sensor-layout-v2">
+/* Domotique : mise en page finale, sans modification des données. */
+.help-top .project-credit{display:block;color:#bcd3e5;font-size:11px;line-height:1.3;margin-top:5px;font-weight:400;overflow-wrap:break-word}
+#weatherPanel.has-sensors .forecast-rail{margin:0!important;padding:0!important;min-height:0!important;overflow:hidden!important}
+#weatherPanel.has-sensors .forecasts{height:100%!important;min-height:0!important;margin:0!important;padding:0!important;align-items:stretch!important}
+#weatherPanel.has-sensors .forecasts .forecast{box-sizing:border-box!important;display:grid!important;grid-template-rows:auto minmax(14px,1fr) auto auto!important;align-items:center!important;justify-items:center!important;justify-content:stretch!important;align-content:stretch!important;height:100%!important;min-height:0!important;padding:5px 3px!important;gap:3px!important;font-size:clamp(10px,1.15vw,15px)!important;line-height:1.05!important}
+#weatherPanel.has-sensors .forecasts .forecast>*{margin:0!important;min-height:0!important;max-width:100%}
+#weatherPanel.has-sensors .forecasts .forecast .icon{width:26px!important;height:26px!important;max-height:100%!important;display:flex!important;align-items:center;justify-content:center}
+#weatherPanel.has-sensors .forecasts .forecast .icon svg{width:100%!important;height:100%!important;max-height:100%!important}
+#weatherPanel.has-sensors .forecast .temp{font-size:clamp(15px,1.6vw,22px)!important;line-height:1.05!important}
+#weatherPanel.has-sensors .forecast .chance{display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;font-size:clamp(10px,1vw,13px)!important;line-height:1.1!important;white-space:nowrap!important;padding:0!important}
+#weatherPanel.has-sensors .forecast .chance svg{width:12px!important;height:12px!important;flex:0 0 12px!important}
+#weatherPanel.has-sensors .sensor-section{padding-top:8px;justify-content:stretch;overflow:hidden}
+#weatherPanel.has-sensors .sensor-head{margin-bottom:6px;line-height:1.15;flex:0 0 auto}
+#weatherPanel.has-sensors .sensor-grid{min-height:0;align-items:stretch;grid-gap:7px}
+#weatherPanel.has-sensors .sensor-tile{padding:5px 4px;gap:4px;min-height:0}
+#weatherPanel.has-sensors .sensor-name{font-size:clamp(10px,1.05vw,14px)}
+#weatherPanel.has-sensors .sensor-meta{font-size:clamp(9px,.95vw,12px)}
+#weatherPanel.has-sensors .sensor-value{font-size:clamp(22px,3.8vh,38px);line-height:1.02}
+
+@media (orientation:landscape) and (min-width:761px) and (min-height:520px){
+ .shell{grid-template-rows:minmax(0,3fr) minmax(0,2fr)!important;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))!important}
+ #weatherPanel.has-sensors{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;grid-template-rows:clamp(30px,4.2vh,42px) clamp(20px,2.7vh,26px) minmax(18px,1fr) minmax(20px,1fr) clamp(25px,3.8vh,36px) clamp(82px,12.4vh,114px) clamp(83px,13.3vh,124px)!important;gap:clamp(5px,.9vh,9px) clamp(8px,1.2vw,15px)!important;padding:clamp(10px,1.5vh,16px) clamp(12px,1.5vw,20px)!important;align-content:stretch!important}
+ #weatherPanel.has-sensors .weather-title,#weatherPanel.has-sensors .weather-solar-row,#weatherPanel.has-sensors .weather-details,#weatherPanel.has-sensors .forecast-rail,#weatherPanel.has-sensors .sensor-section{grid-column:1/-1!important}
+ #weatherPanel.has-sensors .weather-title{grid-row:1!important}
+ #weatherPanel.has-sensors .weather-solar-row{grid-row:2!important}
+ #weatherPanel.has-sensors .weather-current{grid-column:1!important;grid-row:3/5!important;min-height:0!important;margin:0!important;gap:clamp(6px,1vw,12px)!important;justify-content:center!important}
+ #weatherPanel.has-sensors .weather-current .temperature{font-size:clamp(38px,7.7vh,76px)!important;line-height:1!important}
+ #weatherPanel.has-sensors .weather-icon,#weatherPanel.has-sensors .weather-icon svg{width:clamp(34px,6vh,60px)!important;height:clamp(34px,6vh,60px)!important;flex-basis:clamp(34px,6vh,60px)!important}
+ #weatherPanel.has-sensors .weather-summary{grid-column:2!important;grid-row:3!important;font-size:clamp(13px,1.5vw,20px)!important;line-height:1.2!important;flex-wrap:wrap;align-content:center!important;align-items:flex-end!important;justify-content:flex-start!important}
+ #weatherPanel.has-sensors .facts{grid-column:2!important;grid-row:4!important;font-size:clamp(10px,1.15vw,15px)!important;text-align:left!important;align-items:flex-start!important;justify-content:flex-start!important;line-height:1.35!important;white-space:normal!important}
+ #weatherPanel.has-sensors .weather-summary,#weatherPanel.has-sensors .facts,#weatherPanel.has-sensors .weather-details{margin:0!important;min-height:0!important}
+ #weatherPanel.has-sensors .weather-details{grid-row:5!important}
+ #weatherPanel.has-sensors .weather-detail{min-height:0!important;padding:3px 6px!important}
+ #weatherPanel.has-sensors .forecast-rail{grid-row:6!important;height:100%!important}
+ #weatherPanel.has-sensors .sensor-section{grid-row:7!important}
+}
+@media (orientation:landscape) and (min-width:761px) and (min-height:520px) and (max-height:740px){
+ #weatherPanel.has-sensors{grid-template-rows:29px 19px minmax(16px,1fr) minmax(16px,1fr) 25px clamp(67px,11vh,82px) clamp(64px,11vh,82px)!important;gap:4px 8px!important;padding:7px 10px!important}
+ #weatherPanel.has-sensors .weather-current .temperature{font-size:clamp(33px,6vh,45px)!important}
+ #weatherPanel.has-sensors .weather-icon,#weatherPanel.has-sensors .weather-icon svg{width:33px!important;height:33px!important;flex-basis:33px!important}
+ #weatherPanel.has-sensors .weather-summary{font-size:13px!important}
+ #weatherPanel.has-sensors .facts{font-size:10px!important}
+ #weatherPanel.has-sensors .forecasts .forecast{padding:3px 2px!important;gap:1px!important}
+ #weatherPanel.has-sensors .forecasts .forecast .icon{width:20px!important;height:20px!important}
+ #weatherPanel.has-sensors .sensor-section{padding-top:4px}
+ #weatherPanel.has-sensors .sensor-head{margin-bottom:3px}
+ #weatherPanel.has-sensors .sensor-tile{padding:2px;gap:2px}
+ #weatherPanel.has-sensors .sensor-value{font-size:24px!important}
+}
+@media (orientation:portrait),(max-width:760px){
+ #weatherPanel.has-sensors{gap:9px!important}
+ #weatherPanel.has-sensors .forecast-rail{height:100px!important;min-height:100px!important;flex:0 0 100px!important}
+ #weatherPanel.has-sensors .sensor-section{min-height:103px!important;flex-shrink:0!important}
+ #weatherPanel.has-sensors .sensor-grid{height:auto!important;min-height:71px!important}
+}
+
+/* Une seule icône de réglages, SVG et couleur héritée du thème. */
+#themeToggle .theme-icon,#themeToggle .theme-icon svg,.sensor-settings .settings-gear{width:24px!important;height:24px!important;display:block!important;flex-shrink:0}
+.sensor-settings{color:inherit!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:36px;padding:4px 8px}
+/* Aide contextuelle : repères mesurés à partir des commandes réelles. */
+.help-overlay{background:rgba(4,10,20,.62)!important;isolation:isolate}
+#helpLabels{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:1}
+.help-top{top:max(5px,env(safe-area-inset-top,0px))!important;left:50%!important;right:auto!important;transform:translateX(-50%);width:max-content;max-width:62vw;padding:6px 45px 6px 12px!important;background:#15263a;border:1px solid #6f9cbd;border-radius:12px;box-shadow:0 6px 18px #0004;justify-content:center!important}
+.help-top strong{font-size:15px!important;line-height:1.15}.help-top small{font-size:11px!important;line-height:1.2;margin-top:3px!important}
+.help-top .project-credit{font-size:10px!important;opacity:.85}
+.help-close{width:32px!important;height:32px!important;top:50%!important;right:6px!important;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;font-size:23px!important;line-height:1!important;padding:0!important}
+.help-hit{position:absolute;pointer-events:auto!important;background:rgba(149,211,255,.07);border:1.5px solid #a6dfff;border-radius:9px;color:#e7f5ff;padding:0;box-shadow:0 0 0 1px #0e223c80;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;overflow:hidden;touch-action:manipulation;cursor:pointer}
+.help-hit:active{transform:none}.help-hit.is-selected{border:2px solid #d5f1ff;background:rgba(140,209,255,.16);box-shadow:0 0 0 2px #8bcdfd50}
+.help-hit-label{max-width:calc(100% - 6px);padding:3px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#173650;color:#fff;border-radius:5px;font-size:clamp(10px,1.15vw,14px);line-height:1.15;font-weight:650;pointer-events:none}
+.help-hit-dot{position:absolute;right:1px;top:1px;width:13px;height:13px;line-height:13px;border-radius:50%;background:#c9ebff;color:#16364f;font-size:10px;font-weight:800;text-align:center;pointer-events:none}
+.help-context{position:absolute;z-index:3;max-width:calc(100vw - 24px);width:245px;padding:10px 12px;border:1px solid #9edbff;border-radius:11px;background:#d9efff;color:#17364e;box-shadow:0 6px 24px #0006;pointer-events:none;line-height:1.3;text-align:left;font-size:12px}
+.help-context strong{display:block;color:#112c42;font-size:14px;margin-bottom:4px}.help-context span{display:block}
+.help-options{bottom:max(7px,env(safe-area-inset-bottom,0px))!important;padding:6px 10px!important;font-size:11px!important}
+@media (max-width:760px){.help-top{max-width:90vw!important;width:300px;padding-left:9px!important}.help-top strong{font-size:14px!important}.help-context{width:215px}.help-hit-label{font-size:10px!important}}
+</style></head>
 <body>
 <div class="shell">
   <main class="dashboard">
@@ -3244,7 +3324,7 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
         <div class="date" id="date">Chargement…</div>
         <div class="clock-actions" id="clockActions">
           <button id="clockTimerButton" class="clock-mini-button" type="button" aria-label="Ouvrir le minuteur indépendant" title="Minuteur indépendant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l3 2M9 2h6M18 5l2 2"></path></svg><span class="clock-timer-caption">Minuteur</span><span id="clockTimerBadge" class="clock-timer-badge" hidden></span></button>
-          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Réglages d’apparence" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" title="Choisir l'apparence"><span id="themeSymbol" class="theme-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h5m4 0h7M4 12h2m4 0h10M4 17h10m4 0h2"></path><circle cx="11" cy="7" r="2"></circle><circle cx="8" cy="12" r="2"></circle><circle cx="16" cy="17" r="2"></circle></svg></span></button>
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Réglages d’apparence" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" title="Choisir l'apparence"><span id="themeSymbol" class="theme-icon" aria-hidden="true"><svg class="settings-gear" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7Q24 5.5 28 7L29 12L32 14L37 12.5Q40 15 41 19L37 22V26L41 29Q40 33 37 35.5L32 34L29 36L28 41Q24 42.5 20 41L19 36L16 34L11 35.5Q8 33 7 29L11 26V22L7 19Q8 15 11 12.5L16 14L19 12Z"/><circle cx="24" cy="24" r="6.5"/></svg></span></button>
           <div class="theme-menu" id="themeMenu" role="group" aria-label="Apparence du tableau de bord">
             <div class="clock-menu-heading">THÈME</div>
             <button type="button" class="theme-choice" data-theme-choice="light"><span class="theme-menu-icon" id="themeMenuSun" aria-hidden="true"></span> Clair <span class="theme-check" aria-hidden="true"></span></button>
@@ -3254,7 +3334,7 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
             <div class="clock-menu-heading">STYLE DE L’HORLOGE</div>
             <button type="button" class="theme-choice clock-choice" data-clock-style="classic">Classique <span class="theme-check" aria-hidden="true"></span></button>
             <button type="button" class="theme-choice clock-choice" data-clock-style="flip">À volets basculants <span class="theme-check" aria-hidden="true"></span></button>
-            <button type="button" class="theme-choice" id="clockCustomizeOpen"><span class="theme-menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h5m4 0h7M4 12h2m4 0h10M4 17h10m4 0h2"></path><circle cx="11" cy="7" r="2"></circle><circle cx="8" cy="12" r="2"></circle><circle cx="16" cy="17" r="2"></circle></svg></span> Personnaliser…</button>
+            <button type="button" class="theme-choice" id="clockCustomizeOpen"><span class="theme-menu-icon" aria-hidden="true"><svg class="settings-gear" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7Q24 5.5 28 7L29 12L32 14L37 12.5Q40 15 41 19L37 22V26L41 29Q40 33 37 35.5L32 34L29 36L28 41Q24 42.5 20 41L19 36L16 34L11 35.5Q8 33 7 29L11 26V22L7 19Q8 15 11 12.5L16 14L19 12Z"/><circle cx="24" cy="24" r="6.5"/></svg></span> Personnaliser…</button>
           </div>
         </div>
       </div>
@@ -3318,7 +3398,7 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
       </div>
     </div>
   </section>
-  <footer class="concept-credit" aria-label="Origine du projet">iPad Radio Weather Clock - Vince - Nov. 26<span id="appBuildVersion"></span></footer>
+  
 </div>
 <div class="big-clock-overlay" id="bigClockOverlay" role="dialog" aria-modal="true" aria-label="Horloge en plein écran" aria-hidden="true"><button class="big-clock-exit" id="bigClockClose" type="button">Fermer</button><div class="big-clock-display" id="bigClockDisplay">--:--</div><div class="big-clock-date" id="bigClockDate"></div></div>
 <div class="timer-toast" id="timerToast" role="alert" aria-live="assertive"></div>
@@ -3333,7 +3413,7 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
   </section>
 </div>
 <div id="helpOverlay" class="help-overlay" aria-hidden="true" role="dialog" aria-label="Aide sur les fonctions">
-  <div class="help-top"><div><strong>Aide · Les fonctions</strong><small>Les repères sont affichés directement sur le tableau de bord</small></div><button type="button" class="help-close" id="helpClose" aria-label="Fermer l’aide">×</button></div>
+  <div class="help-top"><div><strong>Aide · Les fonctions</strong><small>Touchez un repère pour découvrir sa fonction.</small><small class="project-credit">iPad Radio Weather Clock - Vince - Nov. 26<span id="appBuildVersion"></span></small></div><button type="button" class="help-close" id="helpClose" aria-label="Fermer l’aide">×</button></div>
   <div id="helpLabels"></div>
   <label class="help-options"><input type="checkbox" id="helpDontShow"> Ne plus afficher au démarrage</label>
 </div>
@@ -5333,7 +5413,7 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
   }
   function normalizeRegion(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
   function backupPayload(){
-    return {format:'radio-ipad-sauvegarde',version:1,exportedAt:new Date().toISOString(),
+    return {sensors:window.dashboardSensorsExport?window.dashboardSensorsExport():null,format:'radio-ipad-sauvegarde',version:1,exportedAt:new Date().toISOString(),
       radios:{favorites:fav,others:other,selected:selected,otherSort:radioOtherSort,otherAddedOrder:otherAddedOrder},
       weather:{places:weatherPlaces.filter(function(p){return p.id!=='local';}),defaultCity:weatherDefault,sort:weatherSortMode,addedOrder:weatherAddedOrder},
       settings:{theme:activeTheme,dimEnabled:dimEnabled,autoTheme:autoTheme,clockStyle:clockStyle,clockPreferences:clockPrefs,
@@ -5363,7 +5443,8 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
     if(data.settings&&['classic','flip'].indexOf(data.settings.clockStyle)>=0){clockStyle=data.settings.clockStyle;store('radio.clock.style',clockStyle);refreshFlipMode();}
     if(data.settings&&data.settings.clockPreferences){clockPrefs=cleanClockSettings(data.settings.clockPreferences);saveClockPrefs();}
     if(data.settings&&typeof data.settings.helpAtLaunch==='boolean')store('radio.help.dontShow',data.settings.helpAtLaunch?'no':'yes');
-    applyClockPreferences();render();powerUI();set('playStatus','Radio éteinte');
+    if(data.sensors&&window.dashboardSensorsImport)window.dashboardSensorsImport(data.sensors);
+applyClockPreferences();render();powerUI();set('playStatus','Radio éteinte');
     return true;
   }
   function importBackupFile(file,onDone){
@@ -5933,27 +6014,51 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
   var helpOverlay=el('helpOverlay');
   function positionHelpTags(){
     var labels=el('helpLabels');labels.textContent='';
-    var isPortrait=innerHeight>innerWidth;
-    var specs=isPortrait?[
-      {title:'Horloge',body:'Touchez les chiffres pour l’horloge XXL.',x:.5,y:.20},
-      {title:'Réglages',body:'Thème, couleurs, polices et volets.',x:.5,y:.34},
-      {title:'Météo',body:'Villes, localisation, prévisions et qualité de l’air.',x:.5,y:.51},
-      {title:'Commandes',body:'Veille douce et aide sur l’horloge ; Sommeil près de Power.',x:.5,y:.67},
-      {title:'Radios',body:'Favorites, recherche et classement des stations.',x:.5,y:.81}
-    ]:[
-      {title:'Horloge',body:'Touchez les chiffres pour l’affichage XXL.',x:.25,y:.22},
-      {title:'Météo',body:'Ville, prévisions et air / pollens.',x:.76,y:.22},
-      {title:'Réglages',body:'Thème, polices, couleurs et volets.',x:.25,y:.43},
-      {title:'Sommeil',body:'Power lance la radio ; Sommeil passe à 60, 45, 30, 15 min puis arrêt.',x:.76,y:.73},
-      {title:'Radios',body:'Favorites et autres stations : ajouter et trier.',x:.39,y:.76}
+    var specs=[
+      ['#themeToggle','Apparence','Réglages de l’horloge','Style, couleurs, police et thème clair ou sombre.'],
+      ['#clockDisplay','Horloge XXL','Horloge plein écran','Touchez les chiffres pour agrandir l’horloge.'],
+      ['#dimButton','Veille douce','Veille douce','Atténue automatiquement l’interface après inactivité.'],
+      ['#clockTimerButton','Minuteur','Minuteur indépendant','Programmez une alarme sonore.'],
+      ['#city','Localité météo','Localité météo','Choisissez la ville ou votre position actuelle.'],
+      ['#cityManage','Villes','Villes favorites','Ajoutez et organisez vos localités.'],
+      ['.sensor-settings','Capteurs','Réglages météo et capteurs','Connectez Netatmo et Tado, puis choisissez les mesures.'],
+      ['#weatherPanel .weather-current','Météo actuelle','Météo actuelle','Température et conditions de la localité choisie.'],
+      ['#forecastRail','Prévisions','Prévisions horaires','Parcourez les 12 prochaines heures et le risque de pluie.'],
+      ['#weatherPanel .air-detail','Air et pollens','Air et pollens','Consultez la qualité de l’air et les allergènes.'],
+      ['#weatherPanel .sensor-section','Mesures à la maison','Mesures à la maison','Températures, humidité et demande de chauffage de vos capteurs.'],
+      ['#favorites .station','Radios favorites','Radios favorites','Sélectionnez une station parmi vos favorites.'],
+      ['#favorites .more-tile','Réglages radio','Réglages radio','Recherchez, ajoutez et organisez vos stations.'],
+      ['#power','Marche / Arrêt','Marche / Arrêt','Allumez ou éteignez la radio.'],
+      ['#timerButton','Sommeil','Sommeil radio','Programmez l’arrêt automatique de la radio.'],
+      ['.radio-layout .now','Station en cours','Station en cours','Station, état et titre ou artiste si disponibles.']
     ];
+    var hitList=[],active=null,bubble=make('div','help-context');bubble.hidden=true;bubble.setAttribute('role','status');bubble.setAttribute('aria-live','polite');
+    function selectHit(hit,spec){
+      if(active){active.classList.remove('is-selected');active.setAttribute('aria-pressed','false');}active=hit;active.classList.add('is-selected');active.setAttribute('aria-pressed','true');
+      bubble.textContent='';bubble.appendChild(make('strong','',spec[2]));bubble.appendChild(make('span','',spec[3]));bubble.hidden=false;
+      var r=hit.getBoundingClientRect(),bw=bubble.offsetWidth,bh=bubble.offsetHeight;
+      var header=helpOverlay.querySelector('.help-top').getBoundingClientRect(),footer=helpOverlay.querySelector('.help-options').getBoundingClientRect();
+      var lo=Math.max(8,header.bottom+7),hi=Math.max(lo,Math.min(innerHeight-8,footer.top-7)-bh);
+      var y=r.bottom+8;if(y>hi)y=r.top-bh-8;if(y<lo)y=Math.max(lo,Math.min(hi,r.top+(r.height-bh)/2));
+      var x=r.left+(r.width-bw)/2;
+      if(y<r.bottom&&y+bh>r.top){if(r.right+bw+8<=innerWidth-8)x=r.right+8;else if(r.left-bw-8>=8)x=r.left-bw-8;}
+      bubble.style.left=Math.max(8,Math.min(innerWidth-bw-8,x))+'px';bubble.style.top=Math.max(lo,Math.min(hi,y))+'px';
+    }
     specs.forEach(function(spec){
-      var label=make('div','help-tag');label.appendChild(make('strong','',spec.title));label.appendChild(make('span','',spec.body));labels.appendChild(label);
-      var rect=label.getBoundingClientRect(),w=rect.width||205,h=rect.height||60;
-      var x=Math.max(12,Math.min(innerWidth-w-12,innerWidth*spec.x-w/2));
-      var y=Math.max(78,Math.min(innerHeight-h-77,innerHeight*spec.y-h/2));
-      label.style.left=x+'px';label.style.top=y+'px';
+      var targets=document.querySelectorAll(spec[0]);
+      Array.prototype.forEach.call(targets,function(target,index){
+        var r=target.getBoundingClientRect(),left=Math.max(0,r.left),top=Math.max(0,r.top),right=Math.min(innerWidth,r.right),bottom=Math.min(innerHeight,r.bottom),w=right-left,h=bottom-top;
+        if(w<14||h<14||target.hidden||getComputedStyle(target).visibility==='hidden')return;
+        var hit=make('button','help-hit');hit.type='button';hit.setAttribute('aria-label',spec[2]+' : '+spec[3]);hit.setAttribute('aria-pressed','false');hit.title=spec[2];
+        hit.style.left=left+'px';hit.style.top=top+'px';hit.style.width=w+'px';hit.style.height=h+'px';
+        if(w>=86&&h>=27&&(spec[0]!=='#favorites .station'||index===0))hit.appendChild(make('span','help-hit-label',spec[1]));else hit.appendChild(make('span','help-hit-dot','i'));
+        hit.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();selectHit(hit,spec);});labels.appendChild(hit);hitList.push({hit:hit,spec:spec});
+      });
     });
+    labels.appendChild(bubble);
+    // Une explication est immédiatement visible ; les autres apparaissent au toucher.
+    var initial=hitList.filter(function(x){return x.spec[0]==='#themeToggle';})[0]||hitList[0];
+    if(initial)selectHit(initial.hit,initial.spec);
   }
   function showHelp(){
     closeTools();closeThemeMenu();clearDim();helpOverlay.classList.add('open');helpOverlay.setAttribute('aria-hidden','false');
@@ -5965,7 +6070,7 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
     store('radio.help.dontShow',el('helpDontShow').checked?'yes':'no');scheduleDim(25000);
   }
   el('helpOpen').addEventListener('click',showHelp);
-  el('helpClose').addEventListener('click',closeHelp);
+  el('helpClose').addEventListener('click',closeHelp);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&helpOverlay.classList.contains('open'))closeHelp();});
   helpOverlay.addEventListener('click',function(e){if(e.target===helpOverlay)closeHelp();});
   el('helpDontShow').addEventListener('change',function(){store('radio.help.dontShow',this.checked?'yes':'no');});
   window.addEventListener('resize',function(){if(helpOverlay.classList.contains('open'))positionHelpTags();});
@@ -6312,5 +6417,33 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
 
 })();
 </script>
-</body>
+<script>/* Dashboard iPad — capteurs, compatible JS ES5/Safari iOS 12. */
+(function(){'use strict';
+var WORKER='https://dashboard-domotique.hnjdtkn7tk.workers.dev', KEY='dashboard.sensors.v1', AUTH='dashboard.sensors.key', panel=document.getElementById('weatherPanel');if(!panel)return;
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function read(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var cfg=read(KEY,{url:'',selected:[],humidity:false,heat:false,city:''}),key=read(AUTH,''),samples=read('dashboard.sensors.cache.v1',[]),page=0,busy=false,failed=false,modal=null;
+function clean(c){c=c||{};return {url:WORKER,selected:Array.isArray(c.selected)?c.selected.filter(function(x){return x&&typeof x.id==='string';}).slice(0,40).map(function(x){return {id:x.id,label:String(x.label||'').slice(0,60),provider:x.provider==='netatmo'?'netatmo':'tado'};}):[],humidity:!!c.humidity,heat:!!c.heat,city:typeof c.city==='string'?c.city:''};}
+cfg=clean(cfg);window.dashboardSensorsExport=function(){return clean(cfg);};window.dashboardSensorsImport=function(c){cfg=clean(c);save(KEY,cfg);page=0;render();refresh();};
+var settings=el('button','sensor-settings');settings.innerHTML="<svg class=\"settings-gear\" viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 7Q24 5.5 28 7L29 12L32 14L37 12.5Q40 15 41 19L37 22V26L41 29Q40 33 37 35.5L32 34L29 36L28 41Q24 42.5 20 41L19 36L16 34L11 35.5Q8 33 7 29L11 26V22L7 19Q8 15 11 12.5L16 14L19 12Z\"/><circle cx=\"24\" cy=\"24\" r=\"6.5\"/></svg>";settings.type='button';settings.setAttribute('aria-label','Météo et capteurs');settings.title='Météo et capteurs';(document.getElementById('weatherActions')||panel).appendChild(settings);
+var section=el('section','sensor-section');section.hidden=true;panel.appendChild(section);
+var head=el('div','sensor-head');head.appendChild(el('span','','MESURES À LA MAISON'));var status=el('span','sensor-status');head.appendChild(status);section.appendChild(head);
+var rail=el('div','sensor-rail');section.appendChild(rail);
+function button(txt,action){var b=el('button','sensor-button',txt);b.type='button';b.onclick=action;return b;}
+function activeCity(){try{return localStorage.getItem('radio.city')||'local';}catch(e){return 'local';}}
+function show(){return !!key&&cfg.selected.length>0&&(!cfg.city||cfg.city===activeCity());}
+function match(id){return samples.filter(function(s){return s.id===id;})[0];}
+function render(){var visible=show();section.hidden=!visible;panel.classList.toggle('has-sensors',visible);if(!visible)return;var count=cfg.selected.length, pages=Math.ceil(count/4);page=Math.min(page,pages-1);status.textContent=failed?'Hors connexion':busy?'Actualisation…':pages>1?(page+1)+' / '+pages:'';rail.textContent='';var prev=button('‹',function(){page=(page+pages-1)%pages;render();});prev.setAttribute('aria-label','Capteurs précédents');if(pages>1)rail.appendChild(prev);var grid=el('div','sensor-grid');rail.appendChild(grid);var items=cfg.selected.slice(page*4,page*4+4);grid.style.gridTemplateColumns='repeat('+items.length+', minmax(0,1fr))';items.forEach(function(c){var s=match(c.id),tile=el('div','sensor-tile '+c.provider);var stale=!s||!s.timestamp||Date.now()-s.timestamp>(c.provider==='netatmo'?20:45)*60000||s.stale; if(stale)tile.classList.add('sensor-stale');tile.appendChild(el('span','sensor-name',c.label||s&&s.name||c.id));var val=s&&typeof s.temperature==='number'?s.temperature.toFixed(1).replace('.',',')+'°':'—';tile.appendChild(el('strong','sensor-value',val));var meta=(cfg.humidity&&s&&typeof s.humidity==='number'?Math.round(s.humidity)+' % · ':'')+(cfg.heat&&s&&typeof s.heating==='number'?(s.heating>0?'♨ ':''):'')+(c.provider==='netatmo'?'Netatmo':'Tado°');tile.appendChild(el('small','sensor-meta',meta));if(stale&&s&&s.timestamp)tile.title='Dernière mesure : '+new Date(s.timestamp).toLocaleString('fr-BE');grid.appendChild(tile);});if(pages>1){var next=button('›',function(){page=(page+1)%pages;render();});next.setAttribute('aria-label','Capteurs suivants');rail.appendChild(next);}}
+function endpoint(){return WORKER+'/api/sensors';}
+function refresh(){if(busy||!cfg.url||!key)return Promise.resolve(false);busy=true;render();return Promise.resolve().then(function(){return fetch(endpoint(),{headers:{Authorization:'Bearer '+key},cache:'no-store',redirect:'error'});}).then(function(r){if(!r.ok)throw Error('Connexion refusée ('+r.status+')');return r.json();}).then(function(data){if(!Array.isArray(data.sensors))throw Error('Réponse non reconnue');samples=data.sensors;save('dashboard.sensors.cache.v1',samples);failed=!!data.errors&&Object.keys(data.errors).length>0;return true;}).catch(function(){failed=true;samples=samples.map(function(s){s.stale=true;return s;});return false;}).then(function(ok){busy=false;render();return ok;});}
+function close(){if(modal){modal.parentNode.removeChild(modal);modal=null;settings.focus();}}
+function open(){if(modal)return;modal=el('div','sensor-overlay');var box=el('div','sensor-dialog');box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');modal.appendChild(box);document.body.appendChild(modal);var top=el('div','sensor-dialog-top');top.appendChild(el('h2','','Météo et capteurs'));var x=button('×',close);x.setAttribute('aria-label','Fermer');top.appendChild(x);box.appendChild(top);var form=el('div','sensor-form');box.appendChild(form);function field(label,type,value){var l=el('label','sensor-field',label),i=el('input');i.type=type;i.value=value;i.autocomplete='off';l.appendChild(i);form.appendChild(l);return i;}var url=field('Adresse HTTPS du Worker','url',cfg.url),secret=field('Clé de lecture (privée)','password',key),msg=el('p','sensor-message','Connecte les comptes dans le Worker, puis actualise la liste.');url.readOnly=true;var list=el('div','sensor-list');function check(label,value,cb){var l=el('label','sensor-check'),i=el('input');i.type='checkbox';i.checked=value;i.onchange=function(){cb(i.checked);};l.appendChild(i);l.appendChild(el('span','',label));return l;}
+function persist(){save(KEY,cfg);save(AUTH,key);render();}function options(){list.textContent='';['netatmo','tado'].forEach(function(provider){list.appendChild(el('h3','',provider==='netatmo'?'Netatmo · stations et modules':'Tado° · pièces'));var group=samples.filter(function(s){return s.provider===provider;});if(!group.length)list.appendChild(el('p','sensor-message','Aucun capteur récupéré'));group.forEach(function(s){var current=cfg.selected.filter(function(c){return c.id===s.id;})[0];var line=check(s.name,!!current,function(v){if(v){if(provider==='netatmo')cfg.selected=cfg.selected.filter(function(c){return c.provider!=='netatmo';});cfg.selected.push({id:s.id,label:s.name,provider:provider});}else cfg.selected=cfg.selected.filter(function(c){return c.id!==s.id;});persist();options();});list.appendChild(line);});});if(cfg.selected.length){list.appendChild(el('h3','','Ordre et noms affichés'));cfg.selected.forEach(function(c,i){var row=el('div','sensor-order');var name=el('input');name.value=c.label;name.setAttribute('aria-label','Nom affiché');name.onchange=function(){c.label=name.value.slice(0,60);persist();};row.appendChild(name);row.appendChild(button('↑',function(){if(i>0){cfg.selected.splice(i,1);cfg.selected.splice(i-1,0,c);persist();options();}}));row.appendChild(button('↓',function(){if(i<cfg.selected.length-1){cfg.selected.splice(i,1);cfg.selected.splice(i+1,0,c);persist();options();}}));row.appendChild(button('×',function(){cfg.selected.splice(i,1);persist();options();}));list.appendChild(row);});}}
+form.appendChild(button('Connexion / actualiser les capteurs',function(){cfg.url=url.value.trim();key=secret.value.trim();persist();msg.textContent='Connexion…';refresh().then(function(ok){msg.textContent=ok?(failed?'Une source est indisponible.':'Liste actualisée.'):'Connexion impossible. Vérifie le Worker et la clé.';options();});}));form.appendChild(msg);form.appendChild(list);form.appendChild(check('Afficher l’humidité',cfg.humidity,function(v){cfg.humidity=v;persist();}));form.appendChild(check('Afficher la demande de chauffage',cfg.heat,function(v){cfg.heat=v;persist();}));form.appendChild(check('Uniquement pour la ville météo actuellement sélectionnée',!!cfg.city,function(v){cfg.city=v?activeCity():'';persist();}));form.appendChild(button('Terminé',close));options();x.focus();}
+settings.onclick=open;document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});setInterval(function(){render();},5000);setInterval(refresh,5*60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh();});window.addEventListener('online',refresh);render();refresh();
+/* Démo locale uniquement, jamais activée dans le dashboard de production. */
+if(document.documentElement.hasAttribute('data-sensor-demo')){samples=[{id:'n1',name:'Maison · Extérieur',provider:'netatmo',temperature:6.8,humidity:84},{id:'t1',name:'Salle de bain',provider:'tado',temperature:22.1,humidity:56,heating:25},{id:'t2',name:'Salon',provider:'tado',temperature:21.4,humidity:48,heating:0},{id:'t3',name:'Cuisine',provider:'tado',temperature:20.8,humidity:51,heating:0}];samples.forEach(function(s){s.timestamp=Date.now();});cfg.selected=samples.map(function(s){return {id:s.id,label:s.name.replace('Maison · ',''),provider:s.provider};});cfg.url='';cfg.humidity=true;cfg.city='';render();}
+})();
+</script></body>
 </html>
