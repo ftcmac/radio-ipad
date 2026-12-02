@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10192a">
-<meta name="radio-app-release" content="2026.12.02.01">
-<meta name="radio-app-release-notes" content="Capteurs Netatmo et Tado facultatifs|Météo et radio conservées">
+<meta name="radio-app-release" content="2026.12.02.03">
+<meta name="radio-app-release-notes" content="Prévisions complètes|Disposition compacte des capteurs|Signature déplacée dans Aide|Version de test indépendante">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Ma radio">
@@ -3239,6 +3239,55 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
 @media (orientation:portrait),(max-width:760px){#weatherPanel.has-sensors{height:auto!important;grid-auto-rows:auto!important}.sensor-section{min-height:82px}.sensor-value{font-size:26px}}
 
 .sensor-settings{display:flex;align-items:center;justify-content:center;min-width:32px}.sensor-dialog-top button{display:flex;align-items:center;justify-content:center}.sensor-form{-webkit-overflow-scrolling:touch;min-height:0}.sensor-dialog{max-height:85vh}.sensor-value{font-size:clamp(20px,3.8vh,38px)}
+</style><style id="sensor-layout-v2">
+/* Domotique : correctif de mise en page v3, ne modifie pas les données. */
+.help-top .project-credit{display:block;color:#bcd3e5;font-size:11px;line-height:1.3;margin-top:5px;font-weight:400;overflow-wrap:break-word}
+#weatherPanel.has-sensors .forecast-rail{margin:0!important;padding:0!important;min-height:0!important;overflow:hidden!important}
+#weatherPanel.has-sensors .forecasts{height:100%!important;min-height:0!important;margin:0!important;padding:0!important;align-items:stretch!important}
+#weatherPanel.has-sensors .forecasts .forecast{box-sizing:border-box!important;display:grid!important;grid-template-rows:auto minmax(14px,1fr) auto auto!important;align-items:center!important;justify-items:center!important;justify-content:stretch!important;align-content:stretch!important;height:100%!important;min-height:0!important;padding:3px 2px!important;gap:1px!important;font-size:clamp(10px,1.15vw,15px)!important;line-height:1.05!important}
+#weatherPanel.has-sensors .forecasts .forecast>*{margin:0!important;min-height:0!important;max-width:100%}
+#weatherPanel.has-sensors .forecasts .forecast .icon{width:24px!important;height:24px!important;max-height:100%!important;display:flex!important;align-items:center;justify-content:center}
+#weatherPanel.has-sensors .forecasts .forecast .icon svg{width:100%!important;height:100%!important;max-height:100%!important}
+#weatherPanel.has-sensors .forecast .temp{font-size:clamp(15px,1.6vw,22px)!important;line-height:1.05!important}
+#weatherPanel.has-sensors .forecast .chance{display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;font-size:clamp(10px,1vw,13px)!important;line-height:1.1!important;white-space:nowrap!important;padding:0!important}
+#weatherPanel.has-sensors .forecast .chance svg{width:12px!important;height:12px!important;flex:0 0 12px!important}
+#weatherPanel.has-sensors .sensor-section{padding-top:4px;justify-content:stretch;overflow:hidden}
+#weatherPanel.has-sensors .sensor-head{margin-bottom:3px;line-height:1.15;flex:0 0 auto}
+#weatherPanel.has-sensors .sensor-grid{min-height:0;align-items:stretch}
+#weatherPanel.has-sensors .sensor-tile{padding:3px 4px;gap:2px;min-height:0}
+#weatherPanel.has-sensors .sensor-name{font-size:clamp(10px,1.05vw,14px)}
+#weatherPanel.has-sensors .sensor-meta{font-size:clamp(9px,.95vw,12px)}
+#weatherPanel.has-sensors .sensor-value{font-size:clamp(22px,3.8vh,38px);line-height:1.02}
+@media (orientation:landscape) and (min-width:761px) and (min-height:520px){
+ #weatherPanel.has-sensors{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:clamp(29px,4vh,40px) clamp(18px,2.4vh,24px) minmax(35px,1fr) clamp(18px,2.4vh,25px) clamp(15px,2.1vh,21px) clamp(25px,3.5vh,34px) clamp(74px,10.8vh,100px) clamp(67px,11vh,96px)!important;gap:3px!important;padding-top:9px!important;padding-bottom:9px!important;align-content:stretch!important}
+ #weatherPanel.has-sensors .weather-current{min-height:0!important;margin:0!important;gap:12px!important}
+ #weatherPanel.has-sensors .weather-current .temperature{font-size:clamp(35px,6.6vh,74px)!important;line-height:1!important}
+ #weatherPanel.has-sensors .weather-summary,#weatherPanel.has-sensors .facts,#weatherPanel.has-sensors .weather-details{margin:0!important;min-height:0!important}
+ #weatherPanel.has-sensors .weather-detail{min-height:0!important;padding:3px 6px!important}
+ #weatherPanel.has-sensors .forecast-rail{height:100%!important}
+ .shell{grid-template-rows:minmax(0,3fr) minmax(0,2fr)!important;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))!important}
+}
+@media (orientation:landscape) and (min-width:761px) and (min-height:520px) and (max-height:700px){
+ #weatherPanel.has-sensors{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;grid-template-rows:30px 18px minmax(18px,1fr) minmax(16px,1fr) 25px 70px 65px!important;gap:3px!important;padding:7px 10px!important}
+ #weatherPanel.has-sensors .weather-title,#weatherPanel.has-sensors .weather-solar-row,#weatherPanel.has-sensors .weather-details,#weatherPanel.has-sensors .forecast-rail,#weatherPanel.has-sensors .sensor-section{grid-column:1/-1!important}
+ #weatherPanel.has-sensors .weather-title{grid-row:1!important}
+ #weatherPanel.has-sensors .weather-solar-row{grid-row:2!important}
+ #weatherPanel.has-sensors .weather-current{grid-column:1!important;grid-row:3/5!important;gap:6px!important}
+ #weatherPanel.has-sensors .weather-current .temperature{font-size:39px!important}
+ #weatherPanel.has-sensors .weather-icon,#weatherPanel.has-sensors .weather-icon svg{width:34px!important;height:34px!important;flex-basis:34px!important}
+ #weatherPanel.has-sensors .weather-summary{grid-column:2!important;grid-row:3!important;font-size:13px!important;flex-wrap:wrap;align-content:center!important}
+ #weatherPanel.has-sensors .facts{grid-column:2!important;grid-row:4!important;font-size:10px!important;text-align:center!important}
+ #weatherPanel.has-sensors .weather-details{grid-row:5!important}
+ #weatherPanel.has-sensors .forecast-rail{grid-row:6!important}
+ #weatherPanel.has-sensors .sensor-section{grid-row:7!important}
+ #weatherPanel.has-sensors .forecasts .forecast .icon{width:20px!important;height:20px!important}
+ #weatherPanel.has-sensors .sensor-value{font-size:24px!important}
+}
+@media (orientation:portrait),(max-width:760px){
+ #weatherPanel.has-sensors .forecast-rail{height:90px!important;min-height:90px!important;flex:0 0 90px!important}
+ #weatherPanel.has-sensors .sensor-section{min-height:90px!important;flex-shrink:0!important}
+ #weatherPanel.has-sensors .sensor-grid{height:auto!important;min-height:62px!important}
+}
 </style></head>
 <body>
 <div class="shell">
@@ -3323,7 +3372,7 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
       </div>
     </div>
   </section>
-  <footer class="concept-credit" aria-label="Origine du projet">iPad Radio Weather Clock - Vince - Nov. 26<span id="appBuildVersion"></span></footer>
+  
 </div>
 <div class="big-clock-overlay" id="bigClockOverlay" role="dialog" aria-modal="true" aria-label="Horloge en plein écran" aria-hidden="true"><button class="big-clock-exit" id="bigClockClose" type="button">Fermer</button><div class="big-clock-display" id="bigClockDisplay">--:--</div><div class="big-clock-date" id="bigClockDate"></div></div>
 <div class="timer-toast" id="timerToast" role="alert" aria-live="assertive"></div>
@@ -3338,7 +3387,7 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
   </section>
 </div>
 <div id="helpOverlay" class="help-overlay" aria-hidden="true" role="dialog" aria-label="Aide sur les fonctions">
-  <div class="help-top"><div><strong>Aide · Les fonctions</strong><small>Les repères sont affichés directement sur le tableau de bord</small></div><button type="button" class="help-close" id="helpClose" aria-label="Fermer l’aide">×</button></div>
+  <div class="help-top"><div><strong>Aide · Les fonctions</strong><small>Les repères sont affichés directement sur le tableau de bord</small><small class="project-credit">iPad Radio Weather Clock - Vince - Nov. 26<span id="appBuildVersion"></span></small></div><button type="button" class="help-close" id="helpClose" aria-label="Fermer l’aide">×</button></div>
   <div id="helpLabels"></div>
   <label class="help-options"><input type="checkbox" id="helpDontShow"> Ne plus afficher au démarrage</label>
 </div>
@@ -6276,7 +6325,7 @@ applyClockPreferences();render();powerUI();set('playStatus','Radio éteinte');
       if(lastProbe&&now-lastProbe<(urgent?90000:5*60*1000))return;
       if(!urgent&&lastSuccessfulCheck&&now-lastSuccessfulCheck<checkEvery)return;
       lastProbe=now;checking=true;
-      fetch('./index.html?release_check='+now+'&from='+encodeURIComponent(currentVersion),{
+      fetch('./'+(location.pathname.split('/').pop()==='index-domotique-test.html'?'index-domotique-test.html':'index.html')+'?release_check='+now+'&from='+encodeURIComponent(currentVersion),{
         cache:'no-store',headers:{'Cache-Control':'no-cache'}
       }).then(function(response){
         if(!response.ok)throw Error('Mise à jour indisponible');
