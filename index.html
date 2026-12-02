@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10192a">
-<meta name="radio-app-release" content="2026.12.02.07">
-<meta name="radio-app-release-notes" content="Catalogue radio extensible|Titres RTBF et animation|Météo et domotique inchangées">
+<meta name="radio-app-release" content="2026.12.02.08">
+<meta name="radio-app-release-notes" content="Catalogue radio international|Derniers titres et alias de flux|Météo et domotique inchangées">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Ma radio">
@@ -4357,7 +4357,8 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
     });
   }
   
-  // V7 : catalogue fourni par le Worker. Aucune URL utilisateur n'est envoyée au serveur.
+
+  // V8 : catalogue et alias fixes fournis par le Worker. Aucune URL utilisateur n'est envoyée au serveur.
   var workerRadioBase='https://radio-titres.hnjdtkn7tk.workers.dev';
   var workerRadioStreams=Object.create(null),workerRadioCatalogueLoading=false;
   var workerSongExpiryTimer=0,workerSongLastPoll=0;
@@ -4374,7 +4375,12 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
     fetchSongJSON(workerRadioBase+'/catalogue',7000).then(function(data){
       if(!data||Number(data.version)<4||!Array.isArray(data.stations))throw Error('Catalogue non disponible');
       var next=Object.create(null);
-      data.stations.forEach(function(row){if(row&&/^[a-z0-9-]{1,60}$/.test(row.key)&&typeof row.stream==='string'&&/^https?:\/\//.test(row.stream))next[workerRadioIdentity(row.stream)]=row;});
+      data.stations.forEach(function(row){
+        if(!row||!/^[a-z0-9-]{1,60}$/.test(row.key)||typeof row.stream!=='string'||!/^https?:\/\//.test(row.stream))return;
+        [row.stream].concat(Array.isArray(row.aliases)?row.aliases.slice(0,40):[]).forEach(function(url){
+          if(typeof url==='string'&&/^https?:\/\//.test(url))next[workerRadioIdentity(url)]=row;
+        });
+      });
       if(!Object.keys(next).length)throw Error('Catalogue vide');
       var before=workerRadioKey(current());workerRadioStreams=next;
       if(playing&&!document.hidden&&workerRadioKey(current())!==before)refreshSongForStation();
@@ -4415,7 +4421,7 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
     }
     fetchSongJSON(workerRadioBase+'/?station='+encodeURIComponent(key),26000).then(function(body){
       if(!active())return;
-      if(!body||body.station!==key||workerRadioIdentity(body.stream)!==workerRadioIdentity(station.url)||Number(body.version)<3.1)throw Error('Station ou version du Worker non confirmée');
+      if(!body||body.station!==key||workerRadioIdentity(body.stream)!==workerRadioIdentity(row.stream)||Number(body.version)<3.1)throw Error('Station ou version du Worker non confirmée');
       var now=Date.now(),observed=Date.parse(body.observedAt);
       if(!isFinite(observed)||observed>now+60000||now-observed>90000)throw Error('Réponse trop ancienne ou heure de l’iPad incorrecte');
       var t=body.track,source=t&&workerSongText(t.source),end=t&&t.endsAt?Date.parse(t.endsAt):NaN;
@@ -4432,8 +4438,10 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
         display(workerSongText(p.title),workerSongText(p.presenter),'Émission en cours · StreamABC');return;
       }
       var last=body.lastPlayed;
-      if(last&&(key==='sud'||key==='contact')&&workerSongText(last.artist)&&workerSongText(last.title)){
-        display('Dernier titre : '+workerSongText(last.title),workerSongText(last.artist),'Playlist officielle · '+workerSongText(last.reportedAt)+' · Direct non confirmé');return;
+      if(last&&last.kind==='lastPlayed'&&workerSongText(last.artist)&&workerSongText(last.title)){
+        var lastSource=workerSongText(last.source)||'Playlist officielle',reported=workerSongText(last.reportedAt);
+        if(last.timezone==='UTC'&&reported){var ts=Date.parse(reported);if(isFinite(ts))reported=new Date(ts).toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'});}
+        display('Dernier titre : '+workerSongText(last.title),workerSongText(last.artist),lastSource+(reported?' · '+reported:'')+' · Direct non confirmé');return;
       }
       if(row&&row.source==='flux'&&key!=='nostalgie'){songRefreshBusy=false;retrieveLegacyCurrentSong();return;}
       display('Aucun morceau confirmé','', 'Métadonnées indisponibles pour ce moment');
