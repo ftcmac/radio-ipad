@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10192a">
-<meta name="radio-app-release" content="2026.12.02.05">
-<meta name="radio-app-release-notes" content="Météo et capteurs intégrés|Réglages : icônes SVG harmonisées|Aide contextuelle interactive|Domotique facultative et privée">
+<meta name="radio-app-release" content="2026.12.02.07">
+<meta name="radio-app-release-notes" content="Catalogue radio extensible|Titres RTBF et animation|Météo et domotique inchangées">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Ma radio">
@@ -3314,7 +3314,22 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
 .help-context strong{display:block;color:#112c42;font-size:14px;margin-bottom:4px}.help-context span{display:block}
 .help-options{bottom:max(7px,env(safe-area-inset-bottom,0px))!important;padding:6px 10px!important;font-size:11px!important}
 @media (max-width:760px){.help-top{max-width:90vw!important;width:300px;padding-left:9px!important}.help-top strong{font-size:14px!important}.help-context{width:215px}.help-hit-label{font-size:10px!important}}
-</style></head>
+</style><style id="radio-v6">
+/* V6 : animation légère, sans analyser le son. */
+.station .logo-wrap{position:relative}
+.station .logo-wrap > .station-speaker{display:none;position:absolute;inset:0;width:auto;height:auto;top:0;right:0;bottom:0;left:0;border:0;border-radius:inherit;background:rgba(0,0,0,.38);box-shadow:none;pointer-events:none;color:#fff}
+.is-audible.station .logo-wrap > .station-speaker{display:flex}
+.station-speaker{gap:3px;align-items:center;justify-content:center}
+.station-speaker i{display:block;width:3px;height:17px;flex:0 0 3px;border-radius:4px;background:currentColor;transform:scaleY(.5)}
+.is-audible .station-speaker i{animation:radioLevelV6 .8s ease-in-out infinite alternate}
+.is-audible .station-speaker i:nth-child(2){animation-duration:.61s;animation-delay:-.21s}
+.is-audible .station-speaker i:nth-child(3){animation-duration:.97s;animation-delay:-.49s}
+.is-audible .station-speaker i:nth-child(4){animation-duration:.73s;animation-delay:-.32s}
+.station .logo-wrap .station-speaker i{width:4px;flex-basis:4px;height:25px}
+@keyframes radioLevelV6{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.is-audible .station-speaker i{animation:none}.station-speaker i:nth-child(2){transform:scaleY(.9)}.station-speaker i:nth-child(3){transform:scaleY(.65)}}
+</style>
+</head>
 <body>
 <div class="shell">
   <main class="dashboard">
@@ -3863,9 +3878,9 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
       if(fallback&&img.src!==fallback&&!img.dataset.fallback){
         img.dataset.fallback='1';img.src=fallback;return;
       }
-      box.textContent='';var sp=document.createElement('span');
+      var savedMark=box.querySelector('.station-speaker');box.textContent='';var sp=document.createElement('span');
       sp.className='logo-fallback';sp.textContent=s.mark||s.name.slice(0,3);
-      box.appendChild(sp);
+      box.appendChild(sp);if(savedMark)box.appendChild(savedMark);
     };
     if(primary||fallback){img.src=primary||fallback;box.appendChild(img);}
     else{var label=document.createElement('span');label.className='logo-fallback';label.textContent=s.mark||s.name.slice(0,3);box.appendChild(label);}
@@ -3883,7 +3898,7 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
       b.appendChild(meta);
       b.setAttribute('data-radio-id',s.id);
       var volumeMark=makeStationSpeaker();
-      b.appendChild(volumeMark);
+      b.querySelector('.logo-wrap').appendChild(volumeMark);
       b.addEventListener('click',function(){choose(s.id);});grid.appendChild(b);
     });
     // Les places libérées restent accessibles et ouvrent le gestionnaire.
@@ -3913,10 +3928,8 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
     syncStationSpeaker();
   }
   function makeStationSpeaker(){
-    var mark=document.createElement('span');
-    mark.className='station-speaker';mark.setAttribute('aria-hidden','true');
-    mark.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
-    return mark;
+    var mark=document.createElement('span');mark.className='station-speaker';mark.setAttribute('aria-hidden','true');
+    for(var i=0;i<4;i++)mark.appendChild(document.createElement('i'));return mark;
   }
   function updateNowStationLogo(){
     var host=el('nowLogo');if(!host)return;
@@ -4288,7 +4301,7 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
   el('songTitle').addEventListener('click',function(){
     if(this.getAttribute('data-diagnostic')==='true'&&songDiagnostic)window.alert(songDiagnostic);
   });
-  function retrieveCurrentSong(){
+  function retrieveLegacyCurrentSong(){
     if(songRefreshBusy||!playing||document.hidden)return;
     var station=current(),identity=String(station.url||'')+'|'+String(station.name||'');
     var requestId=++songRequestSerial;
@@ -4343,7 +4356,95 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
       if(requestId===songRequestSerial)songRefreshBusy=false;
     });
   }
+  
+  // V7 : catalogue fourni par le Worker. Aucune URL utilisateur n'est envoyée au serveur.
+  var workerRadioBase='https://radio-titres.hnjdtkn7tk.workers.dev';
+  var workerRadioStreams=Object.create(null),workerRadioCatalogueLoading=false;
+  var workerSongExpiryTimer=0,workerSongLastPoll=0;
+  function workerRadioIdentity(value){
+    var raw=String(value||'').trim();
+    try{var u=new URL(raw),m=u.pathname.match(/^\/([a-z0-9-]+)\/(?:mp3|aac)-[0-9]+\/(?:me|fl)$/);
+      if((u.protocol==='https:'||u.protocol==='http:')&&u.hostname==='radio.rtbf.be'&&!u.port&&!u.username&&!u.password&&m&&!u.search&&!u.hash)return 'rtbf:'+m[1];
+    }catch(e){}
+    return raw;
+  }
+  function workerRadioKey(st){var row=workerRadioStreams[workerRadioIdentity(st&&st.url)];return row?row.key:'';}
+  function workerCatalogueLoad(){
+    if(workerRadioCatalogueLoading)return;workerRadioCatalogueLoading=true;
+    fetchSongJSON(workerRadioBase+'/catalogue',7000).then(function(data){
+      if(!data||Number(data.version)<4||!Array.isArray(data.stations))throw Error('Catalogue non disponible');
+      var next=Object.create(null);
+      data.stations.forEach(function(row){if(row&&/^[a-z0-9-]{1,60}$/.test(row.key)&&typeof row.stream==='string'&&/^https?:\/\//.test(row.stream))next[workerRadioIdentity(row.stream)]=row;});
+      if(!Object.keys(next).length)throw Error('Catalogue vide');
+      var before=workerRadioKey(current());workerRadioStreams=next;
+      if(playing&&!document.hidden&&workerRadioKey(current())!==before)refreshSongForStation();
+    }).catch(function(){}).then(function(){workerRadioCatalogueLoading=false;});
+  }
+  // Repli local pour les sept stations de V6, même si le catalogue est temporairement indisponible.
+  Object.keys({
+    'https://radio.rtbf.be/viva-mo/mp3-160/me':'viva',
+    'https://radio.rtbf.be/c21/mp3-160/me':'classic',
+    'https://stream.rcs.revma.com/5gd04cwptg0uv':'nostalgie',
+    'https://stream1.sudradio.be/sudradio-web-hainaut':'sud',
+    'https://radiocontact.ice.infomaniak.ch/radiocontact-mp3-192.mp3':'contact',
+    'https://radio.rtbf.be/tipik/mp3-160/me':'tipik',
+    'https://radio.rtbf.be/viva-bxl/mp3-160/me':'viva-bxl'
+  }).forEach(function(url){var key=({
+    'https://radio.rtbf.be/viva-mo/mp3-160/me':'viva',
+    'https://radio.rtbf.be/c21/mp3-160/me':'classic',
+    'https://stream.rcs.revma.com/5gd04cwptg0uv':'nostalgie',
+    'https://stream1.sudradio.be/sudradio-web-hainaut':'sud',
+    'https://radiocontact.ice.infomaniak.ch/radiocontact-mp3-192.mp3':'contact',
+    'https://radio.rtbf.be/tipik/mp3-160/me':'tipik',
+    'https://radio.rtbf.be/viva-bxl/mp3-160/me':'viva-bxl'
+  })[url];workerRadioStreams[workerRadioIdentity(url)]={key:key,stream:url};});
+  setTimeout(workerCatalogueLoad,0);setInterval(workerCatalogueLoad,300000);
+  function workerSongText(v){return typeof v==='string'?v.trim().slice(0,260):'';}
+  function retrieveCurrentSong(){
+    if(songRefreshBusy||!playing||document.hidden)return;
+    var station=current(),key=workerRadioKey(station),row=workerRadioStreams[workerRadioIdentity(station.url)];
+    if(!key){retrieveLegacyCurrentSong();return;}
+    var identity=String(station.url||'')+'|'+String(station.name||'');
+    var requestId=++songRequestSerial;
+    if(songMetadataStation!==identity){songMetadataStation=identity;showSongInfo('Recherche du morceau…','',false);}
+    songRefreshBusy=true;workerSongLastPoll=Date.now();
+    function active(){return requestId===songRequestSerial&&playing&&current().url===station.url;}
+    function display(title,artist,source){
+      clearTimeout(workerSongExpiryTimer);workerSongExpiryTimer=0;
+      showSongInfo(title,artist,false);el('songTitle').title=source||title;
+    }
+    fetchSongJSON(workerRadioBase+'/?station='+encodeURIComponent(key),26000).then(function(body){
+      if(!active())return;
+      if(!body||body.station!==key||workerRadioIdentity(body.stream)!==workerRadioIdentity(station.url)||Number(body.version)<3.1)throw Error('Station ou version du Worker non confirmée');
+      var now=Date.now(),observed=Date.parse(body.observedAt);
+      if(!isFinite(observed)||observed>now+60000||now-observed>90000)throw Error('Réponse trop ancienne ou heure de l’iPad incorrecte');
+      var t=body.track,source=t&&workerSongText(t.source),end=t&&t.endsAt?Date.parse(t.endsAt):NaN;
+      if(t&&workerSongText(t.artist)&&workerSongText(t.title)&&(!t.endsAt||(isFinite(end)&&end>now))){
+        display(workerSongText(t.title),workerSongText(t.artist),'Source : '+source);
+        var expires=isFinite(end)?end:observed+90000;
+        workerSongExpiryTimer=setTimeout(function(){
+          if(playing&&current().url===station.url&&songMetadataStation===identity){showSongInfo('Actualisation du morceau…','',false);retrieveCurrentSong();}
+        },Math.max(0,expires-Date.now()));
+        return;
+      }
+      var p=body.programme;
+      if(p&&p.source==='StreamABC'&&(key!=='viva-bxl'||p.region==='Bruxelles')&&workerSongText(p.title)){
+        display(workerSongText(p.title),workerSongText(p.presenter),'Émission en cours · StreamABC');return;
+      }
+      var last=body.lastPlayed;
+      if(last&&(key==='sud'||key==='contact')&&workerSongText(last.artist)&&workerSongText(last.title)){
+        display('Dernier titre : '+workerSongText(last.title),workerSongText(last.artist),'Playlist officielle · '+workerSongText(last.reportedAt)+' · Direct non confirmé');return;
+      }
+      if(row&&row.source==='flux'&&key!=='nostalgie'){songRefreshBusy=false;retrieveLegacyCurrentSong();return;}
+      display('Aucun morceau confirmé','', 'Métadonnées indisponibles pour ce moment');
+      reportSongDiagnostic('Station : '+station.name+'\n'+JSON.stringify(body.diagnostics||[],null,2));
+    }).catch(function(err){
+      if(active()){display('Titres temporairement indisponibles','', 'Worker radio-titres');reportSongDiagnostic(String(err.message||err));}
+    }).then(function(){if(requestId===songRequestSerial)songRefreshBusy=false;});
+  }
+
   function refreshSongForStation(){
+    clearTimeout(workerSongExpiryTimer);workerSongExpiryTimer=0;workerSongLastPoll=0;
     ++songRequestSerial;
     songRefreshBusy=false;
     songMetadataStation='';
@@ -4353,7 +4454,9 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
     retrieveCurrentSong();
   }
   // Mettre à jour en lecture sans solliciter l'annuaire inutilement.
-  setInterval(function(){if(playing&&!document.hidden)retrieveCurrentSong();},75000);
+  setInterval(function(){if(playing&&!document.hidden&&workerRadioKey(current())&&Date.now()-workerSongLastPoll>=30000)retrieveCurrentSong();},5000);
+  setInterval(function(){if(playing&&!document.hidden&&!workerRadioKey(current()))retrieveCurrentSong();},75000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&playing&&workerRadioKey(current()))retrieveCurrentSong();});
 
   // Icônes météo SVG : tracés légers et palette douce, utilisables en clair comme en sombre.
   function weatherSVG(kind){
