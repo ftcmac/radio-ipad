@@ -6549,6 +6549,45 @@ window.dashboardSensorsExport=function(){return clean(cfg);};
 window.dashboardSensorsImport=function(c){cfg=clean(c);save(KEY,cfg);page=0;render();refreshAll();};
 var settings=el('button','sensor-settings');settings.innerHTML='<svg class="settings-gear" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7Q24 5.5 28 7L29 12L32 14L37 12.5Q40 15 41 19L37 22V26L41 29Q40 33 37 35.5L32 34L29 36L28 41Q24 42.5 20 41L19 36L16 34L11 35.5Q8 33 7 29L11 26V22L7 19Q8 15 11 12.5L16 14L19 12Z"/><circle cx="24" cy="24" r="6.5"/></svg>';settings.type='button';settings.setAttribute('aria-label','Météo et capteurs');settings.title='Météo et capteurs';(document.getElementById('weatherActions')||panel).appendChild(settings);
 var climateLink=el('a','sensor-settings climate-stats-link');climateLink.href='climat.html';climateLink.setAttribute('aria-label','Historique et statistiques Climat');climateLink.title='Historique et statistiques Climat';climateLink.style.textDecoration='none';climateLink.style.boxSizing='border-box';climateLink.innerHTML='<svg class="settings-gear" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7v33h33M13 30l9-10 8 5 11-14"/><path d="M35 11h6v6"/></svg>';settings.parentNode.insertBefore(climateLink,settings);
+/* Climat opens as a same-origin full-screen panel, leaving the radio running. */
+var climateOverlay=null,climateFrame=null,climateOpener=null;
+function closeClimate(){
+ if(!climateOverlay)return;
+ var frame=climateFrame,overlay=climateOverlay,opener=climateOpener;
+ climateOverlay=null;climateFrame=null;climateOpener=null;
+ if(overlay.parentNode)overlay.parentNode.removeChild(overlay);
+ if(opener&&document.documentElement.contains(opener))opener.focus();else settings.focus();
+ var next=climateKey();if(next!==ckey){ckey=next;invalidate('house');refresh('house');}
+}
+function openClimate(e){
+ if(e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!/^https?:$/.test(window.location.protocol))return;
+ e.preventDefault();if(climateOverlay)return;
+ var href=this.getAttribute('href');
+ if(!/^climat\.html(?:\?from=dashboard-test)?$/.test(href))return;
+ climateOpener=this;if(modal){close();climateOpener=settings;}
+ var overlay=el('div','climate-fullscreen-panel'),frame=el('iframe'),cancel=el('button','','Annuler');
+ overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Climat de la maison');
+ overlay.style.cssText='position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:2147483640;background:#10192a;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);';
+ frame.title='Climat de la maison';frame.style.cssText='display:block;width:100%;height:100%;border:0;background:#10192a;';
+ cancel.type='button';cancel.style.cssText='position:absolute;top:16px;right:16px;z-index:1;background:#23364d;border:1px solid #53667c;color:#fff;padding:10px 14px;border-radius:8px;';cancel.onclick=closeClimate;cancel.setAttribute('aria-label','Annuler le chargement de Climat');
+ climateOverlay=overlay;climateFrame=frame;
+ frame.addEventListener('load',function(){
+  if(climateFrame!==frame)return;
+  try{
+   var d=frame.contentDocument,here=frame.contentWindow.location;
+   if(here.href==='about:blank')return;
+   if(!d||!d.getElementById('dashboardBack')){closeClimate();return;}
+   if(cancel.parentNode)cancel.parentNode.removeChild(cancel);
+  }catch(err){closeClimate();}
+ });
+ frame.src=href+(href.indexOf('?')<0?'?':'&')+'embedded=1';
+ overlay.appendChild(frame);overlay.appendChild(cancel);document.body.appendChild(overlay);cancel.focus();
+}
+climateLink.onclick=openClimate;
+window.addEventListener('message',function(e){
+ if(climateFrame&&e.origin===window.location.origin&&e.source===climateFrame.contentWindow&&e.data&&e.data.type==='climat:close')closeClimate();
+});
+
 
 var section=el('section','sensor-section');section.hidden=true;panel.appendChild(section);
 var head=el('div','sensor-head');head.appendChild(el('span','','MESURES À LA MAISON'));var status=el('span','sensor-status');head.appendChild(status);section.appendChild(head);
@@ -6567,7 +6606,7 @@ function open(){if(modal)return;modal=el('div','sensor-overlay');var box=el('div
 function persist(){save(KEY,cfg);render();}
 function options(){list.textContent='';['netatmo','tado','homekit'].forEach(function(p){list.appendChild(el('h3','',p==='netatmo'?'Netatmo · stations et modules':p==='tado'?'Tado° · pièces':'Maison · IKEA et autres capteurs'));var group=samples.filter(function(s){return s.provider===p;});if(!group.length)list.appendChild(el('p','sensor-message','Aucun capteur récupéré'));group.forEach(function(s){var current=cfg.selected.filter(function(c){return c.id===s.id;})[0];var line=check(s.name||s.id,!!current,function(v){if(v&&!current&&cfg.selected.length<40)cfg.selected.push({id:s.id,label:s.name||s.id,provider:p});else if(!v)cfg.selected=cfg.selected.filter(function(c){return c.id!==s.id;});persist();options();});list.appendChild(line);});});if(cfg.selected.length){list.appendChild(el('h3','','Ordre et noms affichés'));cfg.selected.forEach(function(c,i){var row=el('div','sensor-order');var name=el('input');name.value=c.label;name.setAttribute('aria-label','Nom affiché');name.onchange=function(){c.label=name.value.slice(0,60);persist();};row.appendChild(name);row.appendChild(button('↑',function(){if(i>0){cfg.selected.splice(i,1);cfg.selected.splice(i-1,0,c);persist();options();}}));row.appendChild(button('↓',function(){if(i<cfg.selected.length-1){cfg.selected.splice(i,1);cfg.selected.splice(i+1,0,c);persist();options();}}));row.appendChild(button('×',function(){cfg.selected.splice(i,1);persist();options();}));list.appendChild(row);});}}
 updateOptions=options;
-form.appendChild(button('Connexion / rechercher les capteurs',function(){var next=secret.value.trim(),cn=csecret.value.trim();if(next!==key){key=next;invalidate('live');save(AUTH,key);}if(cn!==ckey){ckey=cn;invalidate('house');saveRaw('climat.url',CLIMAT);saveRaw('climat.key',ckey);}persist();msg.textContent='Connexion…';refreshAll().then(function(ok){if(!modal)return;msg.textContent=ok[0]||ok[1]?((state.live.failed||state.house.failed)?'Liste actualisée, une source est indisponible.':'Liste actualisée.'):'Aucune connexion réussie. Vérifie les clés.';options();});}));form.appendChild(msg);form.appendChild(list);form.appendChild(check('Afficher l’humidité',cfg.humidity,function(v){cfg.humidity=v;persist();}));form.appendChild(check('Afficher la demande de chauffage',cfg.heat,function(v){cfg.heat=v;persist();}));form.appendChild(check('Uniquement pour la ville météo actuellement sélectionnée',!!cfg.city,function(v){cfg.city=v?activeCity():'';persist();}));var link=el('a','sensor-button','Historique Climat');link.href='climat.html';form.appendChild(link);form.appendChild(button('Terminé',close));options();x.focus();}
+form.appendChild(button('Connexion / rechercher les capteurs',function(){var next=secret.value.trim(),cn=csecret.value.trim();if(next!==key){key=next;invalidate('live');save(AUTH,key);}if(cn!==ckey){ckey=cn;invalidate('house');saveRaw('climat.url',CLIMAT);saveRaw('climat.key',ckey);}persist();msg.textContent='Connexion…';refreshAll().then(function(ok){if(!modal)return;msg.textContent=ok[0]||ok[1]?((state.live.failed||state.house.failed)?'Liste actualisée, une source est indisponible.':'Liste actualisée.'):'Aucune connexion réussie. Vérifie les clés.';options();});}));form.appendChild(msg);form.appendChild(list);form.appendChild(check('Afficher l’humidité',cfg.humidity,function(v){cfg.humidity=v;persist();}));form.appendChild(check('Afficher la demande de chauffage',cfg.heat,function(v){cfg.heat=v;persist();}));form.appendChild(check('Uniquement pour la ville météo actuellement sélectionnée',!!cfg.city,function(v){cfg.city=v?activeCity():'';persist();}));var link=el('a','sensor-button','Historique Climat');link.href='climat.html';link.onclick=openClimate;form.appendChild(link);form.appendChild(button('Terminé',close));options();x.focus();}
 settings.onclick=open;document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});setInterval(function(){if(!document.hidden)render();},5000);setInterval(function(){if(!document.hidden&&show()&&cfg.selected.some(function(c){return groupOf(c.provider)==='live';}))refresh('live');},30000);setInterval(function(){if(!document.hidden&&show()&&cfg.selected.some(function(c){return c.provider==='homekit';}))refresh('house');},120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshAll();});window.addEventListener('online',refreshAll);render();if(!document.hidden)refreshAll();
 })();
 
