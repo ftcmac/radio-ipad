@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10192a">
-<meta name="radio-app-release" content="2026.12.18.01">
-<meta name="radio-app-release-notes" content="Météo : prévisions compactes|Climat : comparaison, nuit et surveillance|Sauvegarde commune et contrôle quotidien des archives">
+<meta name="radio-app-release" content="2026.12.18.02">
+<meta name="radio-app-release-notes" content="Météo : bandeau horaire aux extrémités arrondies|Flèches intégrées, quatre heures entières">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Ma radio">
@@ -3346,6 +3346,46 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
  #weatherPanel.has-sensors{grid-template-rows:29px 19px minmax(16px,1fr) minmax(16px,1fr) 25px clamp(53px,8.5vh,64px) clamp(64px,11vh,82px)!important}
 }
 @media (orientation:portrait),(max-width:760px){#weatherPanel.has-sensors .forecast-rail,#weatherPanel .forecast-rail{height:66px!important;min-height:66px!important;flex:0 0 66px!important}}
+</style><style>
+/* Finition du bandeau horaire : bords arrondis, quatre colonnes entières,
+   flèches dans deux réserves symétriques et non sur les prévisions. */
+#weatherPanel .forecast-rail,#weatherPanel.has-sensors .forecast-rail{
+  display:grid!important;grid-template-columns:clamp(24px,3vw,34px) minmax(0,1fr) clamp(24px,3vw,34px)!important;
+  grid-template-rows:minmax(0,1fr)!important;gap:0!important;align-items:center!important;
+  border:1px solid rgba(127,151,177,.29)!important;border-radius:12px!important;
+  box-sizing:border-box!important;overflow:hidden!important;padding:0!important;
+}
+#weatherPanel .forecast-rail::before,#weatherPanel .forecast-rail::after{display:none!important;content:none!important}
+#weatherPanel .forecast-rail .forecasts,#weatherPanel.has-sensors .forecast-rail .forecasts{
+  grid-column:2!important;grid-row:1!important;align-self:stretch!important;
+  width:100%!important;min-width:0!important;border:0!important;border-radius:0!important;
+  gap:0!important;box-sizing:border-box!important;padding:0!important;
+}
+#weatherPanel .forecasts .forecast,#weatherPanel.has-sensors .forecasts .forecast{
+  flex:0 0 25%!important;box-sizing:border-box!important;border:0!important;
+  position:relative;min-width:0!important;scroll-snap-align:start;
+}
+#weatherPanel .forecasts .forecast:not(:last-child)::after{
+  content:"";position:absolute;right:0;top:17%;bottom:17%;width:1px;
+  background:rgba(127,151,177,.25);pointer-events:none;
+}
+#weatherPanel .forecast-arrow{
+  position:static!important;grid-row:1!important;align-self:stretch!important;
+  justify-self:stretch!important;transform:none!important;width:100%!important;min-width:0!important;
+  height:100%!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:3px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:#b9d8ed!important;
+}
+#weatherPanel .forecast-arrow.prev{grid-column:1!important}
+#weatherPanel .forecast-arrow.next{grid-column:3!important}
+#weatherPanel .forecast-arrow[hidden]{display:none!important}
+#weatherPanel .forecast-arrow:active{background:rgba(127,151,177,.16)!important}
+#weatherPanel .forecast-arrow:focus-visible{outline:2px solid currentColor;outline-offset:-3px;border-radius:9px!important}
+html[data-theme="light"] #weatherPanel .forecast-arrow{color:#315d7e!important}
+@media (max-width:410px){
+ #weatherPanel .forecast-rail,#weatherPanel.has-sensors .forecast-rail{grid-template-columns:22px minmax(0,1fr) 22px!important}
+ #weatherPanel .forecasts .forecast,#weatherPanel.has-sensors .forecasts .forecast{padding-left:1px!important;padding-right:1px!important;column-gap:2px!important}
+}
 </style></head>
 <body>
 <div class="shell">
