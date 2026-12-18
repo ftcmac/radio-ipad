@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10192a">
-<meta name="radio-app-release" content="2026.12.02.08">
-<meta name="radio-app-release-notes" content="Catalogue radio international|Derniers titres et alias de flux|Météo et domotique inchangées">
+<meta name="radio-app-release" content="2026.12.18.01">
+<meta name="radio-app-release-notes" content="Météo : prévisions compactes|Climat : comparaison, nuit et surveillance|Sauvegarde commune et contrôle quotidien des archives">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Ma radio">
@@ -3329,7 +3329,24 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
 @keyframes radioLevelV6{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.is-audible .station-speaker i{animation:none}.station-speaker i:nth-child(2){transform:scaleY(.9)}.station-speaker i:nth-child(3){transform:scaleY(.65)}}
 </style>
-</head>
+<style>
+/* Prévisions : bandeau léger, 12 heures toujours défilantes. */
+#weatherPanel .weather-details .weather-detail{background:transparent!important;box-shadow:none!important;border-color:rgba(127,151,177,.28)!important}
+#weatherPanel .forecasts{gap:0!important;border-top:1px solid rgba(127,151,177,.23);border-bottom:1px solid rgba(127,151,177,.23);align-items:center!important}
+#weatherPanel .forecasts .forecast,#weatherPanel.has-sensors .forecasts .forecast{background:transparent!important;border:0!important;border-right:1px solid rgba(127,151,177,.23)!important;border-radius:0!important;box-shadow:none!important;display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto auto!important;align-content:center!important;align-items:center!important;justify-items:center!important;gap:2px 3px!important;padding:3px 4px!important;min-height:0!important;line-height:1.1!important;height:100%!important;font-size:clamp(10px,1.15vw,14px)!important}
+#weatherPanel .forecasts .forecast>div:first-child{grid-column:1/-1}
+#weatherPanel .forecasts .forecast .icon,#weatherPanel.has-sensors .forecasts .forecast .icon{grid-column:1;grid-row:2;justify-self:end;width:clamp(18px,2.4vh,24px)!important;height:clamp(18px,2.4vh,24px)!important;margin:0!important}
+#weatherPanel .forecasts .forecast .temp{grid-column:2;grid-row:2;justify-self:start;margin:0!important;white-space:nowrap;font-size:clamp(14px,1.65vw,20px)!important}
+#weatherPanel .forecasts .forecast .chance{grid-column:1/-1;grid-row:3;white-space:nowrap;margin:0!important}
+#weatherPanel .forecast-arrow{width:30px!important;min-width:30px!important;min-height:30px!important;max-height:38px!important}
+@media (orientation:landscape) and (min-width:761px) and (min-height:520px){
+ #weatherPanel.has-sensors{grid-template-rows:clamp(30px,4.2vh,42px) clamp(20px,2.7vh,26px) minmax(18px,1fr) minmax(20px,1fr) clamp(25px,3.8vh,36px) clamp(56px,8.5vh,76px) clamp(83px,13.3vh,124px)!important}
+}
+@media (orientation:landscape) and (min-width:761px) and (min-height:520px) and (max-height:740px){
+ #weatherPanel.has-sensors{grid-template-rows:29px 19px minmax(16px,1fr) minmax(16px,1fr) 25px clamp(53px,8.5vh,64px) clamp(64px,11vh,82px)!important}
+}
+@media (orientation:portrait),(max-width:760px){#weatherPanel.has-sensors .forecast-rail,#weatherPanel .forecast-rail{height:66px!important;min-height:66px!important;flex:0 0 66px!important}}
+</style></head>
 <body>
 <div class="shell">
   <main class="dashboard">
@@ -5523,8 +5540,35 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
     return select;
   }
   function normalizeRegion(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
+  function validateClimatBackup(d){
+ function object(o){return !!o&&typeof o==='object'&&!Array.isArray(o);}
+ function invalid(){throw Error('Le fichier ne contient pas une configuration Climat valide (version 1).');}
+ function map(o,fn){if(!object(o))invalid();var keys=Object.keys(o),out=Object.create(null);if(keys.length>2000)invalid();keys.forEach(function(k){if(!k||k.length>512||k==='__proto__'||k==='constructor'||k==='prototype')invalid();out[k]=fn(o[k]);});return out;}
+ function string(v){if(typeof v!=='string'||v.length>1000)invalid();return v;}
+ function bool(v){if(typeof v!=='boolean')invalid();return v;}
+ function choice(v,opts){if(opts.indexOf(v)<0)invalid();return v;}
+ var zoneIds=['basement','ground','first','second','garden','other','unassigned'];
+ if(!object(d)||d.format!=='climat-configuration'||d.version!==1||!object(d.sensors)||!object(d.display))invalid();
+ var p=map(d.sensors.preferences,function(v){if(!object(v))invalid();return {name:string(v.name==null?'':v.name),room:string(v.room==null?'':v.room),group:choice(v.group||'auto',['auto','in','out']),zone:choice(v.zone||'', [''].concat(zoneIds)),hidden:bool(v.hidden==null?false:v.hidden)};});
+ var c=map(d.sensors.selected,bool),k=map(d.sensors.known,bool),a=d.display;
+ return {preferences:p,selected:c,known:k,view:choice(a.view,['cards','list']),zoneFilter:choice(a.zoneFilter,['all'].concat(zoneIds)),metric:choice(a.metric,['temperature','humidity']),days:choice(a.days,[0.25,1,7,30,365]),auto:bool(a.auto),measureShown:bool(a.measureShown),chartShown:bool(a.chartShown)};
+}
+function restoreClimatBackup(c){
+ var next={'climat.v2.prefs':JSON.stringify(c.preferences),'climat.v2.selected':JSON.stringify(c.selected),'climat.v2.known':JSON.stringify(c.known),'climat.view':c.view,'climat.zoneFilter':c.zoneFilter,'climat.metric':c.metric,'climat.days':String(c.days),'climat.auto':c.auto?'on':'off','climat.measureSection':c.measureShown?'on':'off','climat.chartSection':c.chartShown?'on':'off'};
+ var before=Object.create(null),keys=Object.keys(next);
+ keys.forEach(function(k){before[k]=localStorage.getItem(k);});
+ try{keys.forEach(function(k){localStorage.setItem(k,next[k]);});}catch(e){keys.forEach(function(k){try{if(before[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,before[k]);}catch(ignore){}});throw Error('Le navigateur n’a pas pu enregistrer les réglages.');}
+}
+function climateBackupPayload(){
+ function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+ function map(k){try{var o=JSON.parse(get(k)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{};}catch(e){return {};}}
+ function choose(k,opts,fallback){var v=get(k);return opts.indexOf(v)>=0?v:fallback;}
+ var d={format:'climat-configuration',version:1,savedAt:new Date().toISOString(),sensors:{preferences:map('climat.v2.prefs'),selected:map('climat.v2.selected'),known:map('climat.v2.known')},display:{view:choose('climat.view',['cards','list'],'cards'),zoneFilter:choose('climat.zoneFilter',['all','basement','ground','first','second','garden','other','unassigned'],'all'),metric:choose('climat.metric',['temperature','humidity'],'temperature'),days:Number(choose('climat.days',['0.25','1','7','30','365'],'1')),auto:get('climat.auto')!=='off',measureShown:get('climat.measureSection')!=='off',chartShown:get('climat.chartSection')!=='off'}};
+ var c=validateClimatBackup(d);d.sensors={preferences:c.preferences,selected:c.selected,known:c.known};return d;
+}
+
   function backupPayload(){
-    return {sensors:window.dashboardSensorsExport?window.dashboardSensorsExport():null,format:'radio-ipad-sauvegarde',version:1,exportedAt:new Date().toISOString(),
+    return {climat:climateBackupPayload(),sensors:window.dashboardSensorsExport?window.dashboardSensorsExport():null,format:'radio-ipad-sauvegarde',version:1,exportedAt:new Date().toISOString(),
       radios:{favorites:fav,others:other,selected:selected,otherSort:radioOtherSort,otherAddedOrder:otherAddedOrder},
       weather:{places:weatherPlaces.filter(function(p){return p.id!=='local';}),defaultCity:weatherDefault,sort:weatherSortMode,addedOrder:weatherAddedOrder},
       settings:{theme:activeTheme,dimEnabled:dimEnabled,autoTheme:autoTheme,clockStyle:clockStyle,clockPreferences:clockPrefs,
@@ -5533,10 +5577,12 @@ html .clock-panel .clock-toolbar #dimButton[aria-pressed="false"]{
   function restoreBackupData(data){
     if(!data||data.format!=='radio-ipad-sauvegarde'||data.version!==1||!data.radios||!data.weather)throw Error('Fichier non reconnu');
     if(!Array.isArray(data.radios.favorites)||!Array.isArray(data.radios.others)||!Array.isArray(data.weather.places))throw Error('Sauvegarde incomplète');
+    var climateConfig=data.climat==null?null:validateClimatBackup(data.climat);
     var usedURLs={};
     function cleanList(list,limit){return list.map(safeStation).filter(function(s){if(!s||usedURLs[s.url])return false;usedURLs[s.url]=true;return true;}).slice(0,limit);}
     var newFav=cleanList(data.radios.favorites,5),newOther=cleanList(data.radios.others,80);
     var newPlaces=data.weather.places.filter(function(p){return p&&typeof p.id==='string'&&typeof p.name==='string'&&p.name.length>0&&p.name.length<120&&(p.lat==null||(Number.isFinite(Number(p.lat))&&Math.abs(Number(p.lat))<=90))&&(p.lon==null||(Number.isFinite(Number(p.lon))&&Math.abs(Number(p.lon))<=180));}).slice(0,35);
+    if(climateConfig)restoreClimatBackup(climateConfig);
     if(playing)stop();
     fav=newFav;other=newOther;
     radioOtherSort=['manual','alpha','added'].indexOf(data.radios.otherSort)>=0?data.radios.otherSort:'manual';store('radio.other.sort.v1',radioOtherSort);
@@ -5563,7 +5609,7 @@ applyClockPreferences();render();powerUI();set('playStatus','Radio éteinte');
     reader.onload=function(){
       try{
         var data=JSON.parse(String(reader.result||''));
-        if(!confirm('Restaurer cette sauvegarde complète ? Les radios, la météo et les réglages actuels seront remplacés.')){onDone(false,'Restauration annulée.');return;}
+        if(!confirm('Restaurer cette sauvegarde complète ? Les radios, la météo et les réglages actuels (y compris les capteurs Climat si présents dans le fichier) seront remplacés.')){onDone(false,'Restauration annulée.');return;}
         restoreBackupData(data);onDone(true,'Sauvegarde complète restaurée.');
       }catch(e){onDone(false,'Impossible de restaurer : '+(e.message||'fichier non reconnu')+'.');}
     };
@@ -5572,7 +5618,7 @@ applyClockPreferences();render();powerUI();set('playStatus','Radio éteinte');
   }
   function addBackupSection(box){
     sectionTitle(box,'Sauvegarde complète de l’application');
-    box.appendChild(make('p','manager-note','Un seul fichier pour les radios, les favoris et leur ordre, les villes météo, les classements, le thème et l’horloge. Ni les coordonnées GPS actuelles ni les minuteurs en cours ne sont enregistrés.'));
+    box.appendChild(make('p','manager-note','Un seul fichier pour les radios, les villes météo, l’horloge, les préférences et la configuration des capteurs Dashboard et Climat. Les clés de connexion, les relevés, les coordonnées GPS actuelles et les minuteurs en cours ne sont pas inclus.'));
     var group=make('div','manager-backup');
     group.appendChild(actionButton('Exporter ma sauvegarde complète',function(){
       var blob=new Blob([JSON.stringify(backupPayload(),null,2)],{type:'application/json;charset=utf-8'});
@@ -6463,7 +6509,7 @@ applyClockPreferences();render();powerUI();set('playStatus','Radio éteinte');
             if(!confirm('La radio ou un minuteur est actif. L’actualisation les interrompra. Continuer ?'))return;
           }
           // Une adresse distincte contourne le cache de Safari et de GitHub Pages.
-          window.location.replace('./index.html?app_version='+encodeURIComponent(version)+'&fresh='+Date.now());
+          window.location.replace('./index-capteurs-test.html?app_version='+encodeURIComponent(version)+'&fresh='+Date.now());
         },true);
       }else{
         action('Compris',function(){store('radio.app.lastRelease',currentVersion);clearDialog();},true);
@@ -6486,7 +6532,7 @@ applyClockPreferences();render();powerUI();set('playStatus','Radio éteinte');
       if(lastProbe&&now-lastProbe<(urgent?90000:5*60*1000))return;
       if(!urgent&&lastSuccessfulCheck&&now-lastSuccessfulCheck<checkEvery)return;
       lastProbe=now;checking=true;
-      fetch('./index.html?release_check='+now+'&from='+encodeURIComponent(currentVersion),{
+      fetch('./index-capteurs-test.html?release_check='+now+'&from='+encodeURIComponent(currentVersion),{
         cache:'no-store',headers:{'Cache-Control':'no-cache'}
       }).then(function(response){
         if(!response.ok)throw Error('Mise à jour indisponible');
@@ -6510,7 +6556,7 @@ applyClockPreferences();render();powerUI();set('playStatus','Radio éteinte');
           !(setupOverlay&&setupOverlay.classList.contains('open'));
         if(eligible&&read('radio.app.autoTried','')!==nextVersion){
           store('radio.app.autoTried',nextVersion);
-          window.location.replace('./index.html?app_version='+encodeURIComponent(nextVersion)+'&fresh='+Date.now());
+          window.location.replace('./index-capteurs-test.html?app_version='+encodeURIComponent(nextVersion)+'&fresh='+Date.now());
           return;
         }
         if(deferredVersion!==nextVersion&&!overlay.classList.contains('open')){
@@ -6600,14 +6646,23 @@ function render(){var visible=show();section.hidden=!visible;panel.classList.tog
 function replaceGroup(g,incoming){samples=samples.filter(function(s){return groupOf(provider(s))!==g;}).concat(incoming);save(CACHE,samples);}
 function invalidate(g){state[g].seq++;state[g].busy=false;state[g].failed=false;replaceGroup(g,[]);}
 function refresh(g){var st=state[g],secret=g==='live'?key:ckey,base=g==='live'?WORKER:CLIMAT;if(st.busy||!secret)return Promise.resolve(false);st.busy=true;var seq=++st.seq;render();return Promise.resolve().then(function(){return fetch(base+'/api/sensors',{headers:{Authorization:'Bearer '+secret},cache:'no-store',redirect:'error'});}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(function(data){if(seq!==st.seq)return false;if(!Array.isArray(data.sensors))throw Error('Réponse non reconnue');var incoming=data.sensors.filter(function(s){return provider(s)&&groupOf(s.provider)===g;});replaceGroup(g,incoming);st.failed=!!data.errors&&Object.keys(data.errors).length>0;return true;}).catch(function(){if(seq!==st.seq)return false;st.failed=true;samples=samples.map(function(s){if(groupOf(provider(s))===g){s.stale=true;}return s;});save(CACHE,samples);return false;}).then(function(ok){if(seq===st.seq){st.busy=false;render();}return ok;});}
-function refreshAll(){return Promise.all([refresh('live'),refresh('house')]);}
+function finite(v){return typeof v==='number'&&isFinite(v);}
+function verifyArchiveData(d,v){if(!v||v.version!==1||v.day!==d||v.resolution!=='15min'||!Array.isArray(v.readings)||!v.readings.length||!v.readings.every(function(r){return r&&typeof r.id==='string'&&r.id&&finite(r.ts)&&r.ts>=Date.parse(d+'T00:00:00Z')&&r.ts<Date.parse(d+'T00:00:00Z')+86400000&&(finite(r.temperature)||finite(r.humidity));}))throw Error('contenu incomplet ou inattendu');var ids=Object.create(null),keys=Object.create(null);v.readings.forEach(function(r){ids[r.id]=true;keys[r.id+'|'+r.ts]=true;});if(Object.keys(keys).length!==v.readings.length)throw Error('relevés en double');return 'Archive lisible · '+d+' UTC · '+v.readings.length+' relevés · '+Object.keys(ids).length+' capteurs. Présence vérifiée, exhaustivité non garantie.';}
+var archiveBusy=false,archiveAttempt='';
+function archiveStatusText(){var c=read('climat.archiveCheck',{});return c.base===CLIMAT&&typeof c.message==='string'?'Dernier contrôle Climat : '+c.message:'Archives Climat : contrôle de la veille après 03:00 UTC.';}
+function verifyDailyArchive(){var secret=climateKey(),now=new Date(),day=now.toISOString().slice(0,10);if(!secret||document.hidden||now.getUTCHours()<3||archiveBusy||archiveAttempt===day)return;var c=read('climat.archiveCheck',{}),pending=read('climat.archivePending',{});if(c.day===day&&c.base===CLIMAT)return;if(pending.day===day&&pending.base===CLIMAT&&+now-pending.started<300000)return;
+ var yesterday=new Date(+now-86400000).toISOString().slice(0,10);archiveBusy=true;archiveAttempt=day;save('climat.archivePending',{day:day,base:CLIMAT,started:+now});
+ Promise.resolve().then(function(){return fetch(CLIMAT+'/api/archive?day='+encodeURIComponent(yesterday),{headers:{Authorization:'Bearer '+secret},cache:'no-store',redirect:'error'});}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(function(v){return verifyArchiveData(yesterday,v);}).catch(function(e){return 'Vérification impossible · '+yesterday+' UTC : '+e.message+(e.message==='HTTP 404'?' (fichier absent ou pas encore généré).':'');}).then(function(message){save('climat.archiveCheck',{day:day,base:CLIMAT,message:message});archiveBusy=false;var line=document.getElementById('dashboardArchiveStatus');if(line)line.textContent=archiveStatusText();});
+}
+
+function refreshAll(){var result=Promise.all([refresh('live'),refresh('house')]);result.then(function(ok){if(ok[1])verifyDailyArchive();});return result;}
 function close(){if(modal){modal.parentNode.removeChild(modal);modal=null;updateOptions=null;settings.focus();}}
 function open(){if(modal)return;modal=el('div','sensor-overlay');var box=el('div','sensor-dialog');box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');modal.appendChild(box);document.body.appendChild(modal);var top=el('div','sensor-dialog-top');top.appendChild(el('h2','','Météo et capteurs'));var x=button('×',close);x.setAttribute('aria-label','Fermer');top.appendChild(x);box.appendChild(top);var form=el('div','sensor-form');box.appendChild(form);function field(label,type,value){var l=el('label','sensor-field',label),i=el('input');i.type=type;i.value=value;i.autocomplete='off';l.appendChild(i);form.appendChild(l);return i;}var url=field('Worker Tado / Netatmo','url',WORKER);url.readOnly=true;var secret=field('Clé de lecture Tado / Netatmo','password',key),curl=field('Worker Climat / Maison','url',CLIMAT);curl.readOnly=true;var csecret=field('Clé de lecture Climat (READ_KEY)','password',ckey),msg=el('p','sensor-message','Choisis les capteurs à afficher. La collecte historique reste indépendante.');var list=el('div','sensor-list');function check(label,value,cb){var l=el('label','sensor-check'),i=el('input');i.type='checkbox';i.checked=value;i.onchange=function(){cb(i.checked);};l.appendChild(i);l.appendChild(el('span','',label));return l;}
 function persist(){save(KEY,cfg);render();}
 function options(){list.textContent='';['netatmo','tado','homekit'].forEach(function(p){list.appendChild(el('h3','',p==='netatmo'?'Netatmo · stations et modules':p==='tado'?'Tado° · pièces':'Maison · IKEA et autres capteurs'));var group=samples.filter(function(s){return s.provider===p;});if(!group.length)list.appendChild(el('p','sensor-message','Aucun capteur récupéré'));group.forEach(function(s){var current=cfg.selected.filter(function(c){return c.id===s.id;})[0];var line=check(s.name||s.id,!!current,function(v){if(v&&!current&&cfg.selected.length<40)cfg.selected.push({id:s.id,label:s.name||s.id,provider:p});else if(!v)cfg.selected=cfg.selected.filter(function(c){return c.id!==s.id;});persist();options();});list.appendChild(line);});});if(cfg.selected.length){list.appendChild(el('h3','','Ordre et noms affichés'));cfg.selected.forEach(function(c,i){var row=el('div','sensor-order');var name=el('input');name.value=c.label;name.setAttribute('aria-label','Nom affiché');name.onchange=function(){c.label=name.value.slice(0,60);persist();};row.appendChild(name);row.appendChild(button('↑',function(){if(i>0){cfg.selected.splice(i,1);cfg.selected.splice(i-1,0,c);persist();options();}}));row.appendChild(button('↓',function(){if(i<cfg.selected.length-1){cfg.selected.splice(i,1);cfg.selected.splice(i+1,0,c);persist();options();}}));row.appendChild(button('×',function(){cfg.selected.splice(i,1);persist();options();}));list.appendChild(row);});}}
 updateOptions=options;
-form.appendChild(button('Connexion / rechercher les capteurs',function(){var next=secret.value.trim(),cn=csecret.value.trim();if(next!==key){key=next;invalidate('live');save(AUTH,key);}if(cn!==ckey){ckey=cn;invalidate('house');saveRaw('climat.url',CLIMAT);saveRaw('climat.key',ckey);}persist();msg.textContent='Connexion…';refreshAll().then(function(ok){if(!modal)return;msg.textContent=ok[0]||ok[1]?((state.live.failed||state.house.failed)?'Liste actualisée, une source est indisponible.':'Liste actualisée.'):'Aucune connexion réussie. Vérifie les clés.';options();});}));form.appendChild(msg);form.appendChild(list);form.appendChild(check('Afficher l’humidité',cfg.humidity,function(v){cfg.humidity=v;persist();}));form.appendChild(check('Afficher la demande de chauffage',cfg.heat,function(v){cfg.heat=v;persist();}));form.appendChild(check('Uniquement pour la ville météo actuellement sélectionnée',!!cfg.city,function(v){cfg.city=v?activeCity():'';persist();}));var link=el('a','sensor-button','Historique Climat');link.href='climat.html?from=dashboard-test';link.onclick=openClimate;form.appendChild(link);form.appendChild(button('Terminé',close));options();x.focus();}
-settings.onclick=open;document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});setInterval(function(){if(!document.hidden)render();},5000);setInterval(function(){if(!document.hidden&&show()&&cfg.selected.some(function(c){return groupOf(c.provider)==='live';}))refresh('live');},30000);setInterval(function(){if(!document.hidden&&show()&&cfg.selected.some(function(c){return c.provider==='homekit';}))refresh('house');},120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshAll();});window.addEventListener('online',refreshAll);render();if(!document.hidden)refreshAll();
+form.appendChild(button('Connexion / rechercher les capteurs',function(){var next=secret.value.trim(),cn=csecret.value.trim();if(next!==key){key=next;invalidate('live');save(AUTH,key);}if(cn!==ckey){ckey=cn;invalidate('house');saveRaw('climat.url',CLIMAT);saveRaw('climat.key',ckey);}persist();msg.textContent='Connexion…';refreshAll().then(function(ok){if(!modal)return;msg.textContent=ok[0]||ok[1]?((state.live.failed||state.house.failed)?'Liste actualisée, une source est indisponible.':'Liste actualisée.'):'Aucune connexion réussie. Vérifie les clés.';options();});}));form.appendChild(msg);var archiveLine=el('p','sensor-message',archiveStatusText());archiveLine.id='dashboardArchiveStatus';form.appendChild(archiveLine);form.appendChild(list);form.appendChild(check('Afficher l’humidité',cfg.humidity,function(v){cfg.humidity=v;persist();}));form.appendChild(check('Afficher la demande de chauffage',cfg.heat,function(v){cfg.heat=v;persist();}));form.appendChild(check('Uniquement pour la ville météo actuellement sélectionnée',!!cfg.city,function(v){cfg.city=v?activeCity():'';persist();}));var link=el('a','sensor-button','Historique Climat');link.href='climat.html?from=dashboard-test';link.onclick=openClimate;form.appendChild(link);form.appendChild(button('Terminé',close));options();x.focus();}
+settings.onclick=open;document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});setInterval(function(){if(!document.hidden)render();},5000);setInterval(function(){if(!document.hidden&&show()&&cfg.selected.some(function(c){return groupOf(c.provider)==='live';}))refresh('live');},30000);setInterval(function(){if(!document.hidden){if(show()&&cfg.selected.some(function(c){return c.provider==='homekit';}))refresh('house');verifyDailyArchive();}},120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshAll();});window.addEventListener('online',refreshAll);render();if(!document.hidden)refreshAll();
 })();
 
 </script></body>
