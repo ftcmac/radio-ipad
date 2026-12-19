@@ -1,0 +1,52 @@
+DASHBOARD POCKET — v1.0
+=======================
+
+INSTALLATION
+Décompresser l'archive et copier le dossier pocket/ complet à côté des fichiers
+index.html et climat.html du Dashboard iPad actuellement hébergé.
+Exemple de structure :
+  index.html           (Dashboard iPad existant — ne pas modifier)
+  climat.html          (Climat existant — ne pas modifier)
+  pocket/
+    index.html
+    manifest.webmanifest
+    sw.js
+    icon-192.png
+    icon-512.png
+    Lisez-moi.txt
+
+Ouvrir en Safari l'adresse habituelle du Dashboard suivie de /pocket/.
+Puis Partager > Sur l'écran d'accueil.
+
+Important : conserver exactement le même domaine et le protocole HTTPS.
+Le Worker Climat utilise ALLOWED_ORIGIN : une origine différente sera bloquée
+tant qu'elle n'aura pas été autorisée. Aucune modification du Worker n'est
+nécessaire si l'origine reste identique et que sa configuration est inchangée.
+
+CONFIGURATION
+- Météo : Mons, Bruxelles, Conchil-le-Temple préconfigurés ; GPS à la demande
+  et ajout de villes possibles.
+- Dans Réglages, saisir les clés de lecture déjà utilisées sur l'iPad :
+  Tado/Netatmo et Climat/Maison (READ_KEY). Ne pas utiliser de clé d'écriture.
+- Choisir jusqu'à quatre capteurs pour l'accueil.
+- Facultatif : importer la sauvegarde JSON du Dashboard iPad pour reprendre
+  radios, villes et capteurs favoris (quatre premiers maximum).
+  Les réglages Pocket sont indépendants. Aucun export ne contient les clés.
+- Les clés, préférences et favoris sont conservés dans le stockage local du
+  navigateur sur l'iPhone. Les clés locales ne sont pas chiffrées par Pocket.
+
+FONCTIONNALITES
+Accueil, météo + 12 h, air/pollens, climat, historique (24 h, 7 j, 30 j),
+radio, titres confirmés via le Worker radio, favoris et ajout de flux HTTPS,
+minuterie de sommeil, thème clair/sombre/auto selon l'iPhone.
+La PWA met seulement l'interface en cache ; les données et le streaming
+nécessitent une connexion. La minuterie dépend de l'exécution de la page :
+iOS peut la suspendre en arrière-plan ou écran verrouillé.
+Les historiques sont seulement consultés, jamais modifiés.
+
+TESTS ET LIMITES
+Syntaxe JavaScript vérifiée et logique testée avec des réponses simulées
+correspondant aux contrats des fichiers existants. Chromium n'a pas démarré
+dans l'environnement de test : le rendu Safari iPhone, le GPS, la lecture audio
+réelle, l'installation PWA et les accès authentifiés en production restent
+à vérifier directement sur l'iPhone.
