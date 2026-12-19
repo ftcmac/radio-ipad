@@ -242,17 +242,104 @@ body.keyboard-open .settings-inner{overflow-y:auto}
  #radioPage .radio-search-card{grid-area:search}
  #radioPage .radio-favs{grid-area:favs;align-self:start}
 }
+/* v1.4 — portrait-first pocket dashboard, landscape comparison, reachable settings. */
+.app-version{color:var(--muted);font-size:10px;font-weight:550;letter-spacing:0;white-space:nowrap;align-self:center}
+.brand{min-width:0}.brand #pageTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-actions{flex-shrink:0}
+.home-sensors .sectionhead{flex-wrap:wrap;gap:6px}
+.home-sensors .home-actions{display:flex;align-items:center;gap:6px}
+.home-sensors .home-actions .linkbtn{padding-left:0;white-space:nowrap;font-size:12px}
+#homeLayout .segment button,#homeLayout button{min-height:32px;padding:4px 7px;font-size:11px}
+#homeSensors.home-list{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+#homeSensors.home-list .sensor-tile{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;row-gap:2px;min-height:54px;padding:8px 11px;text-align:left;align-items:center}
+#homeSensors.home-list .sensor-title{grid-column:1;grid-row:1;align-self:end;font-size:13px}
+#homeSensors.home-list .sensor-readings{grid-column:2;grid-row:1/span 2;display:flex;align-items:baseline;justify-content:flex-end;align-self:center;gap:8px;flex-wrap:nowrap}
+#homeSensors.home-list .sensor-value{font-size:24px;white-space:nowrap}
+#homeSensors.home-list .sensor-tile>.micro{grid-column:1;grid-row:2;align-self:start}
+#homeSensors.home-list .sensor-tile:last-child{grid-column:auto}
+#homeSensors.home-list .sensor-meta{font-size:12px}
+#weatherPage{grid-template-columns:minmax(0,1fr);grid-template-areas:'controls' 'weather' 'hours' 'conditions' 'air' 'cities';max-width:680px;align-items:start}
+#weatherPage .weather-left{display:contents}
+#weatherPage .weather-controls{grid-area:controls}
+#weatherPage #weatherHero{grid-area:weather}
+#weatherPage .weather-conditions-card{grid-area:conditions}
+#weatherPage .weather-hours-card{grid-area:hours;min-width:0}
+#weatherPage .weather-air-card{grid-area:air}
+#weatherPage .weather-cities-card{grid-area:cities}
+#weatherPage .forecast{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(69px,23%);gap:7px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 9px;margin:9px 0 0;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;justify-content:start}
+#weatherPage .hour{min-height:87px;min-width:0;display:grid;justify-items:center;align-content:center;gap:4px;padding:7px 4px;scroll-snap-align:start}
+#weatherPage .hour svg{width:29px;height:29px}
+#weatherPage .hour-desc{display:none}
+#weatherPage .forecast .empty{grid-column:auto!important;min-width:200px}
+#weatherPage .weather-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.forecast-swipe{color:var(--accent);font-size:11px;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.forecast-swipe .ico{width:18px;height:18px}
+.forecast-caption{font-size:11px;margin-top:3px}
+#radioPage{grid-template-columns:minmax(0,1fr);grid-template-areas:'player' 'sleep' 'favs' 'others' 'search';grid-template-rows:auto;max-width:680px;align-content:start;align-items:start}
+#radioPage #radioPlayer{grid-area:player}
+#radioPage .sleep-card{grid-area:sleep}
+#radioPage .radio-favs{grid-area:favs}
+#radioPage .radio-others{grid-area:others}
+#radioPage .radio-search-card{grid-area:search}
+.history-rotate{display:none}
+.history-presets{display:grid;gap:5px;margin:0 0 8px;min-width:0}
+.history-presets select{min-height:40px;padding:6px 9px;font-size:16px!important}
+.history-zone-editor{margin-top:8px;border-top:1px solid var(--line);padding-top:7px}
+.history-zone-editor summary{font-size:12px;font-weight:600;color:var(--accent);cursor:pointer;padding:5px 0}
+.history-zone-editor .row{gap:6px;flex-wrap:wrap}
+.history-zone-editor .row input{flex:1;min-width:115px;width:auto}
+.history-zone-editor .row button{min-height:40px;padding:6px 9px;font-size:12px;white-space:nowrap}
+.history-zone-editor .status{font-size:11px}
+.history-selector .selection-actions{flex-wrap:wrap}
+.history-selector .selection-actions .micro{flex:1;min-width:110px}
+.history-selector .selection-actions button{white-space:nowrap}
+@media(orientation:portrait),(max-width:567px){
+ .history-rotate{display:flex;grid-area:rotate;align-items:center;gap:7px;margin:1px 0 3px;color:var(--muted);font-size:11px;line-height:1.35}
+ .history-rotate .ico{width:23px;height:23px;color:var(--accent);flex-shrink:0}
+ .history-card{grid-template-areas:'title' 'selector' 'controls' 'rotate' 'chart' 'legend' 'status'}
+ .history-card.short-periods #days{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .history-card.short-periods #days button[data-days="7"],.history-card.short-periods #days button[data-days="30"],.history-card.short-periods #days button[data-days="365"]{display:none}
+ .history-legend{grid-template-columns:repeat(2,minmax(0,1fr));max-height:124px;overflow:auto;align-content:start}
+ .history-card[data-count="1"] .history-legend{grid-template-columns:minmax(0,1fr)}
+ #homePage:has(#homeSensors.home-list){grid-template-rows:auto auto auto auto;align-content:start}
+ #homePage:has(#homeSensors.home-list) .clock{padding:9px 0}
+}
+.settings#settingsPanel{position:absolute;inset:0;z-index:20;height:100%;max-height:100%;width:100%;max-width:100%;min-height:0;padding:0;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;background:var(--bg)}
+.settings#settingsPanel .settings-top{width:100%;padding:calc(env(safe-area-inset-top,0px) + 6px) max(13px,env(safe-area-inset-right,0px)) 7px max(13px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);margin:0;min-width:0}
+.settings#settingsPanel .settings-top h1{font-size:21px}
+.settings#settingsPanel .settings-top .settings-version{font-size:12px;color:var(--muted);margin-left:5px;white-space:nowrap}
+.settings#settingsPanel .settings-top .iconbtn{width:44px;height:44px;min-height:44px;flex-shrink:0}
+.settings#settingsPanel .settings-inner{display:flex;flex-direction:column;gap:10px;overflow-y:auto;overflow-x:hidden;min-height:0;max-height:100%;max-width:740px;width:100%;margin:0 auto;padding:10px max(13px,env(safe-area-inset-right,0px)) max(12px,calc(env(safe-area-inset-bottom,0px) - var(--bottom-shortfall,0px) + 5px)) max(13px,env(safe-area-inset-left,0px));overscroll-behavior:contain}
+.settings#settingsPanel .settings-inner>.card{flex-shrink:0;min-width:0}
+body.settings-open #appFrame>.shell,body.settings-open #appFrame>.nav{visibility:hidden;pointer-events:none}
+.settings#settingsPanel .screen-diagnostics{margin:8px 0 6px;font-size:12px;line-height:1.35}
+.settings#settingsPanel .diagnostic-card{padding:11px}
+.settings#settingsPanel .diagnostic-card .sectionhead{margin-bottom:4px}
+.settings#settingsPanel .diagnostic-card #refreshGeometry{min-height:34px;padding:5px 8px;font-size:12px}
+.settings#settingsPanel #reloadPocket{min-height:32px;padding:4px 0;font-size:12px}
+@media(orientation:landscape) and (min-width:568px){
+ .top-actions .iconbtn{width:42px;height:40px;min-height:40px}
+ #weatherPage,#radioPage{max-width:570px}
+ #weatherPage .forecast{grid-auto-columns:minmax(70px,19%)}
+ #homeSensors.home-list{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(48px,1fr)}
+ #homeSensors.home-list .sensor-tile{min-height:48px;display:grid;grid-template-rows:auto auto;grid-template-columns:minmax(0,1fr) auto}
+ #homeSensors.home-list .sensor-value{font-size:24px}
+ .settings#settingsPanel .settings-top{padding-top:calc(env(safe-area-inset-top,0px) + 3px);padding-bottom:4px}
+ .settings#settingsPanel .settings-top .iconbtn{width:36px;height:36px;min-height:36px}
+ .settings#settingsPanel .settings-inner{max-width:740px}
+}
+
 </style>
 </head>
 <body>
 <div id="appFrame">
 <div class="shell">
-<header class="topbar"><div class="brand"><div class="brandmark" data-icon="logo"></div><span id="pageTitle">Dashboard Pocket</span></div><div class="top-actions"><button class="iconbtn" data-icon="refresh" id="refresh" aria-label="Actualiser"></button><button class="iconbtn" data-icon="settings" id="settingsOpen" aria-label="Réglages"></button></div></header>
+<header class="topbar"><div class="brand"><div class="brandmark" data-icon="logo"></div><span id="pageTitle">Dashboard Pocket</span><span class="app-version">1.4</span></div><div class="top-actions"><button class="iconbtn" data-icon="refresh" id="refresh" aria-label="Actualiser"></button><button class="iconbtn" data-icon="settings" id="settingsOpen" aria-label="Réglages"></button></div></header>
 <main id="mainScroll">
 <section class="page" id="homePage">
   <div class="clock"><div class="date" id="date">—</div><div class="time" id="clock">--:--</div></div>
   <div id="homeWeather" class="card hero"></div>
-  <div class="home-sensors"><div class="sectionhead"><h2>À la maison</h2><button class="linkbtn" data-tab="climate" data-climate-jump="sensors">Capteurs ›</button></div><div id="homeSensors" class="grid"></div></div>
+  <div class="home-sensors"><div class="sectionhead"><h2>À la maison</h2><div class="home-actions"><div class="segment small" id="homeLayout"><button data-home-layout="tiles" class="active" aria-pressed="true">Tuiles</button><button data-home-layout="list" aria-pressed="false">Liste</button></div><button class="linkbtn" data-tab="climate" data-climate-jump="sensors" aria-label="Tous les capteurs">Capteurs ›</button></div></div><div id="homeSensors" class="grid"></div></div>
   <div class="home-radio"><div class="sectionhead"><h2>Radio</h2><button class="linkbtn" data-tab="radio">Stations ›</button></div><div class="card" id="homeRadio"></div></div>
 </section>
 <section class="page" id="weatherPage" hidden>
@@ -261,7 +348,7 @@ body.keyboard-open .settings-inner{overflow-y:auto}
     <div id="weatherHero" class="card hero"></div>
     <div class="card weather-conditions-card"><div class="sectionhead"><h2>Conditions &amp; soleil</h2></div><div class="grid weather-metrics" id="conditions"></div></div>
   </div>
-  <div class="card weather-hours-card"><div class="sectionhead"><h2>Prévisions · 12 h</h2><div class="segment small" id="weatherLayout"><button data-weather-layout="tiles" class="active" aria-pressed="true">Tuiles</button><button data-weather-layout="list" aria-pressed="false">Liste</button></div></div><div class="forecast" id="hourly"></div><div class="forecast-caption">Risque de pluie en %.</div></div>
+  <div class="card weather-hours-card"><div class="sectionhead"><h2>Prévisions · 12 h</h2><span class="forecast-swipe">Défiler <span data-icon="right"></span></span></div><div class="forecast" id="hourly"></div><div class="forecast-caption">Risque de pluie en %.</div></div>
   <div class="card weather-air-card"><h2>Qualité de l’air</h2><div class="grid weather-metrics" id="air" style="margin-top:7px"></div><div class="subsection-label">Pollens · grains/m³</div><div class="grid weather-metrics" id="pollens"></div><p class="micro" id="airStatus"></p></div>
   <details class="card compact-details weather-cities-card"><summary>Gérer les villes</summary><div class="details-body"><form id="cityForm" class="field"><div class="row"><input id="cityQuery" enterkeyhint="search" type="search" placeholder="Nom de la ville" required><button class="secondary" type="submit">Rechercher</button></div></form><div id="cityResults"></div><button id="deleteCity" class="linkbtn">Retirer la ville sélectionnée</button></div></details>
 </section>
@@ -270,9 +357,9 @@ body.keyboard-open .settings-inner{overflow-y:auto}
   <div id="sensorPane" class="climate-sub"><div class="row between"><p class="status climate-status grow" id="sensorStatus"></p><button class="linkbtn" data-open-settings>Configurer</button></div><div id="climateSensors" class="grid"></div></div>
   <div id="historyPane" class="climate-sub" hidden><div class="card history-card">
     <div class="history-title-row"><h2 id="historyTitle">Évolution</h2><div class="history-actions"><button class="secondary" id="historyChoose" aria-expanded="false">Capteurs</button><button class="secondary" id="historyRefresh" aria-label="Actualiser l’historique" data-icon="refresh"></button><button class="secondary" id="historyExpand" aria-label="Agrandir le graphique" aria-pressed="false" data-icon="expand"></button></div></div>
-    <div class="history-selector" id="historySelector" hidden><div class="selection-actions"><span class="micro" id="historyConfig"></span><button id="historyAll">Tous</button><button id="historyNone">Aucun</button></div><div class="history-list" id="historyChoices"></div></div>
+    <div class="history-selector" id="historySelector" hidden><label class="history-presets"><span class="micro">Choix rapide</span><select id="historyPreset" aria-label="Choisir un capteur ou une zone"></select></label><div class="selection-actions"><span class="micro" id="historyConfig"></span><button id="historyAll">Tous</button><button id="historyNone">Aucun</button></div><div class="history-list" id="historyChoices"></div><details class="history-zone-editor"><summary>Enregistrer une zone</summary><form id="historyZoneForm" class="row"><input id="historyZoneName" maxlength="35" placeholder="Nom de la zone" required aria-label="Nom de la zone"><button type="submit" class="secondary">Enregistrer</button></form><button type="button" class="linkbtn" id="historyZoneDelete" hidden>Supprimer la zone sélectionnée</button><p class="status" id="historyZoneStatus"></p></details></div>
     <div class="climate-controls"><div class="scope" id="days"><button data-days="0.25">6 h</button><button data-days="1" class="active">24 h</button><button data-days="7">7 j</button><button data-days="30">30 j</button><button data-days="365">1 an</button></div><div class="scope" id="metrics"><button data-metric="temperature" class="active">Temp.</button><button data-metric="humidity">Humidité</button></div></div>
-    <div id="historyLegend" class="history-legend"></div><div id="chart" class="historychart"></div><p class="micro" id="historyStatus"></p>
+    <div class="history-rotate" id="historyRotate"><span data-icon="rotatePhone"></span><span id="historyRotateText">Tourne l’iPhone pour agrandir les courbes.</span></div><div id="historyLegend" class="history-legend"></div><div id="chart" class="historychart"></div><p class="micro" id="historyStatus"></p>
   </div><div id="chartStats" class="chart-stats-list"></div></div>
 </section>
 <section class="page" id="radioPage" hidden>
@@ -296,16 +383,16 @@ body.keyboard-open .settings-inner{overflow-y:auto}
 <button class="tab" data-tab="climate" aria-selected="false"><span data-icon="thermo"></span>Climat</button>
 <button class="tab" data-tab="radio" aria-selected="false"><span data-icon="radio"></span>Radio</button>
 </div></nav>
-</div>
 <section class="settings" id="settingsPanel" hidden aria-label="Réglages">
-<div class="settings-inner"><div class="settings-top"><h1>Réglages</h1><button class="iconbtn" data-icon="close" id="settingsClose" aria-label="Fermer"></button></div>
-<details class="card compact-details"><summary>Diagnostic d’écran</summary><div class="details-body"><pre class="screen-diagnostics" id="screenDiagnostics"></pre><button class="secondary full" id="refreshGeometry">Actualiser les mesures</button></div></details>
+<div class="settings-top"><div class="row"><h1>Réglages</h1><span class="settings-version">v1.4</span></div><button class="iconbtn" data-icon="close" id="settingsClose" aria-label="Fermer"></button></div><div class="settings-inner" id="settingsScroll">
+<div class="card diagnostic-card"><div class="sectionhead"><h2>Diagnostic d’écran</h2><button class="secondary" id="refreshGeometry">Actualiser</button></div><pre class="screen-diagnostics" id="screenDiagnostics"></pre><button class="linkbtn" id="reloadPocket">Recharger l’application</button></div>
 <div class="card"><h2>Apparence</h2><label class="field"><span>Thème</span><select id="theme"><option value="auto">Automatique (iPhone)</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
 <div class="card"><h2>Connexion aux capteurs</h2><p class="muted">Les adresses des Workers sont les mêmes que sur l’iPad. Il suffit de saisir les deux clés de lecture existantes.</p><form id="keyForm"><label class="field"><span>Clé Tado / Netatmo</span><input type="password" id="liveKey" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label class="field"><span>Clé Climat / Maison (READ_KEY)</span><input type="password" id="historyKey" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="primary full" type="submit">Enregistrer et connecter</button></form><p id="keyStatus" class="status"></p><p class="micro">Les clés restent dans le stockage local du navigateur. Ne pas utiliser une clé d’écriture. Aucune clé n’est incluse dans un export.</p>
 <div class="separator"></div><h2>Capteurs sur l’accueil</h2><p class="muted">Choisis les capteurs à afficher en portrait et en paysage.</p><div id="sensorChoices"></div></div>
 <div class="card"><h2>Sauvegarde</h2><p class="muted">Importe une sauvegarde JSON Pocket ou celle du Dashboard iPad (radios, villes et capteurs favoris).</p><label class="field"><span>Importer un fichier</span><input type="file" id="importFile" accept=".json,application/json"></label><button class="secondary full" id="exportSettings">Exporter les réglages</button><p id="backupStatus" class="status"></p></div>
 <div class="card"><h2>Installation sur l’iPhone</h2><p class="muted">Dans Safari, ouvre la page hébergée en HTTPS, puis Partager → Sur l’écran d’accueil. Pocket fonctionne indépendamment du Dashboard mural.</p></div>
-<p class="app-details">Dashboard Pocket · v1.3</p></div></section>
+<p class="app-details">Dashboard Pocket · v1.4</p></div></section>
+</div>
 <div class="safe-probe" id="safeProbe" aria-hidden="true"></div><audio id="audio" preload="none"></audio>
 <script>
   var fav=[
@@ -366,6 +453,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const finite=v=>typeof v==='number'&&Number.isFinite(v), fmt=(v,n=1)=>finite(v)?v.toFixed(n).replace('.',','):'—', time=v=>typeof v==='string'&&v.includes('T')?v.slice(11,16):'—';
 const icons={logo:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M7 15l3-4 3 2 4-6M7 17h10"/>',home:'<path d="m3 10 9-7 9 7v10H4V10M9 20v-6h6v6"/>',cloud:'<path d="M7.5 18H18a4 4 0 0 0 0-8 6 6 0 0 0-11-2 5 5 0 0 0 .5 10Z"/>',thermo:'<path d="M9 14.5V5a3 3 0 0 1 6 0v9.5a5 5 0 1 1-6 0Z"/><path d="M12 9v8"/><circle cx="12" cy="18" r="1.3"/>',radio:'<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M5 7 19 3M6 17h4M6 14h4"/><circle cx="16" cy="14" r="3"/>',refresh:'<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m10 3 4 0 .8 2.4 2 .9 2.5-.9 2 3.5-1.6 1.9v2.4l1.6 1.9-2 3.5-2.5-.9-2 .9-.8 2.4h-4l-.8-2.4-2-.9-2.5.9-2-3.5L4 13.2v-2.4L2.7 8.9l2-3.5 2.5.9 2-.9Z"/>',pin:'<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',close:'<path d="m5 5 14 14M19 5 5 19"/>',play:'<path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/>',pause:'<path d="M9 5v14M15 5v14" stroke-width="4"/>'};
 icons.expand='<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/>';icons.shrink='<path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/>';
+icons.right='<path d="M5 12h14m-5-5 5 5-5 5"/>';icons.rotatePhone='<rect x="4" y="2" width="10" height="17" rx="2"/><path d="M8 16h2M16 5a5 5 0 0 1 5 5v2m-3-3 3 3 2-3M16 18h5" />';
 function ico(name){return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[name]||'')+'</svg>'}
 document.querySelectorAll('[data-icon]').forEach(n=>n.innerHTML=ico(n.dataset.icon));
 async function json(url,opts={},ms=16000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{...opts,signal:c.signal,cache:'no-store',redirect:'error'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
@@ -383,13 +471,15 @@ if(!stations.length)stations=initial;
 let favoriteIds=Array.isArray(config.favoriteIds)?config.favoriteIds.filter(x=>typeof x==='string'):fav.map(x=>x.id);
 let selectionSet=!!config.selectionSet;
 let historyChosen=!!config.historyChosen, historySelected=Array.isArray(config.historySelected)?[...new Set(config.historySelected.filter(x=>typeof x==='string'))].slice(0,100):[];
-let weatherLayout=config.weatherLayout==='list'?'list':'tiles',radioLayout=config.radioLayout==='list'?'list':'tiles';
+let homeLayout=config.homeLayout==='list'?'list':'tiles',radioLayout=config.radioLayout==='list'?'list':'tiles';
+function validZones(v){return Array.isArray(v)?v.filter(z=>z&&typeof z.name==='string'&&z.name.trim()&&typeof z.id==='string'&&Array.isArray(z.ids)).slice(0,20).map(z=>({id:z.id.slice(0,80),name:z.name.trim().slice(0,35),ids:[...new Set(z.ids.filter(x=>typeof x==='string'))].slice(0,100)})).filter(z=>z.ids.length):[]}
+let historyZones=validZones(config.historyZones),activeZone='';
 let climateView=config.climateView==='history'?'history':'sensors';
 let selected=Array.isArray(config.selected)?config.selected.filter(x=>x&&typeof x.id==='string').slice(0,40):[];
 let activeStation=stations.find(s=>s.id===config.station)||stations[0], theme=['auto','dark','light'].includes(config.theme)?config.theme:'auto';
 let keys=read('keys',{});if(!keys||typeof keys!=='object')keys={};
 keys={live:typeof keys.live==='string'?keys.live:'',history:typeof keys.history==='string'?keys.history:''};
-function settingsPayload(){return {places,city,stations,favoriteIds,selected,selectionSet,station:activeStation.id,theme,weatherLayout,radioLayout,climateView,historyChosen,historySelected,historyDays,metric}}
+function settingsPayload(){return {places,city,stations,favoriteIds,selected,selectionSet,station:activeStation.id,theme,homeLayout,radioLayout,climateView,historyChosen,historySelected,historyZones,historyDays,metric}}
 function persist(){return save('config',settingsPayload())}
 let tab='home', wData=null, airData=null, wState='Actualisation…', airState='Actualisation…', weatherSeq=0, localCoords=null;
 let sensorsLive=[], sensorsArchive=[], sensorNotes={live:'',history:''}, sensorSeq=0, historyRows=null, historyDays=[.25,1,7,30,365].includes(config.historyDays)?config.historyDays:1, metric=config.metric==='humidity'?'humidity':'temperature', historySeq=0, historyError='', histFetchedAt=0, historyRequestPeriod=0;
@@ -439,8 +529,8 @@ function weatherHero(home=false){
  return text
 }
 function metricTile(n,v){return '<div class="metric"><div class="micro">'+esc(n)+'</div><strong>'+esc(v)+'</strong></div>'}
-function applyWeatherLayout(){$('weatherPage').classList.toggle('weather-list',weatherLayout==='list');updateButtons('[data-weather-layout]','data-weather-layout',weatherLayout)}
-$('weatherLayout').onclick=e=>{let b=e.target.closest('[data-weather-layout]');if(!b)return;weatherLayout=b.dataset.weatherLayout;applyWeatherLayout();persist()};
+function applyHomeLayout(){$('homeSensors').classList.toggle('home-list',homeLayout==='list');updateButtons('[data-home-layout]','data-home-layout',homeLayout)}
+$('homeLayout').onclick=e=>{let b=e.target.closest('[data-home-layout]');if(!b)return;homeLayout=b.dataset.homeLayout;applyHomeLayout();persist()};
 function renderWeather(){
  $('homeWeather').innerHTML=weatherHero(true);$('weatherHero').innerHTML=weatherHero();
  const c=wData?.current,h=wData?.hourly,d=wData?.daily;let start=c?.time&&h?.time?.findIndex(t=>t>=c.time.slice(0,13)+':00');
@@ -514,29 +604,78 @@ function ensureHistorySelection(){
  let ids=historyAvailable().map(s=>s.id),home=selected.map(s=>s.id).filter(id=>ids.includes(id));
  if(ids.length){historySelected=home.length?home:ids.slice(0,4);historyChosen=true;persist()}
 }
+// A short portrait comparison is automatically restored from a long landscape
+// selection without overwriting the user's preferred period.
+function historyIsWide(){return matchMedia('(orientation: landscape)').matches&&window.innerWidth>=568}
+function portraitMulti(){return !historyIsWide()&&historySelected.length>1}
+function visibleHistoryDays(){return portraitMulti()&&historyDays>1?1:historyDays}
+function updateHistoryPolicy(){
+ const short=portraitMulti(),days=visibleHistoryDays(),card=document.querySelector('.history-card');
+ card.classList.toggle('short-periods',short);card.dataset.count=String(historySelected.length);
+ document.querySelectorAll('[data-days]').forEach(b=>{b.disabled=short&&+b.dataset.days>1});
+ updateButtons('[data-days]','data-days',days);
+ $('historyRotateText').textContent=short?'Tourne l’iPhone pour comparer sur 7 j, 30 j ou 1 an.':'Tourne l’iPhone pour agrandir le graphique.';
+}
+function refreshVisibleHistory(){if(tab==='climate'&&climateView==='history'){updateHistoryPolicy();if(historyRequestPeriod!==historyPeriod())loadHistory();else drawHistory()}}
+function selectHistoryIds(ids,zone=''){
+ historySelected=[...new Set(ids)];historyChosen=true;activeZone=zone;historyFocusId='';persist();renderHistoryOptions();refreshVisibleHistory()
+}
+function renderHistoryPresets(all){
+ const select=$('historyPreset'),available=new Set(all.map(s=>s.id)),home=selected.map(s=>s.id).filter(id=>available.has(id));
+ let options='<option value="">Sélection personnalisée</option><option value="all">Tous les capteurs</option>';
+ if(home.length)options+='<option value="home">Capteurs de l’accueil</option>';
+ historyZones.forEach(z=>{options+='<option value="zone:'+esc(z.id)+'">Zone · '+esc(z.name)+'</option>'});
+ all.forEach(x=>{options+='<option value="sensor:'+esc(x.id)+'">'+esc(x.name)+'</option>'});
+ select.innerHTML=options;
+ const same=(a,b)=>a.length===b.length&&a.every(id=>b.includes(id));
+ if(activeZone&&!historyZones.some(z=>z.id===activeZone&&same(z.ids,historySelected)))activeZone='';
+ if(activeZone)select.value='zone:'+activeZone;
+ else if(historySelected.length===1&&available.has(historySelected[0]))select.value='sensor:'+historySelected[0];
+ else if(historySelected.length&&same(all.map(x=>x.id),historySelected))select.value='all';
+ else if(home.length&&same(home,historySelected))select.value='home';
+ else{const z=historyZones.find(z=>same(z.ids,historySelected));select.value=z?'zone:'+z.id:'';if(z)activeZone=z.id}
+ $('historyZoneDelete').hidden=!activeZone;
+}
+$('historyPreset').onchange=e=>{
+ const value=e.target.value,all=historyAvailable();
+ if(value==='all')selectHistoryIds(all.map(x=>x.id));
+ else if(value==='home')selectHistoryIds(selected.map(s=>s.id).filter(id=>all.some(s=>s.id===id)));
+ else if(value.startsWith('sensor:'))selectHistoryIds([value.slice(7)]);
+ else if(value.startsWith('zone:')){let z=historyZones.find(z=>z.id===value.slice(5));if(z)selectHistoryIds(z.ids,z.id)}
+};
+$('historyZoneForm').onsubmit=e=>{
+ e.preventDefault();let name=$('historyZoneName').value.trim(),status=$('historyZoneStatus');
+ if(!name||!historySelected.length){status.textContent='Choisis au moins un capteur et un nom.';return}
+ let z=historyZones.find(z=>z.name.toLocaleLowerCase()===name.toLocaleLowerCase());
+ if(z){if(!confirm('Remplacer cette zone ?'))return;z.ids=historySelected.slice();activeZone=z.id}
+ else{if(historyZones.length>=20){status.textContent='20 zones maximum.';return}z={id:'zone-'+Date.now(),name:name.slice(0,35),ids:historySelected.slice()};historyZones.push(z);activeZone=z.id}
+ persist();renderHistoryOptions();$('historyZoneName').value='';status.textContent='Zone enregistrée.';
+};
+$('historyZoneDelete').onclick=()=>{if(!activeZone)return;historyZones=historyZones.filter(z=>z.id!==activeZone);activeZone='';persist();renderHistoryOptions();$('historyZoneStatus').textContent='Zone supprimée.'};
+
 function renderHistoryOptions(){
  ensureHistorySelection();
  const all=historyAvailable(),box=$('historyChoices');box.textContent='';
  $('historyConfig').textContent=keys.history?all.length+' capteurs disponibles':'Clé Climat manquante';
  if(!all.length)box.textContent=keys.history?'Aucun capteur historique reçu.':'Connecte Climat dans les réglages.';
- all.forEach(s=>{let label=document.createElement('label');label.className='check-row';let cb=document.createElement('input');cb.type='checkbox';cb.checked=historySelected.includes(s.id);cb.onchange=()=>{historyChosen=true;historySelected=cb.checked?[...new Set(historySelected.concat(s.id))]:historySelected.filter(x=>x!==s.id);persist();renderHistoryOptions()};label.append(cb,document.createTextNode(s.name));box.append(label)});
- $('historyChoose').textContent='Capteurs · '+historySelected.length;
+ all.forEach(s=>{let label=document.createElement('label');label.className='check-row';let cb=document.createElement('input');cb.type='checkbox';cb.checked=historySelected.includes(s.id);cb.onchange=()=>{historyChosen=true;activeZone='';historySelected=cb.checked?[...new Set(historySelected.concat(s.id))]:historySelected.filter(x=>x!==s.id);persist();renderHistoryOptions();refreshVisibleHistory()};label.append(cb,document.createTextNode(s.name));box.append(label)});
+ $('historyChoose').textContent='Capteurs · '+historySelected.length;renderHistoryPresets(all);updateHistoryPolicy();
  $('historyAll').disabled=!all.length;$('historyNone').disabled=!historySelected.length;drawHistory();
 }
 function setClimateView(view,saveView=true){
  climateView=view==='history'?'history':'sensors';if(climateView==='sensors'&&historyExpanded)setHistoryExpanded(false);
  $('sensorPane').hidden=climateView!=='sensors';$('historyPane').hidden=climateView!=='history';
  updateButtons('[data-climate-view]','data-climate-view',climateView);
- updateButtons('[data-days]','data-days',historyDays);updateButtons('[data-metric]','data-metric',metric);
+ updateHistoryPolicy();updateButtons('[data-metric]','data-metric',metric);
  if(saveView)persist();
  if(tab==='climate'){$('mainScroll').scrollTop=0;if(climateView==='history'){renderHistoryOptions();loadHistory()}}
 }
 $('climateTabs').onclick=e=>{let b=e.target.closest('[data-climate-view]');if(b)setClimateView(b.dataset.climateView)};
 $('historyChoose').onclick=()=>{let x=$('historySelector');x.hidden=!x.hidden;$('historyChoose').setAttribute('aria-expanded',String(!x.hidden));renderHistoryOptions()};
-$('historyAll').onclick=()=>{historyChosen=true;historySelected=historyAvailable().map(s=>s.id);persist();renderHistoryOptions()};
-$('historyNone').onclick=()=>{historyChosen=true;historySelected=[];persist();renderHistoryOptions()};
+$('historyAll').onclick=()=>selectHistoryIds(historyAvailable().map(s=>s.id));
+$('historyNone').onclick=()=>selectHistoryIds([]);
 $('historyRefresh').onclick=()=>loadHistory(true);
-function historyPeriod(){return historyDays===.25?1:historyDays}
+function historyPeriod(){const days=visibleHistoryDays();return days===.25?1:days}
 async function loadHistory(force=false){
  if(!keys.history){historyRows=null;historyError='Clé Climat non configurée.';renderHistoryOptions();return}
  let days=historyPeriod();
@@ -547,15 +686,16 @@ async function loadHistory(force=false){
 }
 function chartStamp(r){return finite(r.ts)?r.ts:typeof r.day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.day)?Date.parse(r.day+'T00:00:00Z'):NaN}
 function historyWindow(){
- let now=Date.now(),from=now-historyDays*86400000;
- if(historyDays===365)from=Math.floor(from/86400000)*86400000;
+ let days=visibleHistoryDays(),now=Date.now(),from=now-days*86400000;
+ if(days===365)from=Math.floor(from/86400000)*86400000;
  return {now,from};
 }
 function drawHistory(){
+ const displayDays=visibleHistoryDays();
  let box=$('chart'),stats=$('chartStats'),status=$('historyStatus'),legend=$('historyLegend');
  stats.innerHTML='';legend.innerHTML='';status.textContent=historyError;$('historyTitle').textContent=metric==='humidity'?'Humidité · %':'Température · °C';
  if(!historySelected.length){box.innerHTML='<div class="chart-empty">Sélectionne les capteurs à comparer.</div>';return}
- if(!historyRows){box.innerHTML='<div class="chart-empty">'+esc(historyError||'Chargement des données…')+'</div>';return}
+ if(!historyRows||historyRequestPeriod!==historyPeriod()){box.innerHTML='<div class="chart-empty">'+esc(historyError||'Chargement des données…')+'</div>';return}
  let {from,now}=historyWindow(), names=new Map(historyAvailable().map(s=>[s.id,s.name]));
  const byId=new Map(historySelected.map((id,i)=>[id,{id,name:names.get(id)||id,color:seriesColor(i),dash:seriesDash(i),rows:[]}]));
  historyRows.forEach(r=>{const series=byId.get(r.id),t=chartStamp(r);if(series&&finite(t)&&t>=from&&t<=now&&finite(r[metric]))series.rows.push({t,v:r[metric]})});
@@ -574,8 +714,8 @@ function drawHistory(){
  let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc((metric==='temperature'?'Températures':'Humidités')+' comparées · '+series.length+' capteurs')+'">';
  const ticks=4;for(let i=0;i<ticks;i++){let v=lo+(hi-lo)*i/(ticks-1),y=Y(v);svg+='<path class="chart-grid" d="M'+L+' '+y+'H'+R+'"/><text class="chart-label" x="'+(L-5)+'" text-anchor="end" y="'+(y+3)+'">'+esc(fmt(v,metric==='humidity'?0:1))+'</text>'}
  let samples=W>505?5:3;
- for(let i=0;i<samples;i++){let t=from+(now-from)*i/(samples-1),x=X(t),d=new Date(t),label=historyDays<=1?d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('fr-BE',{day:'numeric',month:historyDays===365?'short':'numeric'});svg+='<path class="chart-grid" d="M'+x+' '+top+'V'+bottom+'" stroke-dasharray="2 4"/><text class="chart-label" x="'+x+'" y="'+(H-5)+'" text-anchor="'+(i===0?'start':i===samples-1?'end':'middle')+'">'+esc(label)+'</text>'}
- const interval=historyDays<=1?900000:historyDays===365?86400000:3600000;
+ for(let i=0;i<samples;i++){let t=from+(now-from)*i/(samples-1),x=X(t),d=new Date(t),label=displayDays<=1?d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('fr-BE',{day:'numeric',month:displayDays===365?'short':'numeric'});svg+='<path class="chart-grid" d="M'+x+' '+top+'V'+bottom+'" stroke-dasharray="2 4"/><text class="chart-label" x="'+x+'" y="'+(H-5)+'" text-anchor="'+(i===0?'start':i===samples-1?'end':'middle')+'">'+esc(label)+'</text>'}
+ const interval=displayDays<=1?900000:displayDays===365?86400000:3600000;
  const plotted=historyFocusId?series.filter(q=>q.id!==historyFocusId).concat(series.filter(q=>q.id===historyFocusId)):series;
  plotted.forEach(s=>{
    svg+='<g opacity="'+(historyFocusId&&historyFocusId!==s.id?'.17':'1')+'">';
@@ -586,9 +726,9 @@ function drawHistory(){
  });
  svg+='</svg>';box.innerHTML=svg;
  stats.innerHTML='<div class="stat-table-title">Statistiques · '+esc(unit.trim())+'</div><table class="stat-table"><thead><tr><th>Capteur</th><th>Min.</th><th>Moy.</th><th>Max.</th><th>Points</th></tr></thead><tbody>'+series.map(q=>{let a=q.rows,low=Infinity,high=-Infinity,sum=0;a.forEach(p=>{low=Math.min(low,p.v);high=Math.max(high,p.v);sum+=p.v});let val=v=>finite(v)?fmt(v):'—';return '<tr><td><div class="stat-sensor"><span class="swatch" style="--swatch:'+q.color+'"></span><span>'+esc(q.name)+'</span></div></td><td>'+esc(val(low))+'</td><td>'+esc(val(a.length?sum/a.length:NaN))+'</td><td>'+esc(val(high))+'</td><td>'+a.length+'</td></tr>'}).join('')+'</tbody></table>';
- status.textContent=(historyDays<=1?'Points de 15 min':historyDays===365?'Moyennes journalières UTC':'Moyennes horaires')+' · min./max. des points affichés. '+series.filter(s=>s.rows.length).length+'/'+series.length+' capteurs avec données.';
+ status.textContent=(displayDays<=1?'Points de 15 min':displayDays===365?'Moyennes journalières UTC':'Moyennes horaires')+' · min./max. des points affichés. '+series.filter(s=>s.rows.length).length+'/'+series.length+' capteurs avec données.';
 }
-$('days').onclick=e=>{let b=e.target.closest('[data-days]');if(!b)return;historyDays=+b.dataset.days;updateButtons('[data-days]','data-days',historyDays);persist();loadHistory()};
+$('days').onclick=e=>{let b=e.target.closest('[data-days]');if(!b||b.disabled)return;historyDays=+b.dataset.days;updateHistoryPolicy();persist();loadHistory()};
 $('metrics').onclick=e=>{let b=e.target.closest('[data-metric]');if(!b)return;metric=b.dataset.metric;updateButtons('[data-metric]','data-metric',metric);persist();drawHistory()};
 let redrawTimer;window.addEventListener('resize',()=>{clearTimeout(redrawTimer);redrawTimer=setTimeout(()=>{if(tab==='climate'&&climateView==='history')drawHistory()},100)});
 
@@ -650,8 +790,17 @@ async function pollSong(){if(playback!=='on'||document.hidden||songBusy)return;l
 function tickSleep(){if(deadline&&Date.now()>=deadline){deadline=0;sleepPreset=0;stopRadio()}let left=deadline?Math.max(0,Math.ceil((deadline-Date.now())/60000)):0;$('sleepStatus').textContent=deadline?'Arrêt dans '+left+' min':'Désactivée';$('sleepStop').disabled=!deadline;document.querySelectorAll('[data-sleep]').forEach(x=>x.classList.toggle('active',+x.dataset.sleep===sleepPreset));if(songExpire&&Date.now()>songExpire){songExpire=0;trackTitle='Actualisation du titre…';trackArtist='';renderRadio();pollSong()}}
 $('sleepButtons').onclick=e=>{let b=e.target.closest('[data-sleep]');if(!b)return;sleepPreset=+b.dataset.sleep;deadline=Date.now()+sleepPreset*60000;if(playback==='off'||playback==='error')playRadio();tickSleep()};$('sleepStop').onclick=()=>{deadline=0;sleepPreset=0;tickSleep()};
 $('radioForm').onsubmit=e=>{e.preventDefault();let url=$('radioUrl').value.trim(),name=$('radioName').value.trim(),status=$('radioFormStatus');if(!name||!validUrl(url)){status.textContent='Utilise un flux HTTPS valide.';return}if(stations.some(s=>s.url===url)){status.textContent='Ce flux est déjà enregistré.';return}if(stations.length>=100){status.textContent='100 stations maximum.';return}let s=cleanStation({id:'custom-'+Date.now(),name,url});stations.push(s);favoriteIds.push(s.id);persist();renderRadio();e.target.reset();status.textContent='Station ajoutée aux favoris.'};
-function openSettings(){$('settingsPanel').hidden=false;document.body.classList.add('settings-open');$('liveKey').value=keys.live;$('historyKey').value=keys.history;$('theme').value=theme;renderSensors();document.querySelector('.settings-inner').scrollTop=0;screenGeometry();$('settingsClose').focus()}
-function closeSettings(){$('settingsPanel').hidden=true;document.body.classList.remove('settings-open');$('settingsOpen').focus()}
+function openSettings(){
+ if(editingField())document.activeElement?.blur();
+ $('settingsPanel').hidden=false;document.body.classList.add('settings-open');
+ $('liveKey').value=keys.live;$('historyKey').value=keys.history;$('theme').value=theme;
+ $('settingsScroll').scrollTop=0;screenGeometry();$('settingsClose').focus({preventScroll:true});
+}
+function closeSettings(){
+ if(editingField())document.activeElement?.blur();
+ $('settingsPanel').hidden=true;document.body.classList.remove('settings-open');$('settingsOpen').focus({preventScroll:true});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settingsPanel').hidden)closeSettings()});
 $('settingsOpen').onclick=openSettings;$('settingsClose').onclick=closeSettings;$('theme').onchange=e=>{theme=e.target.value;applyTheme();persist();drawHistory()};
 $('keyForm').onsubmit=async e=>{e.preventDefault();let newKeys={live:$('liveKey').value.trim(),history:$('historyKey').value.trim()};if(newKeys.live!==keys.live)sensorsLive=[];if(newKeys.history!==keys.history){sensorsArchive=[];historyRows=null;historySeq++;historyRequestPeriod=0;historyError=''}keys=newKeys;let saved=save('keys',keys);await refreshSensors();if(!saved)$('keyStatus').textContent+=' · Stockage local indisponible : clés non conservées.';if(tab==='climate'&&climateView==='history')loadHistory(true)};
 $('exportSettings').onclick=()=>{let file=new Blob([JSON.stringify({format:'dashboard-pocket',version:1,config:settingsPayload()},null,2)],{type:'application/json'}),u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download='dashboard-pocket-reglages.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)};
@@ -659,8 +808,8 @@ $('importFile').onchange=async e=>{let file=e.target.files[0],status=$('backupSt
 v={stations:d.radios.favorites.concat(d.radios.others),favoriteIds:d.radios.favorites.map(s=>s.id),station:d.radios.selected,places:d.weather.places,city:d.weather.defaultCity,selected:d.sensors?.selected,theme:d.settings?.theme,historySelected:Object.keys(d.climat?.sensors?.selected||{}).filter(k=>d.climat.sensors.selected[k]===true),historyDays:d.climat?.display?.days,metric:d.climat?.display?.metric}}
 else if(d.format==='dashboard-pocket'&&d.version===1&&d.config)v=d.config;else throw Error('Format non reconnu');
 let st=Array.isArray(v.stations)?v.stations.map(cleanStation).filter(Boolean).slice(0,100):[],pl=Array.isArray(v.places)?v.places.filter(validPlace).slice(0,35):[];if(!st.length||!pl.length)throw Error('Stations ou villes manquantes');if(!confirm('Remplacer les favoris et réglages de Pocket ? Les clés restent inchangées.'))return;
-stopRadio();stations=[...new Map(st.map(s=>[s.url,s])).values()];places=pl;favoriteIds=Array.isArray(v.favoriteIds)?v.favoriteIds.filter(id=>stations.some(s=>s.id===id)):[];selectionSet=typeof v.selectionSet==='boolean'?v.selectionSet:!!v.selected?.length;selected=Array.isArray(v.selected)?v.selected.filter(p=>p&&typeof p.id==='string').slice(0,40).map(p=>({id:p.id,label:String(p.label||'').slice(0,60),provider:p.provider})):[];historyChosen=typeof v.historyChosen==='boolean'?v.historyChosen:Array.isArray(v.historySelected)&&v.historySelected.length>0;historySelected=Array.isArray(v.historySelected)?v.historySelected.filter(x=>typeof x==='string').slice(0,100):[];weatherLayout=v.weatherLayout==='list'?'list':'tiles';radioLayout=v.radioLayout==='list'?'list':'tiles';climateView=v.climateView==='history'?'history':'sensors';historyDays=[.25,1,7,30,365].includes(v.historyDays)?v.historyDays:1;metric=v.metric==='humidity'?'humidity':'temperature';city=v.city==='local'||places.some(p=>p.id===v.city)?v.city:places[0].id;activeStation=stations.find(s=>s.id===v.station)||stations[0];theme=['auto','dark','light'].includes(v.theme)?v.theme:theme;persist();applyTheme();applyWeatherLayout();applyRadioLayout();setClimateView(climateView,false);renderCities();renderRadio();renderSensors();refreshWeather(true);status.textContent='Réglages importés. Les clés de lecture restent inchangées.'}catch(err){status.textContent='Import impossible : '+err.message}finally{e.target.value=''}};
-document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.tab){if(b.dataset.climateJump)climateView=b.dataset.climateJump;navigate(b.dataset.tab);return}if(b.dataset.historyId){const id=b.dataset.historyId;if(!historySelected.includes(id))historySelected.push(id);historyChosen=true;climateView='history';persist();navigate('climate');return}if(b.hasAttribute('data-open-settings')){openSettings();return}if(b.hasAttribute('data-play')){toggleRadio();return}if(b.dataset.station){let s=stations.find(x=>x.id===b.dataset.station);if(s){activeStation=s;persist();playRadio()}return}if(b.dataset.star){let id=b.dataset.star;favoriteIds=favoriteIds.includes(id)?favoriteIds.filter(x=>x!==id):favoriteIds.concat(id);persist();renderRadio()}});
+stopRadio();stations=[...new Map(st.map(s=>[s.url,s])).values()];places=pl;favoriteIds=Array.isArray(v.favoriteIds)?v.favoriteIds.filter(id=>stations.some(s=>s.id===id)):[];selectionSet=typeof v.selectionSet==='boolean'?v.selectionSet:!!v.selected?.length;selected=Array.isArray(v.selected)?v.selected.filter(p=>p&&typeof p.id==='string').slice(0,40).map(p=>({id:p.id,label:String(p.label||'').slice(0,60),provider:p.provider})):[];historyChosen=typeof v.historyChosen==='boolean'?v.historyChosen:Array.isArray(v.historySelected)&&v.historySelected.length>0;historySelected=Array.isArray(v.historySelected)?v.historySelected.filter(x=>typeof x==='string').slice(0,100):[];homeLayout=v.homeLayout==='list'?'list':'tiles';historyZones=validZones(v.historyZones);activeZone='';radioLayout=v.radioLayout==='list'?'list':'tiles';climateView=v.climateView==='history'?'history':'sensors';historyDays=[.25,1,7,30,365].includes(v.historyDays)?v.historyDays:1;metric=v.metric==='humidity'?'humidity':'temperature';city=v.city==='local'||places.some(p=>p.id===v.city)?v.city:places[0].id;activeStation=stations.find(s=>s.id===v.station)||stations[0];theme=['auto','dark','light'].includes(v.theme)?v.theme:theme;persist();applyTheme();applyHomeLayout();applyRadioLayout();setClimateView(climateView,false);renderCities();renderRadio();renderSensors();refreshWeather(true);status.textContent='Réglages importés. Les clés de lecture restent inchangées.'}catch(err){status.textContent='Import impossible : '+err.message}finally{e.target.value=''}};
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.tab){if(b.dataset.climateJump)climateView=b.dataset.climateJump;navigate(b.dataset.tab);return}if(b.dataset.historyId){const id=b.dataset.historyId;historySelected=[id];activeZone='';historyFocusId='';historyChosen=true;climateView='history';persist();navigate('climate');return}if(b.hasAttribute('data-open-settings')){openSettings();return}if(b.hasAttribute('data-play')){toggleRadio();return}if(b.dataset.station){let s=stations.find(x=>x.id===b.dataset.station);if(s){activeStation=s;persist();playRadio()}return}if(b.dataset.star){let id=b.dataset.star;favoriteIds=favoriteIds.includes(id)?favoriteIds.filter(x=>x!==id):favoriteIds.concat(id);persist();renderRadio()}});
 $('refresh').onclick=()=>{refreshWeather();refreshSensors();if(tab==='climate'&&climateView==='history')loadHistory(true);if(playback==='on')pollSong()};
 let lastVisible=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden){clock();if(Date.now()-lastVisible>3*60000){refreshWeather();refreshSensors()}if(playback==='on')pollSong()}else lastVisible=Date.now()});
 /* Keep the frame within the real viewport. Never extend controls blindly
@@ -711,7 +860,7 @@ function keepFocusedVisible(){
  else if(r.top<top)container.scrollTop-=top-r.top;
  container.scrollLeft=0;
 }
-function queueGeometry(){clearTimeout(geometryTimer);geometryTimer=setTimeout(()=>{screenGeometry();if(tab==='climate'&&climateView==='history')drawHistory();if(editingField())keepFocusedVisible()},90)}
+function queueGeometry(){clearTimeout(geometryTimer);geometryTimer=setTimeout(()=>{screenGeometry();if(tab==='climate'&&climateView==='history'){updateHistoryPolicy();if(historyRequestPeriod!==historyPeriod())loadHistory();else drawHistory()}if(editingField())keepFocusedVisible()},90)}
 window.addEventListener('resize',queueGeometry);window.addEventListener('orientationchange',queueGeometry);window.addEventListener('pageshow',queueGeometry);
 window.visualViewport?.addEventListener('resize',queueGeometry);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)queueGeometry()});
@@ -719,7 +868,7 @@ document.addEventListener('focusin',()=>{if(!editingField())return;queueGeometry
 document.addEventListener('focusout',()=>{clearTimeout(focusTimer);focusTimer=setTimeout(()=>{screenGeometry();if(!editingField()){window.scrollTo(0,0);$('mainScroll').scrollLeft=0}},350)});
 $('stationFilter').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
 
-$('refreshGeometry').onclick=screenGeometry;screenGeometry();applyTheme();clock();applyWeatherLayout();applyRadioLayout();setClimateView(climateView,false);renderCities();renderWeather();renderRadio();renderSensors();catalogue();refreshWeather();refreshSensors();
+$('refreshGeometry').onclick=screenGeometry;$('reloadPocket').onclick=()=>location.reload();screenGeometry();applyTheme();clock();applyHomeLayout();applyRadioLayout();setClimateView(climateView,false);renderCities();renderWeather();renderRadio();renderSensors();catalogue();refreshWeather();refreshSensors();
 setInterval(clock,1000);setInterval(()=>{if(!document.hidden)refreshWeather()},10*60000);setInterval(()=>{if(!document.hidden)refreshSensors()},5*60000);setInterval(pollSong,35000);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 </script>
