@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,shrink-to-fit=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pocket Test">
+<meta name="theme-color" content="#101923">
+<link rel="manifest" href="./test-ecran.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Pocket Test — Écran</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#101923;color:#f1f7fc;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow:hidden}
+#frame{position:fixed;inset:0;display:flex;flex-direction:column;min-width:0;min-height:0}
+header{flex:none;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid #334956;font-size:19px;font-weight:700}
+main{flex:1;min-height:0;overflow:auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));}
+h1{font-size:21px;margin:0 0 8px}p{font-size:14px;line-height:1.45;color:#afbfcb;margin:0 0 14px}
+pre{margin:0;padding:13px;border-radius:12px;background:#1a2936;font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{flex:none;background:#1b4052;padding:8px max(16px,env(safe-area-inset-right,0px)) max(4px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-bottom:4px solid #92defd;text-align:center}
+button{border:0;border-radius:10px;padding:10px 14px;min-height:44px;background:#92defd;color:#102332;font:600 15px system-ui;width:100%;max-width:330px}
+#status{font-size:12px;margin:5px 0 0;color:#e3f6ff;min-height:16px}
+#insets{position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+@media(orientation:landscape){header{padding-top:max(6px,env(safe-area-inset-top,0px));padding-bottom:6px}main{padding-top:8px}h1{font-size:18px}pre{font-size:11px}footer{padding-top:4px}}
+</style></head>
+<body><div id="frame"><header>Pocket Test · Écran</header><main><h1>Vérification du bord inférieur</h1><p>Ouvre ce test depuis sa propre icône d’écran d’accueil. Vérifie si la ligne bleue atteint le bord inférieur et touche le bouton. Répète en tournant l’iPhone.</p><pre id="diagnostic"></pre></main><footer id="bottom"><button id="test">Tester le bouton du bas</button><div id="status" role="status">Aucun appui</div></footer></div><div id="insets"></div>
+<script>
+const frame=document.getElementById('frame'),bottom=document.getElementById('bottom'),diag=document.getElementById('diagnostic'),status=document.getElementById('status');
+let taps=0;document.getElementById('test').addEventListener('click',()=>{status.textContent=++taps+' appui'+(taps>1?'s':'')+' reçu'+(taps>1?'s':'');});
+function measure(){
+ const v=window.visualViewport,z=v&&v.scale||1,r=frame.getBoundingClientRect(),b=bottom.getBoundingClientRect(),p=getComputedStyle(document.getElementById('insets')),fmt=n=>Math.round(n*10)/10;
+ const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ diag.textContent=[
+ 'Mode : '+(installed?'PWA installée':'Safari')+' · '+(matchMedia('(orientation: landscape)').matches?'paysage':'portrait'),
+ 'Écran : '+screen.width+' × '+screen.height+' pt',
+ 'Viewport : '+innerWidth+' × '+innerHeight+' CSS px',
+ 'Viewport visible : '+fmt(v?v.width:innerWidth)+' × '+fmt(v?v.height:innerHeight)+' CSS px',
+ 'Zoom mesuré : '+Math.round(z*100)+' %',
+ 'Zone sûre (H/D/B/G) : '+[p.paddingTop,p.paddingRight,p.paddingBottom,p.paddingLeft].join(' / '),
+ 'Cadre (haut → bas) : '+fmt(r.top)+' → '+fmt(r.bottom)+' CSS px',
+ 'Barre (haut → bas) : '+fmt(b.top)+' → '+fmt(b.bottom)+' CSS px',
+ 'Hauteur visible × zoom : '+fmt((v?v.height:innerHeight)*z)+' pt',
+ 'Différence écran / hauteur visible × zoom : '+fmt(screen.height-(v?v.height:innerHeight)*z)+' pt',
+ 'Variante : sans méta de style de barre d’état'
+ ].join('\n');
+}
+let t;function refresh(){clearTimeout(t);t=setTimeout(measure,100);}
+addEventListener('resize',refresh);addEventListener('orientationchange',refresh);addEventListener('pageshow',refresh);if(window.visualViewport)window.visualViewport.addEventListener('resize',refresh);measure();
+</script></body></html>
