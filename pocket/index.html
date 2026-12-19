@@ -139,6 +139,109 @@ html,body{height:100%;min-height:0;overflow:hidden}
  .legend-item{padding:4px 5px;font-size:10.5px;line-height:1.15}
 }
 
+/* v1.3: stable mobile controls, compact and adaptive panels. */
+html,body,#appFrame,.shell,#mainScroll{min-width:0;max-width:100%;overflow-x:hidden}
+#appFrame{width:100%;left:0;right:auto}
+.page{width:100%;min-width:0}
+input:not([type=checkbox]),select,textarea{
+ font-size:17px!important;max-width:100%;min-width:0;line-height:1.35;
+}
+input[type=search]{appearance:none;-webkit-appearance:none}
+input[type=search]::-webkit-search-decoration{-webkit-appearance:none}
+.field,.search-form,.details-body,.details-body .row{min-width:0;max-width:100%}
+.details-body input:not([type=checkbox]){width:100%}
+.details-body .row input{flex:1;min-width:0;width:0}
+.details-body .row button{flex-shrink:0;white-space:nowrap;font-size:13px}
+.settings-inner{margin:0 auto}
+.topbar,.nav{width:100%;max-width:100%}
+.nav{padding-top:4px;padding-bottom:max(5px,calc(min(env(safe-area-inset-bottom,0px),34px) - var(--bottom-shortfall,0px) + 4px))}
+.nav-inner{align-items:center}
+.tab{min-height:44px}
+body.keyboard-open .nav{display:none!important}
+body.keyboard-open #mainScroll{padding-bottom:12px}
+body.keyboard-open .settings{height:var(--usable-height,100dvh);bottom:auto;padding-bottom:8px}
+body.keyboard-open .settings-inner{overflow-y:auto}
+#homePage{align-content:space-between;gap:12px}
+@media(orientation:portrait){
+ #homePage{grid-template-rows:minmax(min-content,1fr) auto auto auto;align-content:stretch;gap:14px}
+ #homePage .clock{padding:10px 0;display:flex;flex-direction:column;justify-content:center}
+ .time{font-size:clamp(72px,22vw,108px)}
+ /* distribute less empty space by filling the cards themselves on tall phones */
+ #homeSensors .sensor-tile{min-height:92px}
+ #homeWeather{padding:15px}
+ #homeRadio{padding:13px}
+ .station-grid .station-row{min-height:102px}
+ .station-grid .station-pick .station-name{overflow-wrap:anywhere;white-space:normal}
+}
+#favoriteList .station-pick .station-name{overflow-wrap:anywhere;max-width:100%;word-break:normal}
+#favoriteList .station-pick .micro{overflow-wrap:anywhere}
+#favoriteList .station-row{min-width:0}
+#favoriteList.station-grid .station-row .star{width:36px;height:36px;min-width:36px;min-height:36px}
+.radio-art img{object-fit:contain}
+@media(orientation:landscape) and (min-width:568px){
+ .nav{padding-top:3px;padding-bottom:max(4px,calc(min(env(safe-area-inset-bottom,0px),21px) - var(--bottom-shortfall,0px) + 3px))}
+ .nav .tab{min-height:36px}
+ #mainScroll{padding-top:8px;padding-bottom:10px}
+ #radioPage{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:'player favs' 'player favs';grid-template-rows:auto;align-items:start;gap:10px}
+ .radio-left{grid-area:player;display:flex;flex-direction:column;gap:8px}
+ .radio-favs{grid-area:favs;align-self:start}
+ #radioPage .radio-others,#radioPage .radio-search-card{grid-column:auto;grid-row:auto}
+ /* other stations and search occupy the left column, without stretching individual rows */
+ #radioPage .compact-details summary{padding:10px 12px;min-height:42px}
+ .radio-favs .station-grid{grid-auto-rows:minmax(96px,auto)}
+ .radio-favs .station-grid .station-row{padding:8px 5px}
+ .radio-favs .station-grid .station-pick{gap:4px}
+ .radio-favs .station-grid .station-row .radio-art{width:50px;height:50px}
+ .radio-favs .station-grid .station-pick .station-name{min-height:2em}
+ .radio-favs .station-grid .station-row .star{width:32px;height:32px;min-width:32px;min-height:32px}
+ .radio-favs #favoriteList.list .station-row{padding:5px 0}
+ .radio-favs #favoriteList.list .radio-art{width:36px;height:36px}
+ #weatherPage{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:'left hours' 'air air' 'cities cities';align-items:start;gap:8px 10px}
+ .weather-hours-card{align-self:start}
+ .weather-left{gap:8px}
+ .weather-conditions-card .weather-metrics,.weather-list .weather-conditions-card .weather-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .weather-list .weather-conditions-card .metric,.weather-conditions-card .metric{display:block;padding:7px 8px;background:var(--raised);border:0;border-radius:9px}
+ .weather-list .weather-conditions-card .metric strong,.weather-conditions-card .metric strong{margin:2px 0 0;text-align:left;font-size:15px}
+ .weather-list .weather-conditions-card .metric .micro,.weather-conditions-card .metric .micro{font-size:11px}
+ .weather-list .weather-hours-card .hour{min-height:30px}
+ .weather-list .weather-hours-card .hour:nth-child(6){border-bottom:0}
+ .weather-list .weather-hours-card .forecast{gap:0 10px}
+ .weather-hours-card .forecast-caption{margin-top:5px}
+ .weather-hours-card .hour{min-height:75px}
+ .weather-hours-card .hour svg{width:25px;height:25px}
+ .weather-hours-card .hour b{font-size:16px}
+}
+@media(orientation:landscape) and (min-width:800px){
+ .weather-list .weather-hours-card .hour{grid-template-columns:35px 24px minmax(0,1fr) 25px 31px;gap:4px}
+ .weather-list .weather-hours-card .hour-desc{display:block;font-size:10px;overflow-wrap:anywhere}
+ .radio-full .radio-art{width:65px;height:65px}
+}
+@media(orientation:landscape) and (max-width:700px){
+ .weather-hours-card .forecast{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .weather-list .weather-hours-card .forecast{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #radioPage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .radio-favs .station-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .radio-favs .station-grid .station-row,.radio-favs .station-grid[data-layout="two"] .station-row,.radio-favs .station-grid[data-tail="2"] .station-row:nth-last-child(-n+2){grid-column:auto}
+ .radio-favs .station-grid[data-tail="1"] .station-row:last-child,.radio-favs .station-grid[data-layout="one"] .station-row{grid-column:1/-1}
+}
+
+
+@media(orientation:portrait), (max-width:567px){
+ #radioPage{grid-template-areas:'player' 'sleep' 'favs' 'others' 'search';grid-template-columns:minmax(0,1fr)}
+ #radioPage #radioPlayer{grid-area:player}
+ #radioPage .sleep-card{grid-area:sleep}
+ #radioPage .radio-others{grid-area:others}
+ #radioPage .radio-search-card{grid-area:search}
+ #radioPage .radio-favs{grid-area:favs}
+}
+@media(orientation:landscape) and (min-width:568px){
+ #radioPage{grid-template-areas:'player favs' 'sleep favs' 'others favs' 'search favs' '. favs';grid-template-rows:max-content max-content max-content max-content 1fr;align-content:start}
+ #radioPage #radioPlayer{grid-area:player}
+ #radioPage .sleep-card{grid-area:sleep}
+ #radioPage .radio-others{grid-area:others}
+ #radioPage .radio-search-card{grid-area:search}
+ #radioPage .radio-favs{grid-area:favs;align-self:start}
+}
 </style>
 </head>
 <body>
@@ -160,7 +263,7 @@ html,body{height:100%;min-height:0;overflow:hidden}
   </div>
   <div class="card weather-hours-card"><div class="sectionhead"><h2>Prévisions · 12 h</h2><div class="segment small" id="weatherLayout"><button data-weather-layout="tiles" class="active" aria-pressed="true">Tuiles</button><button data-weather-layout="list" aria-pressed="false">Liste</button></div></div><div class="forecast" id="hourly"></div><div class="forecast-caption">Risque de pluie en %.</div></div>
   <div class="card weather-air-card"><h2>Qualité de l’air</h2><div class="grid weather-metrics" id="air" style="margin-top:7px"></div><div class="subsection-label">Pollens · grains/m³</div><div class="grid weather-metrics" id="pollens"></div><p class="micro" id="airStatus"></p></div>
-  <details class="card compact-details weather-cities-card"><summary>Gérer les villes</summary><div class="details-body"><form id="cityForm" class="field"><div class="row"><input id="cityQuery" type="search" placeholder="Nom de la ville" required><button class="secondary" type="submit">Rechercher</button></div></form><div id="cityResults"></div><button id="deleteCity" class="linkbtn">Retirer la ville sélectionnée</button></div></details>
+  <details class="card compact-details weather-cities-card"><summary>Gérer les villes</summary><div class="details-body"><form id="cityForm" class="field"><div class="row"><input id="cityQuery" enterkeyhint="search" type="search" placeholder="Nom de la ville" required><button class="secondary" type="submit">Rechercher</button></div></form><div id="cityResults"></div><button id="deleteCity" class="linkbtn">Retirer la ville sélectionnée</button></div></details>
 </section>
 <section class="page" id="climatePage" hidden>
   <div class="segment climate-tabs" id="climateTabs"><button data-climate-view="sensors" class="active" aria-pressed="true">Capteurs</button><button data-climate-view="history" aria-pressed="false">Historique</button></div>
@@ -173,15 +276,17 @@ html,body{height:100%;min-height:0;overflow:hidden}
   </div><div id="chartStats" class="chart-stats-list"></div></div>
 </section>
 <section class="page" id="radioPage" hidden>
-  <div class="radio-left"><div id="radioPlayer" class="card radio-full"></div>
-  <details class="card compact-details sleep-card" id="sleepCard"><summary>Sommeil <span class="muted" id="sleepStatus">Désactivée</span></summary><div class="details-body"><div class="scope" id="sleepButtons"><button data-sleep="15">15 min</button><button data-sleep="30">30 min</button><button data-sleep="45">45 min</button><button data-sleep="60">60 min</button></div><button class="linkbtn" id="sleepStop">Annuler</button><p class="micro">iOS peut suspendre le décompte en arrière-plan ou écran verrouillé.</p></div></details></div>
+  <div id="radioPlayer" class="card radio-full"></div>
+  <details class="card compact-details sleep-card" id="sleepCard"><summary>Sommeil <span class="muted" id="sleepStatus">Désactivée</span></summary><div class="details-body"><div class="scope" id="sleepButtons"><button data-sleep="15">15 min</button><button data-sleep="30">30 min</button><button data-sleep="45">45 min</button><button data-sleep="60">60 min</button></div><button class="linkbtn" id="sleepStop">Annuler</button><p class="micro">iOS peut suspendre le décompte en arrière-plan ou écran verrouillé.</p></div></details>
+
   <div class="card radio-list-card radio-favs"><div class="sectionhead"><h2>Favoris</h2><div class="segment small" id="radioLayout"><button data-radio-layout="tiles" class="active" aria-pressed="true">Tuiles</button><button data-radio-layout="list" aria-pressed="false">Liste</button></div></div><div id="favoriteList" class="station-grid"></div></div>
-  <details class="card compact-details radio-others"><summary>Autres stations <span class="muted" id="otherCount"></span></summary><div class="details-body"><input type="search" id="stationFilter" placeholder="Filtrer les stations" aria-label="Filtrer les stations"><div id="stationList" class="list"></div></div></details>
+  <details class="card compact-details radio-others"><summary>Autres stations <span class="muted" id="otherCount"></span></summary><div class="details-body"><input type="search" id="stationFilter" enterkeyhint="done" autocorrect="off" placeholder="Filtrer les stations" aria-label="Filtrer les stations"><div id="stationList" class="list"></div></div></details>
   <details class="card compact-details radio-search-card"><summary>Ajouter une station</summary><div class="details-body">
-    <form id="radioSearchForm" class="search-form"><label class="field"><span>Pays</span><select id="radioCountry"><option value="">Tous les pays</option><option value="BE">Belgique</option><option value="FR">France</option><option value="LU">Luxembourg</option><option value="NL">Pays-Bas</option><option value="DE">Allemagne</option><option value="GB">Royaume-Uni</option></select></label><div class="row"><input id="radioQuery" required minlength="2" type="search" placeholder="Nom de la station"><button class="secondary" type="submit">Chercher</button></div></form>
+    <form id="radioSearchForm" class="search-form"><label class="field"><span>Pays</span><select id="radioCountry"><option value="">Tous les pays</option><option value="BE">Belgique</option><option value="FR">France</option><option value="LU">Luxembourg</option><option value="NL">Pays-Bas</option><option value="DE">Allemagne</option><option value="GB">Royaume-Uni</option></select></label><div class="row"><input id="radioQuery" enterkeyhint="search" autocorrect="off" required minlength="2" type="search" placeholder="Nom de la station"><button class="secondary" type="submit">Chercher</button></div></form>
     <div id="radioSearchResults"></div><p id="radioSearchStatus" class="status radio-find-status"></p><div class="separator"></div>
     <details><summary>Ajouter un flux manuellement</summary><form id="radioForm"><label class="field"><span>Nom</span><input id="radioName" required maxlength="85"></label><label class="field"><span>Flux audio HTTPS</span><input id="radioUrl" type="url" required placeholder="https://…/radio.mp3"></label><button class="secondary full" type="submit">Ajouter</button></form><p id="radioFormStatus" class="status"></p></details>
   </div></details>
+
 </section>
 </main>
 </div>
@@ -194,12 +299,13 @@ html,body{height:100%;min-height:0;overflow:hidden}
 </div>
 <section class="settings" id="settingsPanel" hidden aria-label="Réglages">
 <div class="settings-inner"><div class="settings-top"><h1>Réglages</h1><button class="iconbtn" data-icon="close" id="settingsClose" aria-label="Fermer"></button></div>
+<details class="card compact-details"><summary>Diagnostic d’écran</summary><div class="details-body"><pre class="screen-diagnostics" id="screenDiagnostics"></pre><button class="secondary full" id="refreshGeometry">Actualiser les mesures</button></div></details>
 <div class="card"><h2>Apparence</h2><label class="field"><span>Thème</span><select id="theme"><option value="auto">Automatique (iPhone)</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
 <div class="card"><h2>Connexion aux capteurs</h2><p class="muted">Les adresses des Workers sont les mêmes que sur l’iPad. Il suffit de saisir les deux clés de lecture existantes.</p><form id="keyForm"><label class="field"><span>Clé Tado / Netatmo</span><input type="password" id="liveKey" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label class="field"><span>Clé Climat / Maison (READ_KEY)</span><input type="password" id="historyKey" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="primary full" type="submit">Enregistrer et connecter</button></form><p id="keyStatus" class="status"></p><p class="micro">Les clés restent dans le stockage local du navigateur. Ne pas utiliser une clé d’écriture. Aucune clé n’est incluse dans un export.</p>
 <div class="separator"></div><h2>Capteurs sur l’accueil</h2><p class="muted">Choisis les capteurs à afficher en portrait et en paysage.</p><div id="sensorChoices"></div></div>
 <div class="card"><h2>Sauvegarde</h2><p class="muted">Importe une sauvegarde JSON Pocket ou celle du Dashboard iPad (radios, villes et capteurs favoris).</p><label class="field"><span>Importer un fichier</span><input type="file" id="importFile" accept=".json,application/json"></label><button class="secondary full" id="exportSettings">Exporter les réglages</button><p id="backupStatus" class="status"></p></div>
 <div class="card"><h2>Installation sur l’iPhone</h2><p class="muted">Dans Safari, ouvre la page hébergée en HTTPS, puis Partager → Sur l’écran d’accueil. Pocket fonctionne indépendamment du Dashboard mural.</p></div>
-<details class="card compact-details"><summary>Diagnostic d’écran</summary><div class="details-body"><pre class="screen-diagnostics" id="screenDiagnostics"></pre><button class="secondary full" id="refreshGeometry">Actualiser les mesures</button></div></details><p class="app-details">Dashboard Pocket · v1.2</p></div></section>
+<p class="app-details">Dashboard Pocket · v1.3</p></div></section>
 <div class="safe-probe" id="safeProbe" aria-hidden="true"></div><audio id="audio" preload="none"></audio>
 <script>
   var fav=[
@@ -291,6 +397,7 @@ function applyTheme(){const t=theme==='auto'?(matchMedia('(prefers-color-scheme:
 const media=matchMedia('(prefers-color-scheme: light)');if(media.addEventListener)media.addEventListener('change',()=>{applyTheme();drawHistory()});else if(media.addListener)media.addListener(()=>{applyTheme();drawHistory()});
 function clock(){let d=new Date();$('clock').textContent=d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit',hour12:false});$('date').textContent=d.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});tickSleep()}
 function navigate(next){
+  if(editingField())document.activeElement?.blur();
   if(historyExpanded)setHistoryExpanded(false);
   tab=next;
   ['home','weather','climate','radio'].forEach(t=>{$(t+'Page').hidden=t!==next});
@@ -494,6 +601,7 @@ const failedLogos=new Set();
 function radioLogo(s){let built=initial.find(x=>identity(x.url)===identity(s.url));return [s.logo,s.logoBackup,built?.logo,built?.logoBackup].find(u=>validUrl(u)&&!failedLogos.has(u))||''}
 function art(s){let logo=radioLogo(s),mark=String(s.mark||s.name.replace(/^radio\s+/i,'')).trim().slice(0,3).toUpperCase();return '<div class="radio-art"><span aria-hidden="true">'+esc(mark||'FM')+'</span>'+(logo?'<img src="'+esc(logo)+'" alt="" referrerpolicy="no-referrer" decoding="async">':'')+'</div>'}
 document.addEventListener('error',e=>{let img=e.target;if(img?.tagName==='IMG'&&img.closest?.('.radio-art')){failedLogos.add(img.getAttribute('src'));img.hidden=true}},true);
+document.addEventListener('load',e=>{let img=e.target;if(img?.tagName==='IMG'&&img.closest?.('.radio-art')&&img.naturalWidth>0&&img.naturalHeight>0&&Math.max(img.naturalWidth,img.naturalHeight)<40){img.hidden=true}},true);
 function buttonPlay(){return '<button class="play" data-play aria-label="'+(playback==='on'||playback==='loading'?'Arrêter':'Écouter')+'">'+ico(playback==='on'||playback==='loading'?'pause':'play')+'</button>'}
 function playStatus(){return playback==='on'?'En direct':playback==='loading'?'Connexion…':playback==='error'?'Flux indisponible':'À l’arrêt'}
 function nowMarkup(full=false){
@@ -555,35 +663,61 @@ stopRadio();stations=[...new Map(st.map(s=>[s.url,s])).values()];places=pl;favor
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.tab){if(b.dataset.climateJump)climateView=b.dataset.climateJump;navigate(b.dataset.tab);return}if(b.dataset.historyId){const id=b.dataset.historyId;if(!historySelected.includes(id))historySelected.push(id);historyChosen=true;climateView='history';persist();navigate('climate');return}if(b.hasAttribute('data-open-settings')){openSettings();return}if(b.hasAttribute('data-play')){toggleRadio();return}if(b.dataset.station){let s=stations.find(x=>x.id===b.dataset.station);if(s){activeStation=s;persist();playRadio()}return}if(b.dataset.star){let id=b.dataset.star;favoriteIds=favoriteIds.includes(id)?favoriteIds.filter(x=>x!==id):favoriteIds.concat(id);persist();renderRadio()}});
 $('refresh').onclick=()=>{refreshWeather();refreshSensors();if(tab==='climate'&&climateView==='history')loadHistory(true);if(playback==='on')pollSong()};
 let lastVisible=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden){clock();if(Date.now()-lastVisible>3*60000){refreshWeather();refreshSensors()}if(playback==='on')pollSong()}else lastVisible=Date.now()});
-/* Read the actual web viewport. A standalone WebKit letterbox may be outside
-   the interactive area; never extend controls blindly into that area. */
+/* Keep the frame within the real viewport. Never extend controls blindly
+   into a WebKit standalone letterbox or the system gesture region. */
+let normalHeight=0,normalWidth=0,geometryTimer,focusTimer;
+function editingField(el=document.activeElement){
+ return !!el&&(/^(INPUT|TEXTAREA)$/i.test(el.tagName||''))&&!['checkbox','radio','file','button','submit','range'].includes(el.type||el.getAttribute?.('type')||'');
+}
 function screenGeometry(){
- const vv=window.visualViewport, scr=window.screen, portrait=matchMedia('(orientation: portrait)').matches;
+ const vv=window.visualViewport,scr=window.screen;
  const inner=Number(window.innerHeight)||0,visible=Number(vv?.height)||inner;
- const width=Number(window.innerWidth)||Number(vv?.width)||0;
- const scale=Number(vv?.scale)||1;
- const usable=Math.round(Math.abs(scale-1)<.05?Math.min(inner||visible,visible||inner):inner||visible);
+ const width=Number(window.innerWidth)||Number(vv?.width)||0,scale=Number(vv?.scale)||1;
+ const zoomed=Math.abs(scale-1)>=.05,editing=editingField();
+ const physicalPortrait=matchMedia('(orientation: portrait)').matches||!!(scr&&width<Math.max(scr.width,scr.height)*.72);
+ const screenHeight=scr?(physicalPortrait?Math.max(scr.width,scr.height):Math.min(scr.width,scr.height)):0;
+ const screenWidth=scr?(physicalPortrait?Math.min(scr.width,scr.height):Math.max(scr.width,scr.height)):0;
+ const sameWidth=normalWidth>0&&Math.abs(width-normalWidth)<20;
+ const keyboard=editing&&(visible<inner-100||(sameWidth&&normalHeight-visible>100));
+ const usable=Math.round(!zoomed?Math.min(inner||visible,visible||inner):inner||visible);
+ if(!editing&&!zoomed){normalHeight=usable;normalWidth=width}
  const standalone=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
- const screenHeight=scr?(portrait?Math.max(scr.width,scr.height):Math.min(scr.width,scr.height)):0;
- const screenWidth=scr?(portrait?Math.min(scr.width,scr.height):Math.max(scr.width,scr.height)):0;
- const keyboard=visible<inner-100;
  const rawGap=screenHeight-usable;
- // If the standalone viewport is already inset and the bottom shortfall is
- // credible, don't apply the same safe-area clearance a second time.
- const comparable=standalone&&screenWidth>0&&width>0&&Math.abs(width-screenWidth)<Math.max(8,screenWidth*.10)&&Math.abs(scale-1)<.05&&!keyboard;
+ const comparable=standalone&&screenWidth>0&&width>0&&Math.abs(width-screenWidth)<Math.max(8,screenWidth*.10)&&!zoomed&&!keyboard;
  const compensation=comparable&&rawGap>5&&rawGap<=120?Math.round(rawGap):0;
  if(usable>100)document.documentElement.style.setProperty('--usable-height',usable+'px');
  document.documentElement.style.setProperty('--bottom-shortfall',compensation+'px');
- const probe=$('safeProbe');let safe='—';
- try{const c=window.getComputedStyle(probe);safe=[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].join(' / ')}catch{}
+ document.body.classList.toggle('keyboard-open',keyboard);
+ const probe=$('safeProbe');let safe='—',navInfo='—',frameInfo='—',scrollInfo='—',bottomPad='—';
+ try{
+  const c=window.getComputedStyle(probe);safe=[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].join(' / ');
+  const nav=document.querySelector('.nav'),rect=nav.getBoundingClientRect(),frame=$('appFrame').getBoundingClientRect(),scroll=$('mainScroll');
+  navInfo=Math.round(rect.top)+' → '+Math.round(rect.bottom)+' pt';
+  frameInfo=Math.round(frame.height)+' pt';
+  scrollInfo=Math.round(scroll.scrollWidth)+' / '+Math.round(scroll.clientWidth)+' pt';
+  bottomPad=window.getComputedStyle(nav).paddingBottom;
+ }catch{}
  const diag=$('screenDiagnostics');
- if(diag)diag.textContent=['Mode : '+(standalone?'PWA installée':'Safari')+' · '+(portrait?'portrait':'paysage'),'Écran : '+(screenWidth||'—')+' × '+(screenHeight||'—')+' pt','Viewport : '+(width||'—')+' × '+(inner||'—')+' pt','Viewport visible : '+(visible||'—')+' pt','Zone sûre (haut / droite / bas / gauche) : '+safe,'Différence écran / viewport : '+(screenHeight?Math.round(rawGap)+' pt':'—'),'Compensation de l’espace bas : '+compensation+' pt'].join('\n');
+ if(diag)diag.textContent=['Mode : '+(standalone?'PWA installée':'Safari')+' · '+(physicalPortrait?'portrait':'paysage'),'Écran : '+(screenWidth||'—')+' × '+(screenHeight||'—')+' pt','Viewport : '+(width||'—')+' × '+(inner||'—')+' pt','Viewport visible : '+(visible||'—')+' pt','Zoom : '+scale.toFixed(2)+' · Clavier : '+(keyboard?'oui':'non'),'Zone sûre (haut / droite / bas / gauche) : '+safe,'Différence écran / viewport : '+(screenHeight?Math.round(rawGap)+' pt':'—'),'Compensation de l’espace bas : '+compensation+' pt','Cadre : '+frameInfo,'Navigation (haut → bas) : '+navInfo,'Padding sous les onglets : '+bottomPad,'Largeur contenu / zone : '+scrollInfo].join('\n');
 }
-let geometryTimer;
-function queueGeometry(){clearTimeout(geometryTimer);geometryTimer=setTimeout(()=>{screenGeometry();if(tab==='climate'&&climateView==='history')drawHistory()},80)}
+function keepFocusedVisible(){
+ const el=document.activeElement;if(!editingField(el)||!el.getBoundingClientRect)return;
+ // Scroll the app's own scroller, not the document or horizontal viewport.
+ const container=el.closest?.('.settings-inner')||el.closest?.('#mainScroll');
+ if(!container)return;
+ const r=el.getBoundingClientRect(),c=container.getBoundingClientRect();
+ const top=c.top+9,bottom=c.bottom-12;
+ if(r.bottom>bottom)container.scrollTop+=r.bottom-bottom;
+ else if(r.top<top)container.scrollTop-=top-r.top;
+ container.scrollLeft=0;
+}
+function queueGeometry(){clearTimeout(geometryTimer);geometryTimer=setTimeout(()=>{screenGeometry();if(tab==='climate'&&climateView==='history')drawHistory();if(editingField())keepFocusedVisible()},90)}
 window.addEventListener('resize',queueGeometry);window.addEventListener('orientationchange',queueGeometry);window.addEventListener('pageshow',queueGeometry);
 window.visualViewport?.addEventListener('resize',queueGeometry);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)queueGeometry()});
+document.addEventListener('focusin',()=>{if(!editingField())return;queueGeometry();clearTimeout(focusTimer);focusTimer=setTimeout(()=>{screenGeometry();keepFocusedVisible()},350)});
+document.addEventListener('focusout',()=>{clearTimeout(focusTimer);focusTimer=setTimeout(()=>{screenGeometry();if(!editingField()){window.scrollTo(0,0);$('mainScroll').scrollLeft=0}},350)});
+$('stationFilter').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
 
 $('refreshGeometry').onclick=screenGeometry;screenGeometry();applyTheme();clock();applyWeatherLayout();applyRadioLayout();setClimateView(climateView,false);renderCities();renderWeather();renderRadio();renderSensors();catalogue();refreshWeather();refreshSensors();
 setInterval(clock,1000);setInterval(()=>{if(!document.hidden)refreshWeather()},10*60000);setInterval(()=>{if(!document.hidden)refreshSensors()},5*60000);setInterval(pollSong,35000);
