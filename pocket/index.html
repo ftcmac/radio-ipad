@@ -486,12 +486,48 @@ body.keyboard-open #appFrame{bottom:auto;height:var(--keyboard-height,100dvh);ma
  .nav{padding-top:3px;padding-bottom:max(3px,env(safe-area-inset-bottom,0px))}
 }
 
+
+/* v1.8 — clearer controls, complete portrait legend and live radio indicator. */
+.compact-details summary,.history-zone-editor summary{list-style:none}
+.compact-details summary::-webkit-details-marker,.history-zone-editor summary::-webkit-details-marker{display:none}
+.compact-details summary::after,.compact-details[open] summary::after{content:none}
+.history-zone-editor summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.disclosure-icon{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--accentbg);color:var(--accent)}
+.disclosure-icon .ico{width:18px;height:18px;stroke-width:1.9}
+.disclosure-icon .disclosure-vertical{transition:opacity .15s ease}
+details[open] > summary .disclosure-vertical{opacity:0}
+.weather-night .moon{fill:var(--night-moon,#b9c9fa)}
+.weather-night .night-cloud{fill:var(--night-cloud,#a8c3d7);stroke:var(--night-cloud-edge,#d1e2ed)}
+:root[data-theme="light"]{--night-moon:#777fca;--night-cloud:#7899b2;--night-cloud-edge:#527994}
+.history-gap{fill:none;stroke-width:1.5;stroke-dasharray:1.5 4;stroke-linecap:round;opacity:.72;vector-effect:non-scaling-stroke}
+.stat-table th:last-child,.stat-table td:last-child{width:19%;white-space:nowrap}
+.history-legend .legend-item{align-items:center}
+.history-legend .legend-item .swatch{flex:none}
+.history-legend .legend-item span:last-child{overflow-wrap:anywhere}
+@media(orientation:portrait),(max-width:567px){
+ .history-legend,.chart-focused .history-legend{max-height:none;overflow:visible;grid-auto-rows:minmax(34px,auto)}
+ .history-legend .legend-item{min-height:34px;padding:5px 7px}
+}
+@media(orientation:landscape) and (min-width:568px){
+ .history-legend,.chart-focused .history-legend{max-height:none;overflow:visible}
+ .history-legend .legend-item{min-height:27px}
+}
+.radio-eq{display:inline-flex;align-items:center;justify-content:center;gap:2px;height:14px;width:15px;flex:none;color:var(--green);vertical-align:middle}
+.radio-eq i{display:block;width:2.5px;height:12px;border-radius:2px;background:currentColor;transform:scaleY(.5);animation:pocket-eq .9s ease-in-out infinite alternate}
+.radio-eq i:nth-child(2){animation-delay:-.43s;animation-duration:.73s;transform:scaleY(1)}
+.radio-eq i:nth-child(3){animation-delay:-.19s;animation-duration:.58s;transform:scaleY(.68)}
+@keyframes pocket-eq{0%{transform:scaleY(.28)}45%{transform:scaleY(.95)}100%{transform:scaleY(.48)}}
+.station-pick .station-live,#radioPage #favoriteList.station-grid .micro.station-live{display:flex!important;align-items:center;gap:5px;color:var(--green)}
+#radioPage #favoriteList.station-grid .micro.station-live{justify-content:center}
+#homeRadio .pill.live,#radioPlayer .pill.live{display:inline-flex;align-items:center;gap:6px}
+@media(prefers-reduced-motion:reduce){.radio-eq i{animation:none}.disclosure-icon .disclosure-vertical{transition:none}}
+
 </style>
 </head>
 <body>
 <div id="appFrame">
 <div class="shell">
-<header class="topbar"><div class="brand"><div class="brandmark" data-icon="logo"></div><span id="pageTitle">Dashboard Pocket</span><span class="app-version">1.7</span></div><div class="top-actions"><button class="iconbtn" data-icon="refresh" id="refresh" aria-label="Actualiser"></button><button class="iconbtn" data-icon="settings" id="settingsOpen" aria-label="Réglages"></button></div></header>
+<header class="topbar"><div class="brand"><div class="brandmark" data-icon="logo"></div><span id="pageTitle">Dashboard Pocket</span><span class="app-version">1.8</span></div><div class="top-actions"><button class="iconbtn" data-icon="refresh" id="refresh" aria-label="Actualiser"></button><button class="iconbtn" data-icon="settings" id="settingsOpen" aria-label="Réglages"></button></div></header>
 <main id="mainScroll">
 <section class="page" id="homePage">
   <div class="clock"><div class="date" id="date">—</div><div class="time" id="clock">--:--</div></div>
@@ -507,14 +543,14 @@ body.keyboard-open #appFrame{bottom:auto;height:var(--keyboard-height,100dvh);ma
   </div>
   <div class="card weather-hours-card"><div class="sectionhead"><h2>Prévisions · 12 h</h2><span class="forecast-swipe">Défiler <span data-icon="right"></span></span></div><div class="forecast" id="hourly"></div><div class="forecast-caption">Risque de pluie en %.</div></div>
   <div class="card weather-air-card"><h2>Qualité de l’air</h2><div class="grid weather-metrics" id="air" style="margin-top:7px"></div><div class="subsection-label">Pollens · grains/m³</div><div class="grid weather-metrics" id="pollens"></div><p class="micro" id="airStatus"></p></div>
-  <details class="card compact-details weather-cities-card"><summary>Gérer les villes</summary><div class="details-body"><form id="cityForm" class="field"><div class="row"><input id="cityQuery" enterkeyhint="search" type="search" placeholder="Nom de la ville" required><button class="secondary" type="submit">Rechercher</button></div></form><div id="cityResults"></div><button id="deleteCity" class="linkbtn">Retirer la ville sélectionnée</button></div></details>
+  <details class="card compact-details weather-cities-card"><summary><span>Gérer les villes</span><span class="disclosure-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5 12h14"/><path class="disclosure-vertical" d="M12 5v14"/></svg></span></summary><div class="details-body"><form id="cityForm" class="field"><div class="row"><input id="cityQuery" enterkeyhint="search" type="search" placeholder="Nom de la ville" required><button class="secondary" type="submit">Rechercher</button></div></form><div id="cityResults"></div><button id="deleteCity" class="linkbtn">Retirer la ville sélectionnée</button></div></details>
 </section>
 <section class="page" id="climatePage" hidden>
   <div class="segment climate-tabs" id="climateTabs"><button data-climate-view="sensors" class="active" aria-pressed="true">Capteurs</button><button data-climate-view="history" aria-pressed="false">Historique</button></div>
   <div id="sensorPane" class="climate-sub"><div class="row between"><p class="status climate-status grow" id="sensorStatus"></p><button class="linkbtn" data-open-settings>Configurer</button></div><div id="climateSensors" class="grid"></div></div>
   <div id="historyPane" class="climate-sub" hidden><div class="card history-card">
     <div class="history-title-row"><h2 id="historyTitle">Évolution</h2><div class="history-actions"><button class="secondary" id="historyChoose" aria-expanded="false">Capteurs</button><button class="secondary" id="historyRefresh" aria-label="Actualiser l’historique" data-icon="refresh"></button><button class="secondary" id="historyExpand" aria-label="Agrandir le graphique" aria-pressed="false" data-icon="expand"></button></div></div>
-    <div class="history-selector" id="historySelector" hidden><label class="history-presets"><span class="micro">Choix rapide</span><select id="historyPreset" aria-label="Choisir un capteur ou une zone"></select></label><div class="selection-actions"><span class="micro" id="historyConfig"></span><button id="historyAll">Tous</button><button id="historyNone">Aucun</button></div><div class="history-list" id="historyChoices"></div><details class="history-zone-editor"><summary>Enregistrer une zone</summary><form id="historyZoneForm" class="row"><input id="historyZoneName" maxlength="35" placeholder="Nom de la zone" required aria-label="Nom de la zone"><button type="submit" class="secondary">Enregistrer</button></form><button type="button" class="linkbtn" id="historyZoneDelete" hidden>Supprimer la zone sélectionnée</button><p class="status" id="historyZoneStatus"></p></details></div>
+    <div class="history-selector" id="historySelector" hidden><label class="history-presets"><span class="micro">Choix rapide</span><select id="historyPreset" aria-label="Choisir un capteur ou une zone"></select></label><div class="selection-actions"><span class="micro" id="historyConfig"></span><button id="historyAll">Tous</button><button id="historyNone">Aucun</button></div><div class="history-list" id="historyChoices"></div><details class="history-zone-editor"><summary><span>Enregistrer une zone</span><span class="disclosure-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5 12h14"/><path class="disclosure-vertical" d="M12 5v14"/></svg></span></summary><form id="historyZoneForm" class="row"><input id="historyZoneName" maxlength="35" placeholder="Nom de la zone" required aria-label="Nom de la zone"><button type="submit" class="secondary">Enregistrer</button></form><button type="button" class="linkbtn" id="historyZoneDelete" hidden>Supprimer la zone sélectionnée</button><p class="status" id="historyZoneStatus"></p></details></div>
     <div class="climate-controls"><div class="scope" id="days"><button data-days="0.25">6 h</button><button data-days="1" class="active">24 h</button><button data-days="7">7 j</button><button data-days="30">30 j</button><button data-days="365">1 an</button></div><div class="scope" id="metrics"><button data-metric="temperature" class="active">Temp.</button><button data-metric="humidity">Humidité</button></div></div>
     <div class="history-rotate" id="historyRotate"><span data-icon="rotatePhone"></span><span id="historyRotateText">Tourne l’iPhone pour agrandir les courbes.</span></div><div id="historyLegend" class="history-legend"></div><div id="chart" class="historychart"></div><p class="micro" id="historyStatus"></p>
   </div><div id="chartStats" class="chart-stats-list"></div></div>
@@ -549,14 +585,14 @@ body.keyboard-open #appFrame{bottom:auto;height:var(--keyboard-height,100dvh);ma
 <button class="tab" data-tab="radio" aria-selected="false"><span data-icon="radio"></span>Radio</button>
 </div></nav>
 <section class="settings" id="settingsPanel" hidden aria-label="Réglages">
-<div class="settings-top"><div class="row"><h1>Réglages</h1><span class="settings-version">v1.7</span></div><button class="iconbtn" data-icon="close" id="settingsClose" aria-label="Fermer"></button></div><div class="settings-inner" id="settingsScroll">
+<div class="settings-top"><div class="row"><h1>Réglages</h1><span class="settings-version">v1.8</span></div><button class="iconbtn" data-icon="close" id="settingsClose" aria-label="Fermer"></button></div><div class="settings-inner" id="settingsScroll">
 <div class="card diagnostic-card"><div class="sectionhead"><h2>Diagnostic d’écran</h2><button class="secondary" id="refreshGeometry">Actualiser</button></div><pre class="screen-diagnostics" id="screenDiagnostics"></pre><div class="diagnostic-actions"><button class="secondary" id="resetZoom">Rétablir 100 %</button><button class="linkbtn" id="reloadPocket">Recharger l’application</button></div><p class="micro" id="zoomStatus" role="status" hidden></p></div>
 <div class="card"><h2>Apparence</h2><label class="field"><span>Thème</span><select id="theme"><option value="auto">Automatique (iPhone)</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
 <div class="card"><h2>Connexion aux capteurs</h2><p class="muted">Les adresses des Workers sont les mêmes que sur l’iPad. Il suffit de saisir les deux clés de lecture existantes.</p><form id="keyForm"><label class="field"><span>Clé Tado / Netatmo</span><input type="password" id="liveKey" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label class="field"><span>Clé Climat / Maison (READ_KEY)</span><input type="password" id="historyKey" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="primary full" type="submit">Enregistrer et connecter</button></form><p id="keyStatus" class="status"></p><p class="micro">Les clés restent dans le stockage local du navigateur. Ne pas utiliser une clé d’écriture. Aucune clé n’est incluse dans un export.</p>
 <div class="separator"></div><h2>Capteurs sur l’accueil</h2><p class="muted">Choisis les capteurs à afficher en portrait et en paysage.</p><div id="sensorChoices"></div></div>
 <div class="card"><h2>Sauvegarde</h2><p class="muted">Importe une sauvegarde JSON Pocket ou celle du Dashboard iPad (radios, villes et capteurs favoris).</p><label class="field"><span>Importer un fichier</span><input type="file" id="importFile" accept=".json,application/json"></label><button class="secondary full" id="exportSettings">Exporter les réglages</button><p id="backupStatus" class="status"></p></div>
 <div class="card"><h2>Installation sur l’iPhone</h2><p class="muted">Dans Safari, ouvre la page hébergée en HTTPS, puis Partager → Sur l’écran d’accueil. Pocket fonctionne indépendamment du Dashboard mural.</p></div>
-<p class="app-details">Dashboard Pocket · v1.7</p></div></section>
+<p class="app-details">Dashboard Pocket · v1.8</p></div></section>
 </div>
 <div class="safe-probe" id="safeProbe" aria-hidden="true"></div><audio id="audio" preload="none"></audio>
 <script>
@@ -672,9 +708,11 @@ function renderCities(){$('citySelect').innerHTML=places.map(p=>'<option value="
 function weatherSymbol(code,isDay){
   const [kind,label]=icon(code);
   if(isDay===0&&(kind==='sun'||kind==='partly')){
-    const moon='<path d="M37 9a17 17 0 1 0 11 28A18 18 0 0 1 37 9Z" fill="#b9c9fa" fill-opacity=".26" stroke="#b9c9fa" stroke-width="2.8" stroke-linejoin="round"/>';
-    const cloud='<path d="M23 51h24a9 9 0 0 0 1-18 13 13 0 0 0-23-1 10 10 0 0 0-2 19z" fill="#a8c3d7" fill-opacity=".20" stroke="#a8c3d7" stroke-width="2.8" stroke-linejoin="round"/>';
-    return '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">'+moon+(kind==='partly'?cloud:'')+'</svg>';
+    const moon='<path class="moon" d="M33 8C32 19 39 28 50 31A21 21 0 1 1 33 8Z" fill="#b9c9fa"/>';
+    if(kind==='sun')return '<svg class="weather-night" viewBox="0 0 64 64" fill="none" aria-hidden="true">'+moon+'</svg>';
+    // The opaque foreground cloud occludes the crescent; no crossing outlines.
+    const cloud='<path class="night-cloud" d="M24 53a9 9 0 0 1-1-18 13 13 0 0 1 24-2 10 10 0 0 1 3 20Z" fill="#a8c3d7" stroke="#d1e2ed" stroke-width="1.7" stroke-linejoin="round"/>';
+    return '<svg class="weather-night" viewBox="0 0 64 64" fill="none" aria-hidden="true"><g transform="translate(-2 -2) scale(.91)">'+moon+'</g>'+cloud+'</svg>';
   }
   return weatherSVG(kind);
 }
@@ -882,17 +920,27 @@ function drawHistory(){
  let samples=W>505?5:3;
  for(let i=0;i<samples;i++){let t=from+(now-from)*i/(samples-1),x=X(t),d=new Date(t),label=displayDays<=1?d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('fr-BE',{day:'numeric',month:displayDays===365?'short':'numeric'});svg+='<path class="chart-grid" d="M'+x+' '+top+'V'+bottom+'" stroke-dasharray="2 4"/><text class="chart-label" x="'+x+'" y="'+(H-5)+'" text-anchor="'+(i===0?'start':i===samples-1?'end':'middle')+'">'+esc(label)+'</text>'}
  const interval=displayDays<=1?900000:displayDays===365?86400000:3600000;
+ const shortGapLimit=displayDays<=1?interval*3:0;let hasShortGap=false,hasLongGap=false;
  const plotted=historyFocusId?series.filter(q=>q.id!==historyFocusId).concat(series.filter(q=>q.id===historyFocusId)):series;
  plotted.forEach(s=>{
    svg+='<g opacity="'+(historyFocusId&&historyFocusId!==s.id?'.17':'1')+'">';
-   let seg=[],segments=[],prev=null;
-   s.rows.forEach(r=>{if(prev!==null&&r.t-prev>interval*1.6){segments.push(seg);seg=[]}seg.push([X(r.t),Y(r.v)]);prev=r.t});
+   let seg=[],segments=[],gaps=[],prev=null;
+   s.rows.forEach(r=>{
+     if(prev&&r.t-prev.t>interval*1.6){
+       segments.push(seg);seg=[];
+       if(shortGapLimit&&r.t-prev.t<=shortGapLimit){gaps.push([prev,r]);hasShortGap=true}
+       else hasLongGap=true;
+     }
+     seg.push([X(r.t),Y(r.v)]);prev=r;
+   });
    if(seg.length)segments.push(seg);
+   gaps.forEach(([a,b])=>{svg+='<path class="history-gap" stroke="'+s.color+'" d="M'+X(a.t).toFixed(1)+' '+Y(a.v).toFixed(1)+'L'+X(b.t).toFixed(1)+' '+Y(b.v).toFixed(1)+'"/>'});
    segments.forEach(points=>{if(points.length===1){svg+='<circle cx="'+points[0][0]+'" cy="'+points[0][1]+'" r="2.5" fill="'+s.color+'"/>'}else{svg+='<path class="chart-line" style="stroke:'+s.color+';stroke-width:'+(historyFocusId===s.id?3:1.8)+'"'+(s.dash?' stroke-dasharray="'+s.dash+'"':'')+' d="'+points.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')+'"/>'}});svg+='</g>';
  });
  svg+='</svg>';box.innerHTML=svg;
- stats.innerHTML='<div class="stat-table-title">Statistiques · '+esc(unit.trim())+'</div><table class="stat-table"><thead><tr><th>Capteur</th><th>Min.</th><th>Moy.</th><th>Max.</th><th>Points</th></tr></thead><tbody>'+series.map(q=>{let a=q.rows,low=Infinity,high=-Infinity,sum=0;a.forEach(p=>{low=Math.min(low,p.v);high=Math.max(high,p.v);sum+=p.v});let val=v=>finite(v)?fmt(v):'—';return '<tr><td><div class="stat-sensor"><span class="swatch" style="--swatch:'+q.color+'"></span><span>'+esc(q.name)+'</span></div></td><td>'+esc(val(low))+'</td><td>'+esc(val(a.length?sum/a.length:NaN))+'</td><td>'+esc(val(high))+'</td><td>'+a.length+'</td></tr>'}).join('')+'</tbody></table>';
- status.textContent=(displayDays<=1?'Points de 15 min':displayDays===365?'Moyennes journalières UTC':'Moyennes horaires')+' · min./max. des points affichés. '+series.filter(s=>s.rows.length).length+'/'+series.length+' capteurs avec données.';
+ const expected=displayDays<=1?Math.round(displayDays*86400000/interval):null;
+ stats.innerHTML='<div class="stat-table-title">Statistiques · '+esc(unit.trim())+'</div><table class="stat-table"><thead><tr><th>Capteur</th><th>Min.</th><th>Moy.</th><th>Max.</th><th>Points</th></tr></thead><tbody>'+series.map(q=>{let a=q.rows,low=Infinity,high=-Infinity,sum=0;a.forEach(p=>{low=Math.min(low,p.v);high=Math.max(high,p.v);sum+=p.v});let val=v=>finite(v)?fmt(v):'—';return '<tr><td><div class="stat-sensor"><span class="swatch" style="--swatch:'+q.color+'"></span><span>'+esc(q.name)+'</span></div></td><td>'+esc(val(low))+'</td><td>'+esc(val(a.length?sum/a.length:NaN))+'</td><td>'+esc(val(high))+'</td><td>'+a.length+(expected?'/'+expected:'')+'</td></tr>'}).join('')+'</tbody></table>';
+ status.textContent=(displayDays<=1?'Points de 15 min':displayDays===365?'Moyennes journalières UTC':'Moyennes horaires')+' · min./max. des points affichés. '+series.filter(s=>s.rows.length).length+'/'+series.length+' capteurs avec données.'+(hasShortGap?' Pointillés : liaison visuelle entre mesures, sans relevé intermédiaire.':'')+(hasLongGap?' Les interruptions longues restent vides.':'')+(expected&&series.some(s=>s.rows.length<expected)?' Points : relevés disponibles / créneaux théoriques.':'');
 }
 $('days').onclick=e=>{let b=e.target.closest('[data-days]');if(!b||b.disabled)return;historyDays=+b.dataset.days;updateHistoryPolicy();persist();loadHistory()};
 $('metrics').onclick=e=>{let b=e.target.closest('[data-metric]');if(!b)return;metric=b.dataset.metric;updateButtons('[data-metric]','data-metric',metric);persist();drawHistory()};
@@ -909,16 +957,17 @@ function art(s){let name=String(s.name||''),pure=/\bpure\s*fm\b/i.test(name),log
 document.addEventListener('error',e=>{let img=e.target;if(img?.tagName==='IMG'&&img.closest?.('.radio-art')){failedLogos.add(img.getAttribute('src'));img.hidden=true}},true);
 document.addEventListener('load',e=>{let img=e.target;if(img?.tagName==='IMG'&&img.closest?.('.radio-art')&&img.naturalWidth>0&&img.naturalHeight>0&&Math.max(img.naturalWidth,img.naturalHeight)<40){img.hidden=true}},true);
 function buttonPlay(){return '<button class="play" data-play aria-label="'+(playback==='on'||playback==='loading'?'Arrêter':'Écouter')+'">'+ico(playback==='on'||playback==='loading'?'pause':'play')+'</button>'}
+function playingEqualizer(){return '<span class="radio-eq" aria-hidden="true"><i></i><i></i><i></i></span>'}
 function playStatus(){return playback==='on'?'En direct':playback==='loading'?'Connexion…':playback==='error'?'Flux indisponible':'À l’arrêt'}
 function nowMarkup(full=false){
  let track=trackTitle&&!['Titre non confirmé','Titre indisponible'].includes(trackTitle)?trackTitle:'';
- return '<div class="row">'+art(activeStation)+'<div class="grow"><div class="station-name">'+esc(activeStation.name)+'</div><div class="track">'+esc(track||activeStation.region||'Radio internet')+(trackArtist&&track?' · '+esc(trackArtist):'')+'</div><span class="pill '+(playback==='on'?'live':'')+(playback==='error'?' warn':'')+'"><span class="dot"></span>'+esc(playStatus())+'</span></div>'+buttonPlay()+'</div>'+(full&&playback==='on'&&!track?'<div class="radio-tools"><span class="micro">Titre non confirmé</span></div>':'')
+ return '<div class="row">'+art(activeStation)+'<div class="grow"><div class="station-name">'+esc(activeStation.name)+'</div><div class="track">'+esc(track||activeStation.region||'Radio internet')+(trackArtist&&track?' · '+esc(trackArtist):'')+'</div><span class="pill '+(playback==='on'?'live':'')+(playback==='error'?' warn':'')+'">'+(playback==='on'?playingEqualizer():'<span class="dot"></span>')+esc(playStatus())+'</span></div>'+buttonPlay()+'</div>'+(full&&playback==='on'&&!track?'<div class="radio-tools"><span class="micro">Titre non confirmé</span></div>':'')
 }
 function renderMini(){document.querySelectorAll('.tab[data-tab="radio"]').forEach(b=>b.classList.toggle('radio-live',playback==='on'||playback==='loading'))}
 let stationListSignature='';
 function stationRow(s){
  let isFav=favoriteIds.includes(s.id),isSelected=s.id===activeStation.id,live=isSelected&&playback==='on',region=s.region==='Belgium'?'Belgique':s.region||'Radio internet',generic=['Belgique','Radio internet'].includes(region);
- return '<div class="station-row'+(isSelected?' selected':'')+'"><button class="station-pick" data-station="'+esc(s.id)+'" aria-label="Écouter '+esc(s.name)+'"'+(isSelected?' aria-current="true"':'')+'>'+art(s)+'<span class="grow"><span class="station-name">'+esc(s.name)+'</span><span class="micro'+(live?' station-live':generic?' generic-region':'')+'" style="display:block">'+esc(live?'En direct':region)+'</span></span></button><button class="star '+(isFav?'on':'')+'" data-star="'+esc(s.id)+'" aria-label="'+(isFav?'Retirer des favoris : ':'Ajouter aux favoris : ')+esc(s.name)+'" aria-pressed="'+isFav+'">'+ico(isFav?'starOn':'star')+'</button></div>';
+ return '<div class="station-row'+(isSelected?' selected':'')+'"><button class="station-pick" data-station="'+esc(s.id)+'" aria-label="Écouter '+esc(s.name)+'"'+(isSelected?' aria-current="true"':'')+'>'+art(s)+'<span class="grow"><span class="station-name">'+esc(s.name)+'</span><span class="micro'+(live?' station-live':generic?' generic-region':'')+'" style="display:block">'+(live?playingEqualizer():'')+esc(live?'En direct':region)+'</span></span></button><button class="star '+(isFav?'on':'')+'" data-star="'+esc(s.id)+'" aria-label="'+(isFav?'Retirer des favoris : ':'Ajouter aux favoris : ')+esc(s.name)+'" aria-pressed="'+isFav+'">'+ico(isFav?'starOn':'star')+'</button></div>';
 }
 function renderRadioLists(force=false){
  let q=$('stationFilter').value.trim().toLowerCase(),signature=JSON.stringify([stations,favoriteIds,activeStation.id,playback,radioLayout,q]);
