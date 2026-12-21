@@ -487,7 +487,7 @@ body.keyboard-open #appFrame{bottom:auto;height:var(--keyboard-height,100dvh);ma
 }
 
 
-/* v2.4 — clearer controls, complete portrait legend and live radio indicator. */
+/* v2.5 — clearer controls, complete portrait legend and live radio indicator. */
 .compact-details summary,.history-zone-editor summary{list-style:none}
 .compact-details summary::-webkit-details-marker,.history-zone-editor summary::-webkit-details-marker{display:none}
 .compact-details summary::after,.compact-details[open] summary::after{content:none}
@@ -522,7 +522,7 @@ details[open] > summary .disclosure-vertical{opacity:0}
 #homeRadio .pill.live,#radioPlayer .pill.live{display:inline-flex;align-items:center;gap:6px}
 @media(prefers-reduced-motion:reduce){.radio-eq i{animation:none}.disclosure-icon .disclosure-vertical{transition:none}}
 
-/* v2.4 — separate landscape bedside display, entirely within the native frame. */
+/* v2.5 — separate landscape bedside display, entirely within the native frame. */
 body.bedside-active #appFrame>.shell,body.bedside-active #appFrame>.nav{visibility:hidden;pointer-events:none}
 #bedside{position:absolute;inset:0;z-index:15;overflow:hidden;background:#000;color:#f5b96e;color-scheme:dark;--night:#f5b96e;--night-muted:#b68d62;--night-edge:#372719;--night-card:#100c08;--night-raised:#21170f}
 #bedside[data-color=red]{color:#ff7760;--night:#ff7760;--night-muted:#c87060;--night-edge:#3c1b15;--night-card:#100605;--night-raised:#24100e}
@@ -578,7 +578,7 @@ body.bedside-active #appFrame>.shell,body.bedside-active #appFrame>.nav{visibili
 @media(max-width:567px){#bedside .night-main{grid-template-columns:1fr;align-content:start}#bedside .night-form-grid{grid-template-columns:1fr}#bedsideStage{overflow:auto}#bedside .night-main{min-height:max-content}}
 @media(prefers-reduced-motion:reduce){#bedsideStage{transition:none}}
 
-/* Réveil v2.4 : actions délibérées, respiration lente, aube dans les deux orientations. */
+/* Réveil v2.5 : actions délibérées, respiration lente, aube dans les deux orientations. */
 #bedside .night-ring,#bedside .night-dawn-screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));gap:clamp(7px,2vh,18px);overflow:auto;overscroll-behavior:contain}
 #bedside .night-ring{z-index:4;isolation:isolate;touch-action:manipulation;user-select:none;-webkit-user-select:none;--wake-ink:var(--night);--wake-button:var(--night);--wake-button-ink:#190e08;--wake-glow:var(--night);color:var(--wake-ink)}
 #bedside .night-ring::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 43%,var(--wake-glow),transparent 69%);opacity:.07;animation:night-breathe 4s ease-in-out infinite}
@@ -606,7 +606,7 @@ body.bedside-active #appFrame>.shell,body.bedside-active #appFrame>.nav{visibili
 @media(prefers-reduced-motion:reduce){#bedside .night-ring::before{animation:none;opacity:.07}#bedside #nightRingStop.holding::before{transition:none}}
 #bedside .tone-choice{min-width:0}#bedside #nightAlarmTone{min-width:0}#bedside #nightToneTest[aria-pressed=true]{background:var(--night);color:#110b07}
 
-/* v2.4 : réglages pleine surface, thème normal, commandes accessibles. */
+/* v2.5 : réglages pleine surface, thème normal, commandes accessibles. */
 #bedside .night-controls{padding:0;align-items:stretch;justify-content:stretch;background:var(--bg);color:var(--text);color-scheme:dark;--night:var(--accent);--night-muted:var(--muted);--night-edge:var(--line);--night-card:var(--surface);--night-raised:var(--raised)}
 :root[data-theme=light] #bedside .night-controls{color-scheme:light}
 #bedside .night-controls [hidden]{display:none!important}
@@ -664,7 +664,7 @@ body.bedside-active #appFrame>.shell,body.bedside-active #appFrame>.nav{visibili
 #bedside.sleep-faded .night-radio{filter:none}
 @media(prefers-reduced-motion:reduce){#bedside.sleeping #bedsideStage,#bedside.sleep-faded #bedsideStage{transition:none}}
 
-/* v2.4 — repères de rotation discrets, sans animation nocturne. */
+/* v2.5 — repères de rotation discrets, sans animation nocturne. */
 .rotation-hint{display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.25;min-width:0}
 .rotation-glyph{display:grid;place-items:center;flex:0 0 auto}
 .rotation-glyph .ico{width:24px;height:24px}
@@ -678,12 +678,83 @@ body.bedside-active #appFrame>.shell,body.bedside-active #appFrame>.nav{visibili
 @media(orientation:landscape) and (min-width:568px){#homeRotateHint{display:none}}
 @media(orientation:portrait){#bedside #nightRotateHint{display:none}}
 @media (orientation:landscape) and (max-height:345px){#bedside #nightRotateHint{margin-top:5px;font-size:11px}}
+
+.night-settings-separator{height:1px;background:var(--line);margin:12px 0}
+@media(orientation:landscape) and (min-width:568px){.night-settings-separator{margin:4px 0}}
+/* v2.5 — chevet lisible, alarme rapide et réglages compacts sans débordement. */
+#bedside #nightRotateHint{flex:0 0 auto;margin:0;align-self:flex-start;justify-content:flex-start;font-size:12px;min-height:22px}
+#bedside .night-alarm-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+#bedside #nightNext{min-height:0;line-height:1.25;font-size:clamp(14px,1.65vw,18px)}
+#bedside #nightCharge:empty{display:none}
+#bedside #nightCharge{max-width:100%;margin:5px auto 0;overflow-wrap:anywhere;line-height:1.3}
+#bedside #nightAlarmToggle{display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 10px;font-size:13px;border-radius:26px;touch-action:manipulation}
+#bedside .switch-track{display:block;width:40px;height:24px;border-radius:24px;background:var(--night-edge);padding:3px;box-sizing:border-box}
+#bedside .switch-track span{display:block;width:18px;height:18px;border-radius:50%;background:var(--night-muted);transition:transform .18s ease}
+#bedside #nightAlarmToggle[aria-checked=true] .switch-track{background:var(--night)}
+#bedside #nightAlarmToggle[aria-checked=true] .switch-track span{transform:translateX(16px);background:#201207}
+#bedside .night-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,840px);align-self:center;gap:10px}
+#bedside .night-tools button{min-height:54px;font-size:15px;gap:8px;padding:8px 10px;white-space:normal;line-height:1.15;touch-action:manipulation}
+#bedside .night-tools svg{width:24px;height:24px;flex-shrink:0}
+#bedside .night-settings-header{position:relative;z-index:2;margin:0!important}
+#bedside .night-settings-header #nightPanelClose{width:48px;min-height:48px;flex:0 0 48px;touch-action:manipulation}
+#bedside .night-controls .night-field>input[type=time]{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;text-align:center;padding:6px 10px}
+#bedside .night-controls .night-field>input[type=time]::-webkit-date-and-time-value{text-align:center;min-height:1em}
+#bedside .night-settings-footer button{min-height:48px}
+#bedside .night-quick-confirm{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#000b;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));color:var(--text);color-scheme:dark;--night:var(--accent);--night-edge:var(--line);--night-raised:var(--raised)}
+:root[data-theme=light] #bedside .night-quick-confirm{color-scheme:light}
+#bedside .night-quick-confirm[hidden]{display:none}
+#bedside .night-quick-card{width:min(100%,460px);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 70px #0006;max-height:100%;overflow:auto}
+#bedside .night-quick-card h2{margin:0 0 12px;font-size:21px}
+#bedside .night-quick-card p{color:var(--muted);font-size:15px;line-height:1.45;margin:0 0 12px}
+#bedside .night-quick-card .night-primary{background:var(--accent);color:var(--bg)}
+@media(orientation:landscape) and (min-width:568px){
+ #bedsideStage{gap:4px;padding-top:max(6px,env(safe-area-inset-top,0px))}
+ #bedside .night-clock{container-type:inline-size}
+ #nightTime{font-size:clamp(72px,min(18.5vw,47vh),225px);margin:3px 0 8px;letter-spacing:-.07em}
+ @supports(font-size:1cqi){#nightTime{font-size:clamp(64px,min(41cqi,47vh),225px)}}
+ #bedside .night-settings-header{padding:2px calc(max(12px,env(safe-area-inset-right,0px)) + 6px) 2px calc(max(12px,env(safe-area-inset-left,0px)) + 6px)}
+ #bedside .night-settings-header h2{font-size:21px}
+ #bedside .night-settings-scroll{padding:6px calc(max(12px,env(safe-area-inset-right,0px)) + 6px) 4px calc(max(12px,env(safe-area-inset-left,0px)) + 6px)}
+ #bedside #nightAlarmPanel{gap:6px 10px;align-items:start}
+ #bedside #nightAlarmPanel .night-settings-column{gap:6px}
+ #bedside #nightAlarmPanel .night-settings-card{padding:7px 10px;border-radius:13px}
+ #bedside #nightAlarmPanel .night-field:not(.night-check){display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:6px;margin:3px 0;font-size:13px}
+ #bedside #nightAlarmPanel .night-field>input:not([type=checkbox]),#bedside #nightAlarmPanel .night-field>select{min-height:38px;padding:4px 8px;font-size:16px}
+ #bedside #nightAlarmPanel .night-time-field input[type=time]{font-size:25px;min-height:42px}
+ #bedside #nightAlarmPanel .night-card-label{font-size:12px;margin:4px 0}
+ #bedside #nightAlarmPanel .night-days{gap:4px}
+ #bedside #nightAlarmPanel .night-days label,#bedside #nightAlarmPanel .night-days span{min-height:38px}
+ #bedside #nightAlarmPanel .night-check{margin:2px 0;min-height:31px;font-size:12px;gap:7px;line-height:1.2}
+ #bedside #nightAlarmPanel .night-check input{width:19px;height:19px}
+ #bedside #nightAlarmPanel .night-status,#bedside #nightAlarmPanel .night-note{font-size:12px;line-height:1.2;margin:3px 0}
+ #bedside #nightAlarmPanel .night-settings-full{margin-top:4px;min-height:38px;font-size:13px;padding:5px 8px}
+ #bedside #nightAlarmPanel>.night-note{margin:0;font-size:11.5px;line-height:1.25}
+ #bedside .night-settings-footer{padding:4px calc(max(12px,env(safe-area-inset-right,0px)) + 6px) calc(4px + env(safe-area-inset-bottom,0px)) calc(max(12px,env(safe-area-inset-left,0px)) + 6px)}
+ #bedside .night-settings-footer .night-status{font-size:12px;line-height:1.2;margin:0 auto 3px}
+ #bedside .night-settings-footer button{font-size:15px;min-height:46px}
+}
+@media(orientation:landscape) and (max-height:430px){
+ #bedside #nightAlarmPanel .night-settings-card{padding:5px 8px}
+ #bedside #nightAlarmPanel .night-field:not(.night-check){margin:2px 0}
+ #bedside #nightAlarmPanel .night-card-label{margin:2px 0}
+ #bedside #nightAlarmPanel .night-settings-full{margin-top:3px}
+ #bedside #nightAlarmPanel .night-note{line-height:1.15}
+ #bedside .night-tools{gap:7px}
+ #bedside .night-tools button{min-height:48px;font-size:14px}
+ #bedside .night-tools svg{width:21px;height:21px}
+}
+@media(orientation:portrait){
+ #bedside .night-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #bedside .night-main{gap:12px}
+ #bedside #nightTime{font-size:clamp(72px,24vw,150px)}
+}
+@media(prefers-reduced-motion:reduce){#bedside .switch-track span{transition:none}}
 </style>
 </head>
 <body>
 <div id="appFrame">
 <div class="shell">
-<header class="topbar"><div class="brand"><div class="brandmark" data-icon="logo"></div><span id="pageTitle">Dashboard Pocket</span><span class="app-version">2.4</span></div><div class="top-actions"><button id="bedsideOpen" class="iconbtn" data-icon="moon" aria-label="Mode chevet" hidden></button><button class="iconbtn" data-icon="refresh" id="refresh" aria-label="Actualiser"></button><button class="iconbtn" data-icon="settings" id="settingsOpen" aria-label="Réglages"></button></div></header>
+<header class="topbar"><div class="brand"><div class="brandmark" data-icon="logo"></div><span id="pageTitle">Dashboard Pocket</span><span class="app-version">2.5</span></div><div class="top-actions"><button id="bedsideOpen" class="iconbtn" data-icon="moon" aria-label="Mode chevet" hidden></button><button class="iconbtn" data-icon="refresh" id="refresh" aria-label="Actualiser"></button><button class="iconbtn" data-icon="settings" id="settingsOpen" aria-label="Réglages"></button></div></header>
 <main id="mainScroll">
 <section class="page" id="homePage">
   <div class="clock"><div class="date" id="date">—</div><div class="time" id="clock">--:--</div>
@@ -744,11 +815,12 @@ body.bedside-active #appFrame>.shell,body.bedside-active #appFrame>.nav{visibili
 </div></nav>
 <section id="bedside" hidden aria-label="Mode chevet" data-color="amber">
   <div id="bedsideStage">
+    <div id="nightRotateHint" class="rotation-hint"><span class="rotation-glyph" data-icon="uprightPhone"></span><span id="nightRotateText">Redresse l’iPhone pour quitter</span></div>
     <div class="night-main">
       <div class="night-clock">
         <div id="nightDate"></div><div id="nightTime">--:--</div>
-        <div id="nightNext"></div><div id="nightCharge"></div>
-        <div id="nightRotateHint" class="rotation-hint"><span class="rotation-glyph" data-icon="uprightPhone"></span><span id="nightRotateText">Redresse l’iPhone pour quitter</span></div>
+        <div class="night-alarm-row"><span id="nightNext"></span><button type="button" id="nightAlarmToggle" role="switch" aria-checked="false" aria-label="Activer ou désactiver l’alarme"><span class="switch-track" aria-hidden="true"><span></span></span><strong id="nightToggleLabel">OFF</strong></button></div><div id="nightCharge" role="status"></div>
+
       </div>
       <div class="night-side">
         <div class="night-card" id="nightWeather"></div>
@@ -756,7 +828,7 @@ body.bedside-active #appFrame>.shell,body.bedside-active #appFrame>.nav{visibili
       </div>
     </div>
     <div class="night-tools">
-      <button id="nightAlarmOpen"><span data-icon="alarm"></span><span id="nightAlarmLabel">Réveil</span></button>
+      <button id="nightAlarmOpen"><span data-icon="alarm"></span><span id="nightAlarmLabel">Réglages</span></button>
       <button id="nightSleepOpen"><span data-icon="moon"></span><span id="nightSleepLabel">Sommeil</span></button>
       <button id="nightDisplayOpen"><span data-icon="sun"></span>Affichage</button>
       <button id="nightExit"><span data-icon="close"></span>Quitter</button>
@@ -764,7 +836,7 @@ body.bedside-active #appFrame>.shell,body.bedside-active #appFrame>.nav{visibili
   </div>
   <div class="night-controls" id="nightControls" hidden>
     <div class="night-dialog" id="nightDialog" role="dialog" aria-modal="true" aria-labelledby="nightPanelTitle">
-      <header class="sectionhead night-settings-header"><h2 id="nightPanelTitle">Réveil</h2><button class="night-icon" id="nightPanelClose" data-icon="close" aria-label="Fermer"></button></header>
+      <header class="sectionhead night-settings-header"><h2 id="nightPanelTitle">Réveil</h2><button class="night-icon" id="nightPanelClose" type="button" data-icon="close" aria-label="Fermer"></button></header>
       <div class="night-settings-scroll" id="nightSettingsScroll">
         <div id="nightAlarmPanel" class="night-settings-grid" hidden>
           <div class="night-settings-column">
@@ -772,9 +844,7 @@ body.bedside-active #appFrame>.shell,body.bedside-active #appFrame>.nav{visibili
               <label class="night-field night-time-field"><span>Heure du réveil</span><input id="nightAlarmTime" type="time" value="07:00"></label>
               <div class="night-card-label">Jours</div>
               <div class="night-days" id="nightDays"><label><input type="checkbox" data-night-day="1" aria-label="Lundi"><span>Lu</span></label><label><input type="checkbox" data-night-day="2" aria-label="Mardi"><span>Ma</span></label><label><input type="checkbox" data-night-day="3" aria-label="Mercredi"><span>Me</span></label><label><input type="checkbox" data-night-day="4" aria-label="Jeudi"><span>Je</span></label><label><input type="checkbox" data-night-day="5" aria-label="Vendredi"><span>Ve</span></label><label><input type="checkbox" data-night-day="6" aria-label="Samedi"><span>Sa</span></label><label><input type="checkbox" data-night-day="0" aria-label="Dimanche"><span>Di</span></label></div>
-            </section>
-            <section class="night-settings-card">
-              <h3>Son du réveil</h3>
+              <div class="night-settings-separator" aria-hidden="true"></div>
               <label class="night-field"><span>Station radio</span><select id="nightAlarmStation"></select></label>
               <label class="night-field"><span>Sonnerie de secours</span><select id="nightAlarmTone"><option value="carillon">Carillon doux</option><option value="classique">Réveil classique</option><option value="tonique">Tonique</option></select></label>
               <button id="nightToneTest" class="night-settings-full">Écouter la sonnerie</button>
@@ -782,20 +852,18 @@ body.bedside-active #appFrame>.shell,body.bedside-active #appFrame>.nav{visibili
           </div>
           <div class="night-settings-column">
             <section class="night-settings-card">
-              <h3>Rappel et lumière</h3>
+              
               <label class="night-field"><span>Rappel</span><select id="nightSnooze"><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option></select></label>
               <label class="night-field"><span>Aube progressive</span><select id="nightDawn"><option value="0">Désactivée</option><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option></select></label>
-            </section>
-            <section class="night-settings-card">
-              <h3>Charge et écran</h3>
+              <div class="night-settings-separator" aria-hidden="true"></div>
               <p id="nightBatteryStatus" class="night-status"></p>
-              <label id="nightConfirmRow" class="night-field night-check" hidden><input type="checkbox" id="nightConfirm"><span>Je confirme que l’iPhone est branché et restera en charge.</span></label>
+              <label id="nightConfirmRow" class="night-field night-check" hidden><input type="checkbox" id="nightConfirm"><span>iPhone branché jusqu’au réveil (je confirme).</span></label>
               <label class="night-field night-check"><input type="checkbox" id="nightStrict"><span>Exiger la détection automatique</span></label>
               <p id="nightLockStatus" class="night-note"></p>
               <button id="nightChargeTest" class="night-settings-full">Tester la charge</button>
             </section>
           </div>
-          <p class="night-note night-settings-wide">Laisse Pocket ouvert, écran éveillé et iPhone branché. La sonnerie locale prend le relais si le flux radio échoue. iOS peut suspendre la page ou bloquer le son : conserve un réveil dans l’app Horloge.</p>
+          <p class="night-note night-settings-wide">Garde Pocket ouvert et branché. Sonnerie locale si la radio échoue. iOS peut suspendre Pocket : conserve une alarme dans Horloge.</p>
         </div>
         <div id="nightSleepPanel" class="night-settings-grid night-other-settings" hidden>
           <section class="night-settings-card">
@@ -826,8 +894,15 @@ body.bedside-active #appFrame>.shell,body.bedside-active #appFrame>.nav{visibili
       </div>
       <footer id="nightAlarmFooter" class="night-settings-footer" hidden>
         <p id="nightAlarmStatus" class="night-status" role="status"></p>
-        <div class="night-button-row"><button class="night-primary" id="nightArm">Armer le réveil</button><button id="nightTest">Essai dans 1 min</button><button id="nightDisarm" hidden>Désarmer</button></div>
+        <div class="night-button-row"><button class="night-primary" id="nightArm">Activer l’alarme</button><button id="nightTest">Essai dans 1 min</button><button id="nightDisarm" hidden>Désactiver</button></div>
       </footer>
+    </div>
+  </div>
+  <div id="nightQuickConfirm" class="night-quick-confirm" hidden role="dialog" aria-modal="true" aria-labelledby="nightQuickTitle">
+    <div class="night-quick-card">
+      <h2 id="nightQuickTitle">iPhone en charge ?</h2>
+      <p>La charge ne peut pas être vérifiée automatiquement. Confirme que l’iPhone restera branché jusqu’au réveil.</p>
+      <div class="night-button-row"><button type="button" id="nightQuickCancel">Annuler</button><button type="button" class="night-primary" id="nightQuickOK">Confirmer et activer</button></div>
     </div>
   </div>
   <div id="nightDawnScreen" class="night-dawn-screen" hidden aria-label="Aube progressive">
@@ -845,7 +920,7 @@ body.bedside-active #appFrame>.shell,body.bedside-active #appFrame>.nav{visibili
 </section>
 
 <section class="settings" id="settingsPanel" hidden aria-label="Réglages">
-<div class="settings-top"><div class="row"><h1>Réglages</h1><span class="settings-version">v2.4</span></div><button class="iconbtn" data-icon="close" id="settingsClose" aria-label="Fermer"></button></div><div class="settings-inner" id="settingsScroll">
+<div class="settings-top"><div class="row"><h1>Réglages</h1><span class="settings-version">v2.5</span></div><button class="iconbtn" data-icon="close" id="settingsClose" aria-label="Fermer"></button></div><div class="settings-inner" id="settingsScroll">
 <div class="card diagnostic-card"><div class="sectionhead"><h2>Diagnostic d’écran</h2><button class="secondary" id="refreshGeometry">Actualiser</button></div><pre class="screen-diagnostics" id="screenDiagnostics"></pre><div class="diagnostic-actions"><button class="secondary" id="resetZoom">Rétablir 100 %</button><button class="linkbtn" id="reloadPocket">Recharger l’application</button></div><p class="micro" id="zoomStatus" role="status" hidden></p></div>
 <div class="card"><h2>Apparence</h2><label class="field"><span>Thème</span><select id="theme"><option value="auto">Automatique (iPhone)</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
 <div class="card"><h2>Mode chevet</h2><label class="check-row"><input type="checkbox" id="bedAuto"> Activer en tournant l’iPhone depuis l’accueil</label><p class="micro" id="bedChargeSetting">Charge non vérifiée</p><button id="bedChargeTestSetting" class="secondary">Tester la charge</button><p class="micro">Sur iPhone, la détection de charge peut être indisponible. Réveil et affichage nocturne se configurent en mode chevet.</p></div>
@@ -853,7 +928,7 @@ body.bedside-active #appFrame>.shell,body.bedside-active #appFrame>.nav{visibili
 <div class="separator"></div><h2>Capteurs sur l’accueil</h2><p class="muted">Choisis les capteurs à afficher en portrait et en paysage.</p><div id="sensorChoices"></div></div>
 <div class="card"><h2>Sauvegarde</h2><p class="muted">Importe une sauvegarde JSON Pocket ou celle du Dashboard iPad (radios, villes et capteurs favoris).</p><label class="field"><span>Importer un fichier</span><input type="file" id="importFile" accept=".json,application/json"></label><button class="secondary full" id="exportSettings">Exporter les réglages</button><p id="backupStatus" class="status"></p></div>
 <div class="card"><h2>Installation sur l’iPhone</h2><p class="muted">Dans Safari, ouvre la page hébergée en HTTPS, puis Partager → Sur l’écran d’accueil. Pocket fonctionne indépendamment du Dashboard mural.</p></div>
-<p class="app-details">Dashboard Pocket · v2.4</p></div></section>
+<p class="app-details">Dashboard Pocket · v2.5</p></div></section>
 </div>
 <div class="safe-probe" id="safeProbe" aria-hidden="true"></div><audio id="audio" preload="none"></audio><audio id="nightTone" preload="auto"></audio>
 <script>
@@ -913,10 +988,10 @@ const LIVE='https://dashboard-domotique.hnjdtkn7tk.workers.dev',CLIMAT='https://
 const NS='dashboard.pocket.v1.', read=(k,f)=>{try{return JSON.parse(localStorage.getItem(NS+k))??f}catch{return f}}, save=(k,v)=>{try{localStorage.setItem(NS+k,JSON.stringify(v));return true}catch{return false}};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const finite=v=>typeof v==='number'&&Number.isFinite(v), fmt=(v,n=1)=>finite(v)?v.toFixed(n).replace('.',','):'—', time=v=>typeof v==='string'&&v.includes('T')?v.slice(11,16):'—';
-const icons={logo:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M7 15l3-4 3 2 4-6M7 17h10"/>',home:'<path d="m3 10 9-7 9 7v10H4V10M9 20v-6h6v6"/>',cloud:'<path d="M7.5 18H18a4 4 0 0 0 0-8 6 6 0 0 0-11-2 5 5 0 0 0 .5 10Z"/>',thermo:'<path d="M9 14.5V5a3 3 0 0 1 6 0v9.5a5 5 0 1 1-6 0Z"/><path d="M12 9v8"/><circle cx="12" cy="18" r="1.3"/>',radio:'<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M5 7 19 3M6 17h4M6 14h4"/><circle cx="16" cy="14" r="3"/>',refresh:'<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m10 3 4 0 .8 2.4 2 .9 2.5-.9 2 3.5-1.6 1.9v2.4l1.6 1.9-2 3.5-2.5-.9-2 .9-.8 2.4h-4l-.8-2.4-2-.9-2.5.9-2-3.5L4 13.2v-2.4L2.7 8.9l2-3.5 2.5.9 2-.9Z"/>',pin:'<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',close:'<path d="m5 5 14 14M19 5 5 19"/>',play:'<path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/>',pause:'<path d="M9 5v14M15 5v14" stroke-width="4"/>'};
+const icons={logo:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M7 15l3-4 3 2 4-6M7 17h10"/>',home:'<path d="m3 10 9-7 9 7v10H4V10M9 20v-6h6v6"/>',cloud:'<path d="M7.5 18H18a4 4 0 0 0 0-8 6 6 0 0 0-11-2 5 5 0 0 0 .5 10Z"/>',thermo:'<path d="M9 14.5V5a3 3 0 0 1 6 0v9.5a5 5 0 1 1-6 0Z"/><path d="M12 9v8"/><circle cx="12" cy="18" r="1.3"/>',radio:'<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M5 7 19 3M6 17h4M6 14h4"/><circle cx="16" cy="14" r="3"/>',refresh:'<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m10 3 4 0 .8 2.4 2 .9 2.5-.9 2 3.5-1.6 1.9v2.5l1.6 1.9-2 3.5-2.5-.9-2 .9-.8 2.4h-4l-.8-2.4-2-.9-2.5.9-2-3.5L4 13.2v-2.4L2.7 8.9l2-3.5 2.5.9 2-.9Z"/>',pin:'<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',close:'<path d="m5 5 14 14M19 5 5 19"/>',play:'<path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/>',pause:'<path d="M9 5v14M15 5v14" stroke-width="4"/>'};
 icons.expand='<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/>';icons.shrink='<path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/>';
 icons.right='<path d="M5 12h14m-5-5 5 5-5 5"/>';icons.rotatePhone='<g transform="rotate(-13 9 12)"><rect x="4" y="3.5" width="10" height="17" rx="2.7"/><path d="M7.8 6.1h2.4" stroke-width="1.45"/><path d="M8.2 17.8h1.6" stroke-width="1.4"/></g><path d="M15.9 4.9a7.6 7.6 0 0 1 5.2 7.2m-2.8-2.2 2.8 3.1 1.7-3.5"/>';
-icons.uprightPhone='<g transform="rotate(-13 11.6 15.1)"><rect x="3.1" y="10.1" width="17" height="10" rx="2.7"/><path d="M5.7 13.9v2.4" stroke-width="1.45"/><path d="M17.4 14.3v1.6" stroke-width="1.4"/></g><path d="M20.3 7.6a7.7 7.7 0 0 0-7.5-4.9m2.5 2.7-3.4-2.7 3.2-1.6"/>';
+icons.uprightPhone='<g transform="rotate(-13 11.6 15.1)"><rect x="3.1" y="10.1" width="17" height="10" rx="2.7"/><path d="M5.7 13.9v2.5" stroke-width="1.45"/><path d="M17.4 14.3v1.6" stroke-width="1.4"/></g><path d="M20.3 7.6a7.7 7.7 0 0 0-7.5-4.9m2.5 2.7-3.4-2.7 3.2-1.6"/>';
 icons.moon='<path d="M20.5 15.2A8.8 8.8 0 0 1 8.8 3.5 9 9 0 1 0 20.5 15.2Z"/>';icons.plus='<path d="M12 5v14M5 12h14"/>';icons.link='<path d="M10 13.5a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.7l-1.6 1.6M14 10.5a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.7l1.6-1.6"/>';icons.star='<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/>';icons.starOn='<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z" fill="currentColor"/>';
 icons.alarm='<circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2M4 3l3 2m13-2-3 2M7 20l-2 2m12-2 2 2"/>';icons.sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>';
 function ico(name){return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[name]||'')+'</svg>'}
@@ -1416,7 +1491,20 @@ function bedApplyToneChoice(){
 }
 function bedToneButton(){const b=$('nightToneTest');b.textContent=bedTonePreview?'Arrêter l’écoute':'Écouter la sonnerie';b.setAttribute('aria-pressed',String(bedTonePreview))}
 
-function bedSetNotice(s){bedAlarmMessage=s;$('nightAlarmStatus').textContent=s}
+let bedQuickPending=false,bedDirect=false;
+function bedSetNotice(s){bedAlarmMessage=s;$('nightAlarmStatus').textContent=s;$('nightCharge').textContent=/Impossible|non armé|désarmé :|manqué|Sélectionne|Aucune heure|Branche|Vérification|Détection/.test(s)?s:''}
+function bedQuickDialog(open){bedQuickPending=open;$('nightQuickConfirm').hidden=!open;if(open)$('nightQuickOK').focus?.()}
+async function bedQuickToggle(){
+ if(!bedActive||bedRing)return;
+ if(bedDue||bedArming){bedCancel('Alarme désactivée.');bedSync();return}
+ bedSetNotice('');
+ if(!bedConfig.days.length){bedSetNotice('Sélectionne au moins un jour dans les réglages.');return}
+ const k=bedChargeKind();
+ if(k==='charging')return bedArm(false,'quick');
+ if(k==='unknown'&&!bedConfig.strict){bedQuickDialog(true);return}
+ bedSetNotice(k==='pending'?'Vérification de la charge en cours.':k==='unplugged'?'Branche l’iPhone pour activer l’alarme.':'Détection automatique de la charge indisponible.');
+}
+
 function bedLandscape(){return matchMedia('(orientation: landscape)').matches&&window.innerWidth>=568}
 function bedUpdateRotationHints(){
  const homeText=bedConfig.auto?'Tourne l’iPhone pour le mode réveil':'Tourne l’iPhone, puis touche la lune';
@@ -1493,9 +1581,9 @@ function bedNextOccurrence(now,time,days){
 }
 function bedUpdateAlarmUI(){
  const active=!!(bedDue||bedRing||bedArming),k=bedChargeKind(),allowed=k==='charging'||(k==='unknown'&&!bedConfig.strict&&$('nightConfirm').checked);
- $('nightNext').textContent=bedRing?'Réveil en cours':bedDue?(bedSnoozing?'Rappel · ':bedTest?'Essai · ':'Réveil · ')+bedFormatDue(bedDue):'Pas de réveil armé';
- $('nightCharge').textContent=bedChargeText();
- $('nightAlarmLabel').textContent=bedDue?'Réveil '+new Date(bedDue).toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit',hour12:false}):'Réveil';
+ $('nightNext').textContent=bedRing?'Réveil en cours':bedArming?'Activation…':bedDue?(bedSnoozing?'Rappel : ':bedTest?'Essai : ':'Prochaine alarme : ')+bedFormatDue(bedDue):'Prochaine alarme : '+(bedConfig.days.length?'désactivée':'aucune');
+ $('nightAlarmToggle').setAttribute('aria-checked',String(active));$('nightToggleLabel').textContent=active?'ON':'OFF';
+ $('nightAlarmLabel').textContent='Réglages';
  $('nightAlarmOpen').classList.toggle('active',!!bedDue);
  $('nightLockStatus').textContent=bedLockText();
  $('nightArm').disabled=active||!allowed||!bedConfig.days.length;
@@ -1538,6 +1626,7 @@ function bedRefreshSleep(){
  $('nightSleepOpen').classList.toggle('active',active);$('nightSleepCancel').disabled=!active;bedUpdateRotationHints();
 }
 function bedPanelShow(panel){
+ if(panel)bedQuickDialog(false);
  if(panel!=='alarm'&&bedTonePreview)bedStopTone();
  const changed=bedPanel!==panel;bedPanel=panel;$('nightControls').hidden=!panel;$('nightAlarmFooter').hidden=panel!=='alarm';['Alarm','Sleep','Display'].forEach(p=>$('night'+p+'Panel').hidden=panel!==p.toLowerCase());if(changed&&panel)$('nightSettingsScroll').scrollTop=0;
  $('nightPanelTitle').textContent=({alarm:'Réveil',sleep:'Sommeil',display:'Affichage'})[panel]||'';
@@ -1555,20 +1644,20 @@ function bedReadFields(){
  bedConfig=cleanBedConfig({...bedConfig,alarmTime:$('nightAlarmTime').value,station:$('nightAlarmStation').value,snooze:+$('nightSnooze').value,dawn:+$('nightDawn').value,tone:$('nightAlarmTone').value,strict:$('nightStrict').checked,days:[...document.querySelectorAll('[data-night-day]')].filter(x=>x.checked).map(x=>+x.dataset.nightDay)});
  bedApplyToneChoice();persist();bedUpdateCharge();
 }
-function bedEnter(){
- if(bedActive||tab!=='home'||!bedLandscape()||document.hidden||!$('settingsPanel').hidden)return;
+function bedEnter(force=false){
+ if(bedActive||tab!=='home'||(!bedLandscape()&&!force)||document.hidden||!$('settingsPanel').hidden)return;
  bedActive=true;$('bedside').hidden=false;document.body.classList.add('bedside-active');bedApplyDisplay();bedRefreshWeather();bedRefreshRadio();bedRefreshSleep();bedWakeVisual();bedProbeCharge();bedRequestLock();bedUpdateAlarmUI();
 }
 function bedLeave(reason='Mode chevet quitté.'){
  if(!bedActive)return;
  if(bedDue||bedRing||bedArming)bedCancel('Réveil désarmé : '+reason);
- bedActive=false;bedSleepFaded=false;bedRefreshSleep();bedStopTone();bedPanelShow('');bedReleaseLock();$('bedside').hidden=true;document.body.classList.remove('bedside-active');
+ bedActive=false;bedDirect=false;bedQuickDialog(false);bedSleepFaded=false;bedRefreshSleep();bedStopTone();bedPanelShow('');bedReleaseLock();$('bedside').hidden=true;document.body.classList.remove('bedside-active');
 }
 function bedSync(){
  if(editingField()||document.body.classList.contains('keyboard-open'))return;
  const wide=bedLandscape();$('bedsideOpen').hidden=tab!=='home'||!wide;bedUpdateRotationHints();
- if(bedWasWide!==wide){bedWasWide=wide;bedHoldReset()}
- if(!wide&&tab==='home'&&bedActive&&(bedDue||bedRing||bedArming||bedPanel||deadline||bedSleepFaded)){bedDismissed=false;return}
+ if(bedWasWide!==wide){bedWasWide=wide;if(wide)bedDirect=false;bedHoldReset()}
+ if(!wide&&tab==='home'&&bedActive&&(bedDue||bedRing||bedArming||bedPanel||deadline||bedSleepFaded||bedQuickPending||bedDirect)){bedDismissed=false;return}
  if(!wide||tab!=='home'){bedDismissed=false;bedLeave();return}
  if(bedConfig.auto&&!bedDismissed&&!document.hidden&&$('settingsPanel').hidden)bedEnter();
 }
@@ -1592,10 +1681,12 @@ function bedCancel(message='Réveil désarmé.'){
  if((wasRing==='radio'||wasRing==='loading')&&bedRadioSeq===playSeq)stopRadio();
  bedRadioSeq=0;bedRadioTimeout=0;bedSetNotice(message);bedUpdateAlarmUI();
 }
-async function bedArm(test=false){
+async function bedArm(test=false,source='settings',confirmed=false){
  if(!bedActive||bedDue||bedRing||bedArming)return;
- bedReadFields();
- const k=bedChargeKind(),manual=k==='unknown'&&!bedConfig.strict&&$('nightConfirm').checked;
+ if(source==='settings')bedReadFields();
+ const k=bedChargeKind(),manual=k==='unknown'&&!bedConfig.strict&&(source==='settings'?$('nightConfirm').checked:confirmed);
+ if(source==='quick'&&(!bedConfig.station||!stations.some(s=>s.id===bedConfig.station))){bedConfig.station=activeStation.id;persist()}
+ bedSetNotice('');
  if(!bedChargeAllowed(manual)){bedSetNotice('Impossible d’armer : branchement non confirmé.');return}
  if(!test&&!bedConfig.days.length){bedSetNotice('Sélectionne au moins un jour.');return}
  // Begin the local audio test directly inside the user's tap, before any await.
@@ -1638,7 +1729,7 @@ function bedSnooze(){
 }
 function bedTick(){
  if(!bedActive)return;
- if(!bedLandscape()&&!bedDue&&!bedRing&&!bedArming&&!bedPanel&&!deadline&&!bedSleepFaded){bedSync();return}
+ if(!bedLandscape()&&!bedDue&&!bedRing&&!bedArming&&!bedPanel&&!deadline&&!bedSleepFaded&&!bedQuickPending&&!bedDirect){bedSync();return}
  const d=new Date(),display=d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit',hour12:false});
  $('nightDate').textContent=d.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});$('nightTime').textContent=display;$('nightRingTime').textContent=display;$('nightDawnTime').textContent=display;
  if(!bedPanel&&!bedRing&&Date.now()>=bedBrightUntil)$('bedside').classList.remove('interacting');
@@ -1651,7 +1742,11 @@ function bedTick(){
 }
 $('bedsideOpen').onclick=()=>{bedDismissed=false;bedEnter()};
 $('nightExit').onclick=()=>{if((bedDue||bedRing||bedArming)&&!confirm('Quitter le mode chevet et désarmer le réveil ?'))return;bedDismissed=true;bedLeave()};
-$('nightAlarmOpen').onclick=()=>bedPanelShow('alarm');$('nightSleepOpen').onclick=()=>bedPanelShow('sleep');$('nightDisplayOpen').onclick=()=>bedPanelShow('display');$('nightPanelClose').onclick=()=>{bedPanelShow('');bedSync()};
+$('nightAlarmOpen').onclick=()=>bedPanelShow('alarm');$('nightSleepOpen').onclick=()=>bedPanelShow('sleep');$('nightDisplayOpen').onclick=()=>bedPanelShow('display');$('nightPanelClose').onclick=()=>{document.activeElement?.blur?.();bedPanelShow('');bedSync()};
+$('nightAlarmToggle').onclick=bedQuickToggle;
+$('nightQuickCancel').onclick=()=>{bedQuickDialog(false);bedSync()};
+$('nightQuickOK').onclick=()=>{bedQuickDialog(false);return bedArm(false,'quick',true)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(bedQuickPending){bedQuickDialog(false);bedSync()}else if(bedPanel){bedPanelShow('');bedSync()}}});
 $('nightPlay').onclick=toggleRadio;
 $('bedsideStage').addEventListener('pointerdown',bedWakeVisual);
 $('nightBrightness').oninput=e=>{bedConfig.brightness=+e.target.value;bedApplyDisplay();bedRefreshSleep();persist()};
@@ -1723,9 +1818,22 @@ function bedStartSleep(min){if(!Number.isInteger(min)||min<1||min>720){$('nightS
 $('nightSleepPanel').querySelectorAll('[data-sleep]').forEach(x=>x.onclick=()=>bedStartSleep(+x.dataset.sleep));
 $('nightSleepCustom').onclick=()=>bedStartSleep(+$('nightCustomSleep').value);$('nightSleepCancel').onclick=()=>{bedSleepSeenDeadline=0;bedSleepFaded=false;deadline=0;sleepPreset=0;tickSleep();bedRefreshSleep();bedPanelShow('');bedSync()};
 $('bedAuto').checked=bedConfig.auto;$('bedAuto').onchange=()=>{bedConfig.auto=$('bedAuto').checked;persist();bedSync()};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(bedDue||bedRing||bedArming)bedCancel('Réveil désarmé : application masquée.');else if(bedTonePreview)bedStopTone();bedReleaseLock()}else if(bedActive)bedRequestLock()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){bedQuickDialog(false);if(bedDue||bedRing||bedArming)bedCancel('Réveil désarmé : application masquée.');else if(bedTonePreview)bedStopTone();bedReleaseLock()}else if(bedActive)bedRequestLock()});
 
 $('refreshGeometry').onclick=screenGeometry;$('resetZoom').onclick=resetViewport;$('reloadPocket').onclick=()=>location.reload();screenGeometry();applyTheme();clock();applyHomeLayout();applyRadioLayout();setClimateView(climateView,false);renderCities();renderWeather();renderRadio();renderSensors();catalogue();refreshWeather();refreshSensors();bedSync();
+function bedHandleShortcut(){
+ if(location.hash!=='#reveil'||document.hidden)return;
+ try{window.history?.replaceState(null,'',location.pathname+location.search)}catch{}
+ if(bedActive)return;
+ if(!$('settingsPanel').hidden){$('settingsPanel').hidden=true;document.body.classList.remove('settings-open');if(editingField())document.activeElement?.blur()}
+ bedDismissed=false;
+ if(tab!=='home')navigate('home');
+ if(!bedActive){bedDirect=!bedLandscape();bedEnter(true)}
+ bedTick();
+}
+window.addEventListener('hashchange',bedHandleShortcut);window.addEventListener('pageshow',bedHandleShortcut);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)bedHandleShortcut()});
+bedHandleShortcut();
 setInterval(clock,1000);setInterval(()=>{if(!document.hidden)refreshWeather()},10*60000);setInterval(()=>{if(!document.hidden)refreshSensors()},5*60000);setInterval(pollSong,35000);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 </script>
